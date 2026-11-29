@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { IBM_Plex_Sans_Arabic, Instrument_Sans, JetBrains_Mono, Newsreader } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -8,46 +7,17 @@ import { SiteHeader } from '@/components/site/SiteHeader'
 import { Reveal } from '@/components/site/Reveal'
 import { DIR, routing, type AppLocale } from '@/i18n/routing'
 import { SITE_URL, siteName } from '@/lib/seo'
+import { FONT_VARIABLES } from '../fonts'
 import '../globals.css'
 
-// next/font downloads the OFL faces at build time and serves them from this
-// origin, so there is no third-party request at runtime and no layout shift.
+// The faces are declared in app/fonts/index.ts from files committed in that
+// folder, so there is no third-party request at build time or at runtime.
 // Each exposes a CSS variable that app/globals.css maps onto a role.
 // Newsreader carries the display voice: a text serif, set tight, which is what
 // separates a document from a dashboard. Instrument Sans is the body and UI
 // face. IBM Plex Sans Arabic replaces Cairo: Cairo is rounded and heavy and
 // made every Arabic heading shout; Plex sits at the same optical weight as the
 // Latin and has a true 500/600 for labels.
-// Preloading is kept for the faces the first screen paints with. Lighthouse's
-// simulated slow-4G load counts every preloaded file on the critical path, so
-// each extra one pushes LCP back (measured 23/11, see the commit messages).
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-newsreader',
-  display: 'swap',
-})
-const instrument = Instrument_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-body',
-  display: 'swap',
-})
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-mono-face',
-  display: 'swap',
-  preload: false,
-})
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ['arabic', 'latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-plex-arabic',
-  display: 'swap',
-})
-
-const FONTS = `${newsreader.variable} ${instrument.variable} ${jetbrains.variable} ${plexArabic.variable}`
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -100,7 +70,7 @@ export default async function LocaleLayout({
   const l = locale as AppLocale
 
   return (
-    <html lang={locale} dir={DIR[l]} className={FONTS} suppressHydrationWarning>
+    <html lang={locale} dir={DIR[l]} className={FONT_VARIABLES} suppressHydrationWarning>
       <body className="min-h-dvh bg-canvas text-ink antialiased">
         <NextIntlClientProvider>
           {/* Furniture wraps every page, so no route can ship without a way in
