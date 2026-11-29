@@ -137,6 +137,7 @@ jobs:
           python pipeline/test_panel.py
           python pipeline/test_run_lesson.py
           python pipeline/test_judge_dataset.py
+          python pipeline/test_audit_course.py
 
       - name: Validate authored lesson content
         run: python pipeline/validate.py

@@ -62,6 +62,63 @@ Reply with JSON only:
 An empty list is a valid answer when the module has no real defect."""
 
 
+# For --report: a file in the sender's own layout. PROMPT above promises [p3]/[Q2] tags and
+# two languages; on a one-language wiki quiz the reader invented tags, and wrote the same
+# weak-distractor point 25 times in one run (29/11). PROMPT stays as measured on 23/11.
+REPORT_PROMPT = """You audit a training module written by another team. It is shown as plain text in
+the sender's own layout (it may be a quiz only, one language or two, with any markup for the
+answer key).
+
+Find real defects a learner or a client would be hurt by. Do not report style
+preferences, letter case, missing extras, or things that are merely different from how you
+would write. Check especially:
+- answer_key: the marked answer is wrong, or more than one option is correct;
+- negative_stem: a question asks "which is NOT / EXCEPT" (or ليس / عدا / باستثناء);
+- stem_cue: the question's own wording gives the answer away;
+- distractors: wrong options so absurd or off-topic that nobody would pick them;
+- feedback: feedback that only says right/wrong and explains nothing, or no feedback at all;
+- scenario: a consequence that does not follow from the option it sits under;
+- language_mismatch: two language sides say different things, or one side is not translated;
+- accuracy: a factual error in the subject itself;
+- language: a spelling or grammar slip a learner would see.
+
+When the same problem repeats across many questions, report it ONCE, with "where" set to
+"throughout" and one example as the quote. For any other finding, "where" is the first five
+words of the question or paragraph, copied from the document.
+
+Document:
+{doc}
+
+Reply with JSON only:
+{{"findings": [{{"where": "<first five words, or throughout>", "category": "<one of: {cats}>",
+  "quote": "<the exact words, at most 20>", "problem": "<one sentence>",
+  "fix": "<one sentence: what to change>"}}]}}
+An empty list is a valid answer when the module has no real defect."""
+
+REPORT_CATEGORIES = CATEGORIES[:-1] + ('stem_cue', 'language', 'other')
+PATTERN_AT = 5  # this many model findings in one category read as one pattern, not N points
+
+
+def merge_patterns(findings: list[dict]) -> list[dict]:
+    """A reader that writes 'weak options' under 25 questions has found one thing. Keep the
+    first as the example and list the places, so the second reviewer checks one point."""
+    by_cat: dict[str, list[dict]] = {}
+    for f in findings:
+        by_cat.setdefault(f.get('category'), []).append(f)
+    out, done = [], set()
+    for f in findings:
+        cat = f.get('category')
+        group = by_cat[cat]
+        if len(group) < PATTERN_AT or cat in ('answer_key', 'accuracy'):
+            out.append(f)
+        elif cat not in done:
+            done.add(cat)
+            places = '; '.join(str(g.get('where', '?')) for g in group)
+            out.append(dict(f, where=f'pattern, {len(group)} places',
+                            problem=f"{f.get('problem', '')} Same point raised at: {places}."))
+    return out
+
+
 def _md(p: dict, key: str) -> str:
     return (p.get(key + 'En') or '').strip(), (p.get(key + 'Ar') or '').strip()
 
@@ -154,7 +211,8 @@ DEFECTS = {
 NAMES = {'answer_key': 'Answer key', 'negative_stem': 'Negative question stem',
          'distractors': 'Weak wrong options', 'feedback': 'Feedback explains nothing',
          'scenario': 'Scenario consequence does not follow', 'language_mismatch':
-         'Arabic and English differ', 'accuracy': 'Factual error', 'other': 'Other'}
+         'Arabic and English differ', 'accuracy': 'Factual error', 'other': 'Other',
+         'stem_cue': 'The question gives the answer away', 'language': 'Spelling or grammar'}
 
 
 def string_checks(text: str) -> list[dict]:
@@ -202,16 +260,19 @@ def report_markdown(name: str, findings: list[dict], model: str, usage: dict) ->
                   f'- Suggested fix: {f.get("fix", "")}',
                   f'- Found by: {f.get("by", "model")}',
                   '- Second reviewer: [ ] keep  [ ] drop  note:', '']
-    lines += ['---', f'Tokens: {usage.get("inputTokens", 0)} in, {usage.get("outputTokens", 0)} out.', '']
+    lines += ['---', 'The reader misses gaps that run through a whole module. Check by eye: is there '
+              'feedback at all, are wrong options borrowed from other questions, does a stem '
+              'contain its own answer.', '']
+    lines += [f'Tokens: {usage.get("inputTokens", 0)} in, {usage.get("outputTokens", 0)} out.', '']
     return '\n'.join(lines)
 
 
 def review(path: Path, model: str, region: str) -> tuple[list[dict], dict]:
     text = path.read_text(encoding='utf-8')
     found = string_checks(text)
-    prompt = PROMPT.format(doc=text, cats=', '.join(CATEGORIES))
+    prompt = REPORT_PROMPT.format(doc=text, cats=', '.join(REPORT_CATEGORIES))
     raw, usage = judge_bedrock.call_bedrock(prompt, model, region, max_tokens=3000)
-    model_found = judge_bedrock.extract_json(raw).get('findings', [])
+    model_found = merge_patterns(judge_bedrock.extract_json(raw).get('findings', []))
     seen = {(f['category'], f['quote']) for f in found}
     for f in model_found:
         if (f.get('category'), f.get('quote')) not in seen:

@@ -2,6 +2,29 @@
 
 Update this file at the end of every session. It is the first thing the next session reads.
 
+## 29 November 2026: the module review read a quiz that is not ours
+
+- `audit_course.py --report` was run on an open-licence quiz in its own layout: Wikiversity
+  "IC3/Spreadsheets/Quiz" (CC BY-SA), wiki quiz markup, English only, 30 multiple-choice
+  questions, no feedback. A copy had five planted defects: three wrong answer keys and two
+  negative stems that keep the old key.
+- With the 23 November prompt the planted copy was read well (5 of 5 in both runs, nothing
+  else raised), but the untouched quiz was not: one run wrote "weak wrong options" under 25
+  questions, the next wrote 8 points, 4 of them about letter case, and invented [p1]..[p8]
+  tags the file does not have. Two runs at temperature 0 gave 26 and 8 findings.
+- `--report` now has its own prompt (no promised tags, one language allowed, a repeated
+  problem reported once) and merges five or more findings of one category into one pattern
+  point. Same files again: the untouched quiz gives 4 and 3 points, three of them real
+  spelling and grammar slips in both runs; the planted copy 5 of 5 in both runs. Our own
+  CS-01: 0 points on the real lesson, 2 of the 3 swapped consequences on the broken copy
+  (3 of 3 with the old prompt, one run each).
+- What it still misses on the outside quiz, in every run with the new prompt: no option has
+  feedback, wrong options are borrowed from other questions, and one stem contains its own
+  answer. The report now ends with those three as a by-eye check for the second reviewer.
+- Report: `pipeline/out/calibration/2026-11-29-module-review-outside/README.md`. The 23
+  November measurements use the unchanged `PROMPT`. Next: a module with teaching text and
+  feedback in a Word or PDF layout, and Arabic.
+
 ## 23 November 2026: auditing a course as a plain document
 
 - `pipeline/audit_course.py` (experiment, not a seat) reads a course as plain bilingual
