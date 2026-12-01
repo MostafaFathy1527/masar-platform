@@ -38,7 +38,9 @@ echo "$SHA256  $HOME/models/$GGUF" | sha256sum -c --quiet || { echo "sha256 mism
 cards=$(nvidia-smi -L | wc -l)
 vram=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | awk '{s+=$1} END {print int(s)}')
 # Each extra card keeps its own compute buffer: 1,024 MiB more per card is held
-# back (an estimate, not yet measured on a multi-card node).
+# back (an estimate). On 30 November a two-card node had 2 x 32 GB, so all 48 layers
+# fitted with room to spare; the estimate is still unmeasured where memory is tight
+# (two or three 16 GB cards).
 ngl=$(( (vram - 8800 - (cards - 1) * 1024) / 624 ))
 [ "$ngl" -lt 0 ] && ngl=0
 [ "$ngl" -ge 48 ] && ngl=999

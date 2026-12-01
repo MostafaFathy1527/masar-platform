@@ -64,6 +64,18 @@ def the_report_prompt_promises_no_tags():
     assert all(c in ac.NAMES for c in ac.REPORT_CATEGORIES)
 
 
+@test
+def negative_stem_check_reads_questions_not_explanations():
+    """1 December: an Arabic explanation ("ما تجده أنت ليس ...") was reported as a stem."""
+    text = ('التعليل (a): لا. ما تجده أنت ليس «كل ما تحتفظ به المؤسسة»، والحذف قد يكون مشكلة.\n'
+            'السؤال 2. أيّ مما يلي ليس صحيحًا؟\n'
+            'Question 3. All of the following are true EXCEPT:\n'
+            'Explanation (b): No. What you find is not everything the firm holds.\n')
+    found = [f['where'] for f in ac.string_checks(text) if f['category'] == 'negative_stem']
+    assert found == ['line 2', 'line 3'], found
+    assert 'never one' in ac.REPORT_PROMPT  # each swapped scenario option is its own finding
+
+
 def main() -> int:
     passed = sum(1 for _, ok, _ in RESULTS if ok)
     for name, ok, err in RESULTS:

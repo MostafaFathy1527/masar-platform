@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -77,12 +78,14 @@ would write. Check especially:
 - stem_cue: the question's own wording gives the answer away;
 - distractors: wrong options so absurd or off-topic that nobody would pick them;
 - feedback: feedback that only says right/wrong and explains nothing, or no feedback at all;
-- scenario: a consequence that does not follow from the option it sits under;
+- scenario: a consequence that does not follow from the option it sits under. Read every
+  option of every scenario against its own consequence and report each option that fails as
+  its own finding (three swapped consequences are three findings, never one);
 - language_mismatch: two language sides say different things, or one side is not translated;
 - accuracy: a factual error in the subject itself;
 - language: a spelling or grammar slip a learner would see.
 
-When the same problem repeats across many questions, report it ONCE, with "where" set to
+When the same problem repeats across many questions (not scenario options), report it ONCE, with "where" set to
 "throughout" and one example as the quote. For any other finding, "where" is the first five
 words of the question or paragraph, copied from the document.
 
@@ -220,14 +223,21 @@ def string_checks(text: str) -> list[dict]:
     generic feedback). Line-based, so they also run on a client's own layout."""
     found = []
     for n, line in enumerate(text.splitlines(), 1):
-        neg = validate.negative_stem(line, line)
+        # Only a sentence that asks: on 1 December an Arabic explanation line ("لا. ما تجده
+        # أنت ليس ...") was reported as a negative stem. A line with no end mark is kept whole.
+        asks = [s for s in re.split(r'(?<=[.!?؟:])\s+', line.strip())
+                if s.endswith(('?', '؟', ':')) or not s.endswith(('.', '!'))]
+        neg = next((m for m in (validate.negative_stem(s, s) for s in asks) if m), None)
         if neg:
             found.append({'where': f'line {n}', 'category': 'negative_stem', 'quote': line.strip()[:160],
                           'problem': 'A "which is NOT" question invites two defensible answers.',
                           'fix': 'Ask for the right answer instead.', 'by': 'string check'})
-        if line.strip().lower().startswith('feedback:'):
+        # Any short label before a colon ('feedback:', 'Explanation (a):', 'التعليل (ب):').
+        label = line.split(':', 1)[0]
+        if ':' in line and len(label.split()) <= 3 and not label.strip().endswith(('?', '؟')):
             for part in line.split(':', 1)[1].split(' / '):
-                if part.strip() and run_lesson.verdict_only(part):
+                if (part.strip() and not re.fullmatch(r'[A-Ga-g\d](\s*,\s*[A-Ga-g\d])*', part.strip())
+                        and run_lesson.verdict_only(part)):  # 'Answer key: B' is not feedback
                     found.append({'where': f'line {n}', 'category': 'feedback', 'quote': part.strip(),
                                   'problem': 'The feedback says right or wrong and not why.',
                                   'fix': 'Name the misconception this option represents.',
