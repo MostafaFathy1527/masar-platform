@@ -10,7 +10,8 @@ import { LessonDoc, type Block } from './schema/lesson.ts'
  * SCORM 1.2 says (walk window.parent, then window.opener), calls LMSInitialize,
  * marks the lesson "incomplete", and once every knowledge check is answered
  * writes the score and sets "completed", then LMSCommit. LMSFinish runs on
- * pagehide. Without an LMS the page still works and says it is in preview.
+ * pagehide. On a later visit to a completed lesson the recorded score stays
+ * and new answers are added after the earlier ones. Without an LMS the page still works and says it is in preview.
  *
  * One package per language: an LMS course usually has one language, and the
  * manifest's title and the page's dir follow it.
@@ -204,15 +205,20 @@ export const RUNTIME = `
   function pad(n, l) { n = String(n); while (n.length < l) n = '0' + n; return n; }
   function span(ms) { var s = ms / 1000, h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
     return pad(h, 4) + ':' + pad(m, 2) + ':' + (r < 10 ? '0' : '') + r.toFixed(2); }
+  var total = 0, answered = 0, correct = 0, n = 0, doneBefore = false;
   if (api) {
     live = call('LMSInitialize', '') === 'true';
     if (live) {
       var st = call('LMSGetValue', 'cmi.core.lesson_status');
       if (st === 'not attempted' || st === '') call('LMSSetValue', 'cmi.core.lesson_status', 'incomplete');
+      // A second visit: keep the score the LMS already holds, and write new
+      // answers after the ones recorded last time instead of over them.
+      doneBefore = st === 'completed' || st === 'passed';
+      var c = parseInt(call('LMSGetValue', 'cmi.interactions._count'), 10);
+      if (c > 0) n = c;
       call('LMSCommit', '');
     }
   }
-  var total = 0, answered = 0, correct = 0, n = 0;
   var M = w.MasarScorm = {
     live: function () { return live; },
     setTotal: function (t) { total = t; },
@@ -226,7 +232,7 @@ export const RUNTIME = `
         call('LMSSetValue', p + 'result', isRight ? 'correct' : 'wrong');
       }
       if (answered >= total && total > 0) {
-        if (live) {
+        if (live && !doneBefore) {
           call('LMSSetValue', 'cmi.core.score.min', '0');
           call('LMSSetValue', 'cmi.core.score.max', '100');
           call('LMSSetValue', 'cmi.core.score.raw', String(Math.round((100 * correct) / total)));

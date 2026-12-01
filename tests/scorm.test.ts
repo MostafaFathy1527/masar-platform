@@ -82,6 +82,34 @@ describe('SCORM 1.2 export', () => {
     expect(calls.filter((c) => c === 'finish')).toHaveLength(1)
   })
 
+  it('on a second visit keeps the recorded score and adds answers after the earlier ones', () => {
+    const store: Record<string, string> = {
+      'cmi.core.lesson_status': 'completed',
+      'cmi.core.score.raw': '100',
+      'cmi.interactions._count': '2',
+      'cmi.interactions.0.result': 'correct',
+    }
+    const API = {
+      LMSInitialize: () => 'true',
+      LMSGetValue: (k: string) => store[k] ?? '',
+      LMSSetValue: (k: string, v: string) => ((store[k] = v), 'true'),
+      LMSCommit: () => 'true',
+      LMSFinish: () => 'true',
+    }
+    const win: Record<string, unknown> = { API, addEventListener: () => {} }
+    win.parent = win
+    runInNewContext(RUNTIME, { window: win })
+    const M = win.MasarScorm as { setTotal(n: number): void; answer(k: string, c: string, r: boolean): boolean }
+    M.setTotal(2)
+    M.answer('CS-01-KC-01', '0', false)
+    expect(M.answer('CS-01-KC-02', '0', false)).toBe(true)
+    expect(store['cmi.interactions.0.result']).toBe('correct')
+    expect(store['cmi.interactions.2.result']).toBe('wrong')
+    expect(store['cmi.interactions.3.id']).toBe('CS-01-KC-02')
+    expect(store['cmi.core.score.raw']).toBe('100')
+    expect(store['cmi.core.lesson_status']).toBe('completed')
+  })
+
   it('finds the API in a parent frame', () => {
     const top: Record<string, unknown> = { API: { LMSInitialize: () => 'true', LMSGetValue: () => 'incomplete', LMSSetValue: () => 'true', LMSCommit: () => 'true', LMSFinish: () => 'true' } }
     top.parent = top
