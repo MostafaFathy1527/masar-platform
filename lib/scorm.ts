@@ -81,7 +81,7 @@ const T = {
     tip: 'نصيحة عملية', takeaways: 'الخلاصة', example: 'مثال محلول', why: 'لماذا',
     answer: 'الخلاصة', check: 'سؤال للتحقق', scenario: 'موقف', minutes: 'دقيقة',
     preview: 'معاينة: لم يُعثر على نظام إدارة تعلّم، فلن يُسجَّل التقدّم.',
-    done: 'أنهيت الأسئلة. سُجِّل الدرس مكتملاً.',
+    done: 'أنهيت الأسئلة. سُجِّل الدرس مكتملاً.', donePlain: 'أنهيت أسئلة الدرس.',
     right: 'إجابة صحيحة.', wrong: 'ليست الإجابة الصحيحة.',
   },
   en: {
@@ -89,7 +89,7 @@ const T = {
     tip: 'On the job', takeaways: 'Takeaways', example: 'Worked example', why: 'Why',
     answer: 'Answer', check: 'Knowledge check', scenario: 'Scenario', minutes: 'min',
     preview: 'Preview: no LMS found, so progress is not recorded.',
-    done: 'All questions answered. The lesson is recorded as completed.',
+    done: 'All questions answered. The lesson is recorded as completed.', donePlain: 'All questions answered.',
     right: 'Correct answer.', wrong: 'Not the correct answer.',
   },
 } as const
@@ -164,8 +164,18 @@ function renderBlock(
       }
       return renderCheck(item, loc, t)
     }
+    case 'process_flow':
+      // The steps in their order. The live site can turn this into an ordering
+      // exercise; here it is always the plain list, and the CLI says so.
+      if (b.payload.interactive) skipped.push(`${b.id} (process_flow: shown as a list, not as the ordering exercise)`)
+      return `<ol class="card flow">${b.payload.steps
+        .map(
+          (s) =>
+            `<li><strong>${esc(pick(s.labelAr, s.labelEn))}</strong><br>${esc(pick(s.detailAr, s.detailEn))}</li>`,
+        )
+        .join('')}</ol>`
     default:
-      // compare_table, process_flow, sort_buckets, practice_sim: not in the
+      // compare_table, sort_buckets, practice_sim: not in the
       // prototype. Listed in the result so the CLI says what was left out.
       skipped.push(`${b.id} (${b.type})`)
       return ''
@@ -178,7 +188,7 @@ const CSS = `
 main{max-width:720px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.6rem;line-height:1.3;margin:.2em 0}
 .meta{color:var(--muted);font-size:.9rem}.level{margin-top:2.2rem;border-top:2px solid var(--ink);padding-top:.6rem;font-size:.85rem;letter-spacing:.04em;color:var(--muted)}
 .card,.kc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0}.card dt{font-weight:700}.card dd{margin:4px 0 0}
-.tip strong:first-child{display:block;color:var(--acc)}h3{font-size:1rem;margin:0 0 6px}
+.tip strong:first-child{display:block;color:var(--acc)}.flow{padding-inline-start:2.2em}.flow li{margin:8px 0}h3{font-size:1rem;margin:0 0 6px}
 .opts{list-style:none;padding:0;margin:8px 0}.opts li{margin:6px 0}
 button{font:inherit;text-align:start;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}button[disabled]{cursor:default}
@@ -260,7 +270,7 @@ export const RUNTIME = `
 const WIRING = `
 (function (d, M) {
   var lms = d.getElementById('lms');
-  if (!M.live()) lms.hidden = false;
+  if (lms && !M.live()) lms.hidden = false;
   var checks = d.querySelectorAll('.kc');
   M.setTotal(checks.length);
   Array.prototype.forEach.call(checks, function (kc) {
@@ -284,7 +294,17 @@ const WIRING = `
 })(document, window.MasarScorm);
 `
 
-export function buildScorm(lessonJson: unknown, itemsJson: unknown, loc: ScormLocale): ScormResult {
+/**
+ * `plain: true` gives the same page for reading in a browser with no LMS: the
+ * "preview, nothing is recorded" line is left out and the closing line makes no
+ * claim about a record. files[1] is then the page to hand over on its own.
+ */
+export function buildScorm(
+  lessonJson: unknown,
+  itemsJson: unknown,
+  loc: ScormLocale,
+  opts: { plain?: boolean } = {},
+): ScormResult {
   const lesson = LessonDoc.parse(lessonJson)
   const items = new Map(readItems(itemsJson).map((i) => [i.key, i]))
   const t = T[loc]
@@ -306,11 +326,10 @@ export function buildScorm(lessonJson: unknown, itemsJson: unknown, loc: ScormLo
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><style>${CSS}</style></head>
 <body><main>
-<p id="lms" hidden>${t.preview}</p>
-<h1>${esc(title)}</h1>
+${opts.plain ? '' : `<p id="lms" hidden>${t.preview}</p>\n`}<h1>${esc(title)}</h1>
 <p class="meta">${lesson.estMinutes} ${t.minutes} · ${esc(lesson.objectives.join(', '))}</p>
 ${levels}
-<p id="done" class="card" hidden>${t.done}</p>
+<p id="done" class="card" hidden>${opts.plain ? t.donePlain : t.done}</p>
 </main>
 <script>${RUNTIME}</script>
 <script>${WIRING}</script>

@@ -47,6 +47,24 @@ describe('SCORM 1.2 export', () => {
     expect(html).not.toMatch(/(src|href)="https?:/)
   })
 
+  it('renders a process_flow as its steps in order', () => {
+    const withFlow = structuredClone(lesson)
+    withFlow.blocks.l1.push({
+      id: 'b_l1_flow_test',
+      type: 'process_flow',
+      objectiveId: lesson.objectives[0],
+      payload: {
+        steps: [
+          { id: 's1', labelAr: 'أولاً', labelEn: 'First', detailAr: 'اسمع', detailEn: 'Listen' },
+          { id: 's2', labelAr: 'ثانياً', labelEn: 'Second', detailAr: 'أقرّ', detailEn: 'Acknowledge' },
+        ],
+      },
+    })
+    const { files, skipped } = buildScorm(withFlow, items, 'en')
+    expect(skipped).toEqual([])
+    expect(files[1].data.toString('utf-8')).toMatch(/<ol class="card flow"><li><strong>First<\/strong><br>Listen<\/li><li><strong>Second/)
+  })
+
   it('escapes content and turns **bold** into strong', () => {
     expect(mdToHtml('a <b> **c**\n\n- x\n- y')).toBe('<p>a &lt;b&gt; <strong>c</strong></p>\n<ul><li>x</li><li>y</li></ul>')
   })
@@ -116,6 +134,21 @@ describe('SCORM 1.2 export', () => {
     const win: Record<string, unknown> = { parent: top, addEventListener: () => {} }
     runInNewContext(RUNTIME, { window: win })
     expect((win.MasarScorm as { live(): boolean }).live()).toBe(true)
+  })
+})
+
+describe('plain page for a browser with no LMS', () => {
+  it('drops the LMS wording and still marks answers', async () => {
+    type Dom = { window: Window & typeof globalThis }
+    type Ctor = new (html: string, o: { runScripts: string }) => Dom
+    const { JSDOM } = (await import(/* untyped */ 'jsdom' as string)) as { JSDOM: Ctor }
+    const html = buildScorm(lesson, items, 'en', { plain: true }).files[1].data.toString('utf-8')
+    expect(html).not.toMatch(/LMS found|recorded as completed/)
+    const d = new JSDOM(html, { runScripts: 'dangerously' }).window.document
+    expect(d.getElementById('lms')).toBeNull()
+    for (const kc of d.querySelectorAll('.kc')) (kc.querySelector('[data-correct="1"]') as HTMLButtonElement).click()
+    expect(d.getElementById('done')!.hidden).toBe(false)
+    expect(d.getElementById('done')!.textContent).toBe('All questions answered.')
   })
 })
 

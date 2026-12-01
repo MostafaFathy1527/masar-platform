@@ -5,6 +5,9 @@
 // Reads lesson.json + items.json from the folder, writes
 // <out>/masar-<code>-<locale>-scorm12.zip with imsmanifest.xml at the root.
 // Nothing is uploaded anywhere; the zip is for loading into an LMS by hand.
+//
+// With --html it also writes <out>/masar-<code>-<locale>.html: the same lesson
+// as one self-contained page that opens in any browser, with no LMS wording.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { buildScorm, zipStore, type ScormLocale } from '../lib/scorm.ts'
@@ -16,7 +19,7 @@ const opt = (name: string, dflt: string) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : dflt
 }
 if (!dir) {
-  console.error('usage: node scripts/export-scorm.mts <lesson folder> [--locale ar|en|both] [--out dist/scorm]')
+  console.error('usage: node scripts/export-scorm.mts <lesson folder> [--locale ar|en|both] [--out dist/scorm] [--html]')
   process.exit(2)
 }
 const which = opt('locale', 'both')
@@ -39,4 +42,9 @@ for (const loc of locales) {
   writeFileSync(path, zip)
   console.log(`wrote ${path} (${zip.length} bytes, ${checks} knowledge checks)`)
   if (skipped.length) console.log(`  not exported: ${skipped.join(', ')}`)
+  if (args.includes('--html')) {
+    const page = join(out, `masar-${code}-${loc}.html`)
+    writeFileSync(page, buildScorm(lesson, items, loc, { plain: true }).files[1].data)
+    console.log(`wrote ${page}`)
+  }
 }
