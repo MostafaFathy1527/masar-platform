@@ -49,6 +49,10 @@ The rotated consequences were named through one option of three in each read.
   ..."). It now tests only a sentence that asks (ends with a question mark or a colon, or
   has no end mark). The empty-feedback check also read only lines starting "feedback:";
   it now reads any short label before a colon, and skips "Answer key: B".
+  Corrected on 3 December: "any short label" reported "Duration: 20 minutes", "Level:
+  Beginner" and "Answer: True" as empty feedback, so the label must now be a feedback word
+  (feedback, explanation, rationale, التعليل, الشرح ...). A question that opens with which /
+  أيّ and is closed with a full stop is read as a question too.
 - After both fixes the string checks give 0 points on every untouched document here and in
   the 23 and 26 November folders, and catch the negative stem and the empty explanations in
   both planted copies without the model.
