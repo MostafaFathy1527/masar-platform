@@ -132,7 +132,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e3e3;
     if (READ_ONLY.test(k)) return '403';
     if (VOCAB[k]) return VOCAB[k].indexOf(v) >= 0 ? '0' : '405';
     if (/^cmi\\.core\\.score\\.(raw|min|max)$/.test(k)) return /^\\d+(\\.\\d+)?$/.test(v) && Number(v) <= 100 ? '0' : '405';
-    if (k === 'cmi.core.session_time') return /^\\d{2,4}:\\d\\d:\\d\\d(\\.\\d{1,2})?$/.test(v) && Number(v.split(':')[2]) < 60 ? '0' : '405';
+    if (k === 'cmi.core.session_time') return /^[0-9]{2,4}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,2})?$/.test(v) && Number(v.split(':')[2]) < 60 ? '0' : '405';
     if (k === 'cmi.core.lesson_location') return v.length <= 255 ? '0' : '405';
     if (k === 'cmi.suspend_data') return v.length <= 4096 ? '0' : '405';
     var m = k.match(/^cmi\\.interactions\\.(\\d+)\\.(id|type|student_response|result|time|latency|weighting)$/);
