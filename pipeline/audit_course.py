@@ -218,6 +218,16 @@ NAMES = {'answer_key': 'Answer key', 'negative_stem': 'Negative question stem',
          'stem_cue': 'The question gives the answer away', 'language': 'Spelling or grammar'}
 
 
+# The words a layout puts before an option's feedback. A label outside this list is not feedback,
+# whatever follows the colon.
+FEEDBACK_LABEL = re.compile(
+    r"\b(?:feedback|explanations?|rationales?|reasons?|reasoning|why|justifications?)\b"
+    r"|(?:التعليل|تعليل|الشرح|شرح|التغذية الراجعة|تغذية راجعة|السبب|التفسير|تفسير|التوضيح|توضيح|لماذا)",
+    re.I)
+_AR_MARKS = re.compile("[\u064B-\u0652\u0640]")  # harakat and tatweel
+ASKS_ANYWAY = re.compile(r"(?:which\b|أي(?:ّ|ها)?(?![\u0621-\u064A]))", re.I)
+
+
 def string_checks(text: str) -> list[dict]:
     """The defects a model misses and a string check does not (23/11: GLM-5 missed
     generic feedback). Line-based, so they also run on a client's own layout."""
@@ -225,16 +235,21 @@ def string_checks(text: str) -> list[dict]:
     for n, line in enumerate(text.splitlines(), 1):
         # Only a sentence that asks: on 1 December an Arabic explanation line ("لا. ما تجده
         # أنت ليس ...") was reported as a negative stem. A line with no end mark is kept whole.
+        # A sentence that opens with which / أيّ still asks when its author closed it with a full
+        # stop ("Which of the following is NOT a risk."). Only those two: "What you find is not
+        # ..." and "ما تجده ليس ..." open explanations as well.
         asks = [s for s in re.split(r'(?<=[.!?؟:])\s+', line.strip())
-                if s.endswith(('?', '؟', ':')) or not s.endswith(('.', '!'))]
+                if s.endswith(('?', '؟', ':')) or not s.endswith(('.', '!')) or ASKS_ANYWAY.match(s)]
         neg = next((m for m in (validate.negative_stem(s, s) for s in asks) if m), None)
         if neg:
             found.append({'where': f'line {n}', 'category': 'negative_stem', 'quote': line.strip()[:160],
                           'problem': 'A "which is NOT" question invites two defensible answers.',
                           'fix': 'Ask for the right answer instead.', 'by': 'string check'})
-        # Any short label before a colon ('feedback:', 'Explanation (a):', 'التعليل (ب):').
+        # Only a label that names feedback ('feedback:', 'Explanation (a):', 'التعليل (ب):').
+        # Until 3 December any short label counted, so 'Duration: 20 minutes', 'Level: Beginner'
+        # and 'Answer: True' on a cover page or an answer key were reported as empty feedback.
         label = line.split(':', 1)[0]
-        if ':' in line and len(label.split()) <= 3 and not label.strip().endswith(('?', '؟')):
+        if ':' in line and len(label.split()) <= 4 and FEEDBACK_LABEL.search(_AR_MARKS.sub('', label)):
             for part in line.split(':', 1)[1].split(' / '):
                 if (part.strip() and not re.fullmatch(r'[A-Ga-g\d](\s*,\s*[A-Ga-g\d])*', part.strip())
                         and run_lesson.verdict_only(part)):  # 'Answer key: B' is not feedback

@@ -76,6 +76,28 @@ def negative_stem_check_reads_questions_not_explanations():
     assert 'never one' in ac.REPORT_PROMPT  # each swapped scenario option is its own finding
 
 
+@test
+def empty_feedback_check_fires_only_on_feedback_labels():
+    """Review of 1 December: a cover page and a true/false key read as empty feedback."""
+    cover = ('Duration: 20 minutes\nLevel: Beginner\nTime: 10 minutes\nالمدة: 20 دقيقة\n'
+             'Answer: True\nCorrect answer: Yes\nالإجابة: صح\n')
+    assert ac.string_checks(cover) == [], ac.string_checks(cover)
+    for line in ('Explanation (a): Correct.', '     feedback: Correct. / صحيح.', 'التعليل (ب): خطأ.',
+                 'Feedback for option B: Incorrect.', 'التغذية الراجعة: إجابة صحيحة.', 'الشَّرح: صحيح.'):
+        found = ac.string_checks(line + '\n')
+        assert [f['category'] for f in found] == ['feedback'], (line, found)
+    full = 'Explanation (a): Correct. The slip must carry both signatures before the till is closed.\n'
+    assert ac.string_checks(full) == []
+
+
+@test
+def a_negative_question_closed_with_a_full_stop_is_still_a_question():
+    found = ac.string_checks('Which of the following is NOT a risk.\nأيّ مما يلي ليس من المخاطر.\n')
+    assert [f['where'] for f in found] == ['line 1', 'line 2'], found
+    assert ac.string_checks('No. What you find is not everything the firm holds.\n') == []
+    assert ac.string_checks('The form is not complete. It lacks a date.\n') == []
+
+
 def main() -> int:
     passed = sum(1 for _, ok, _ in RESULTS if ok)
     for name, ok, err in RESULTS:
