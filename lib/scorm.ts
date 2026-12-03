@@ -13,6 +13,13 @@ import { LessonDoc, type Block } from './schema/lesson.ts'
  * pagehide. On a later visit to a completed lesson the recorded score stays
  * and new answers are added after the earlier ones. Without an LMS the page still works and says it is in preview.
  *
+ * Known limits:
+ * - No resume: cmi.suspend_data is not written, so a learner who leaves half
+ *   way starts the page from the top (answers already sent stay in the LMS).
+ * - A retake keeps the first score: once the lesson is "completed", a later
+ *   visit with a higher score does not replace the recorded one.
+ * - sort_buckets and practice_sim blocks are left out; the CLI lists them.
+ *
  * One package per language: an LMS course usually has one language, and the
  * manifest's title and the page's dir follow it.
  */
@@ -174,8 +181,24 @@ function renderBlock(
             `<li><strong>${esc(pick(s.labelAr, s.labelEn))}</strong><br>${esc(pick(s.detailAr, s.detailEn))}</li>`,
         )
         .join('')}</ol>`
+    case 'compare_table': {
+      // A real table: the first cell of each row is its header, so a screen
+      // reader says which row a value belongs to. The wrapper scrolls sideways
+      // on a phone instead of squeezing the columns.
+      const cell = (c: { textAr: string; textEn: string }) => esc(pick(c.textAr, c.textEn))
+      return `<div class="card tbl" role="region" tabindex="0" aria-label="${esc(
+        pick(b.payload.captionAr, b.payload.captionEn),
+      )}"><table><caption>${esc(pick(b.payload.captionAr, b.payload.captionEn))}</caption><thead><tr>${b.payload.columns
+        .map((c) => `<th scope="col">${esc(pick(c.labelAr, c.labelEn))}</th>`)
+        .join('')}</tr></thead><tbody>${b.payload.rows
+        .map(
+          (r) =>
+            `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${cell(c)}</th>` : `<td>${cell(c)}</td>`)).join('')}</tr>`,
+        )
+        .join('')}</tbody></table></div>`
+    }
     default:
-      // compare_table, sort_buckets, practice_sim: not in the
+      // sort_buckets, practice_sim: not in the
       // prototype. Listed in the result so the CLI says what was left out.
       skipped.push(`${b.id} (${b.type})`)
       return ''
@@ -189,6 +212,8 @@ main{max-width:720px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.6rem;li
 .meta{color:var(--muted);font-size:.9rem}.level{margin-top:2.2rem;border-top:2px solid var(--ink);padding-top:.6rem;font-size:.85rem;letter-spacing:.04em;color:var(--muted)}
 .card,.kc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0}.card dt{font-weight:700}.card dd{margin:4px 0 0}
 .tip strong:first-child{display:block;color:var(--acc)}.flow{padding-inline-start:2.2em}.flow li{margin:8px 0}h3{font-size:1rem;margin:0 0 6px}
+.tbl{overflow-x:auto}.tbl:focus-visible{outline:3px solid var(--acc);outline-offset:2px}table{border-collapse:collapse;width:100%;font-size:.95rem}caption{caption-side:top;text-align:start;font-weight:700;padding-bottom:6px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}thead th{background:var(--bg)}tbody th{font-weight:600}
 .opts{list-style:none;padding:0;margin:8px 0}.opts li{margin:6px 0}
 button{font:inherit;text-align:start;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}button[disabled]{cursor:default}

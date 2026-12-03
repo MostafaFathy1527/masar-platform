@@ -65,6 +65,36 @@ describe('SCORM 1.2 export', () => {
     expect(files[1].data.toString('utf-8')).toMatch(/<ol class="card flow"><li><strong>First<\/strong><br>Listen<\/li><li><strong>Second/)
   })
 
+  it('renders a compare_table as a table with column and row headers', () => {
+    const cell = (en: string) => ({ textAr: `${en} (ع)`, textEn: en })
+    const withTable = structuredClone(lesson)
+    withTable.blocks.l1.push({
+      id: 'b_l1_table_test',
+      type: 'compare_table',
+      objectiveId: lesson.objectives[0],
+      payload: {
+        captionAr: 'مقارنة',
+        captionEn: 'Refund or <replacement>',
+        columns: [
+          { labelAr: 'الحالة', labelEn: 'Case' },
+          { labelAr: 'الإجراء', labelEn: 'Action' },
+        ],
+        rows: [
+          [cell('Within 14 days'), cell('Refund')],
+          [cell('After 14 days'), cell('Replacement')],
+        ],
+      },
+    })
+    const { files, skipped } = buildScorm(withTable, items, 'en')
+    expect(skipped).toEqual([])
+    const html = files[1].data.toString('utf-8')
+    expect(html).toContain('<caption>Refund or &lt;replacement&gt;</caption>')
+    expect(html).toContain('<th scope="col">Case</th><th scope="col">Action</th>')
+    expect(html).toContain('<tr><th scope="row">After 14 days</th><td>Replacement</td></tr>')
+    const ar = buildScorm(withTable, items, 'ar').files[1].data.toString('utf-8')
+    expect(ar).toContain('<th scope="row">Within 14 days (ع)</th><td>Refund (ع)</td>')
+  })
+
   it('escapes content and turns **bold** into strong', () => {
     expect(mdToHtml('a <b> **c**\n\n- x\n- y')).toBe('<p>a &lt;b&gt; <strong>c</strong></p>\n<ul><li>x</li><li>y</li></ul>')
   })
