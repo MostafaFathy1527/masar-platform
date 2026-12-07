@@ -13,9 +13,14 @@ import { LessonDoc, type Block } from './schema/lesson.ts'
  * pagehide. On a later visit to a completed lesson the recorded score stays
  * and new answers are added after the earlier ones. Without an LMS the page still works and says it is in preview.
  *
+ * Resume: each answer is also kept in cmi.suspend_data, and a learner who
+ * leaves before the end exits with "suspend". On the next visit the answered
+ * checks come back answered (same choice, same feedback) and only the rest are
+ * left to do; the score at the end counts both visits.
+ *
  * Known limits:
- * - No resume: cmi.suspend_data is not written, so a learner who leaves half
- *   way starts the page from the top (answers already sent stay in the LMS).
+ * - Resume brings back the knowledge checks only, not the scroll position or
+ *   the scenario and sort cards already opened.
  * - A retake keeps the first score: once the lesson is "completed", a later
  *   visit with a higher score does not replace the recorded one.
  * - practice_sim blocks are left out; the CLI lists them.
@@ -267,7 +272,7 @@ export const RUNTIME = `
   function pad(n, l) { n = String(n); while (n.length < l) n = '0' + n; return n; }
   function span(ms) { var s = ms / 1000, h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
     return pad(h, 4) + ':' + pad(m, 2) + ':' + (r < 10 ? '0' : '') + r.toFixed(2); }
-  var total = 0, answered = 0, correct = 0, n = 0, doneBefore = false;
+  var total = 0, answered = 0, correct = 0, n = 0, doneBefore = false, saved = {};
   if (api) {
     live = call('LMSInitialize', '') === 'true';
     if (live) {
@@ -278,22 +283,36 @@ export const RUNTIME = `
       doneBefore = st === 'completed' || st === 'passed';
       var c = parseInt(call('LMSGetValue', 'cmi.interactions._count'), 10);
       if (c > 0) n = c;
+      // Resume: answers kept from a visit that ended before the last check.
+      if (!doneBefore) {
+        try { var sd = JSON.parse(call('LMSGetValue', 'cmi.suspend_data') || '{}'); if (sd && sd.a) saved = sd.a; } catch (e) { saved = {}; }
+      }
       call('LMSCommit', '');
     }
   }
   var M = w.MasarScorm = {
     live: function () { return live; },
     setTotal: function (t) { total = t; },
+    // An answer kept from the last visit: [choice, 1 if right], or null. It
+    // counts again for the score, but nothing is sent to the LMS twice.
+    restore: function (key, ok) {
+      var s = saved[key];
+      if (!s || typeof s[0] !== 'string' || (ok && !ok(s[0]))) return null;
+      answered++; if (s[1] === 1) correct++;
+      return s;
+    },
     answer: function (key, choice, isRight) {
       answered++; if (isRight) correct++;
+      saved[key] = [String(choice), isRight ? 1 : 0];
       if (live) {
+        call('LMSSetValue', 'cmi.suspend_data', JSON.stringify({ a: saved }));
         var p = 'cmi.interactions.' + (n++) + '.';
         call('LMSSetValue', p + 'id', key);
         call('LMSSetValue', p + 'type', 'choice');
         call('LMSSetValue', p + 'student_response', String(choice));
         call('LMSSetValue', p + 'result', isRight ? 'correct' : 'wrong');
       }
-      if (answered >= total && total > 0) {
+      if (M.complete()) {
         if (live && !doneBefore) {
           call('LMSSetValue', 'cmi.core.score.min', '0');
           call('LMSSetValue', 'cmi.core.score.max', '100');
@@ -309,9 +328,11 @@ export const RUNTIME = `
     finish: function () {
       if (!live || finished) return; finished = true;
       call('LMSSetValue', 'cmi.core.session_time', span(Date.now() - started));
-      call('LMSSetValue', 'cmi.core.exit', '');
+      // "suspend" asks the LMS to resume next time; a finished lesson exits normally.
+      call('LMSSetValue', 'cmi.core.exit', total > 0 && answered >= total ? '' : 'suspend');
       call('LMSCommit', ''); call('LMSFinish', '');
     },
+    complete: function () { return total > 0 && answered >= total; },
     span: span
   };
   w.addEventListener('pagehide', M.finish);
@@ -325,21 +346,28 @@ const WIRING = `
   if (lms && !M.live()) lms.hidden = false;
   var checks = d.querySelectorAll('.kc');
   M.setTotal(checks.length);
+  function show(kc, btns, b, right) {
+    Array.prototype.forEach.call(btns, function (x) { x.disabled = true; if (x.getAttribute('data-correct') === '1') x.classList.add('right'); });
+    if (!right) b.classList.add('wrong');
+    var fb = b.parentNode.querySelector('.fb'), v = d.createElement('span');
+    v.className = 'verdict'; v.textContent = kc.getAttribute(right ? 'data-right' : 'data-wrong');
+    fb.insertBefore(v, fb.firstChild); fb.hidden = false; fb.setAttribute('role', 'status');
+    kc.querySelector('.why').hidden = false;
+  }
   Array.prototype.forEach.call(checks, function (kc) {
-    var btns = kc.querySelectorAll('.opt');
+    var btns = kc.querySelectorAll('.opt'), key = kc.getAttribute('data-key');
+    var pick = function (c) { return kc.querySelector('.opt[data-i="' + c + '"]'); };
+    var was = M.restore(key, pick);
+    if (was) { var wb = pick(was[0]); show(kc, btns, wb, wb.getAttribute('data-correct') === '1'); }
     Array.prototype.forEach.call(btns, function (b) {
       b.addEventListener('click', function () {
         var right = b.getAttribute('data-correct') === '1';
-        Array.prototype.forEach.call(btns, function (x) { x.disabled = true; if (x.getAttribute('data-correct') === '1') x.classList.add('right'); });
-        if (!right) b.classList.add('wrong');
-        var fb = b.parentNode.querySelector('.fb'), v = d.createElement('span');
-        v.className = 'verdict'; v.textContent = kc.getAttribute(right ? 'data-right' : 'data-wrong');
-        fb.insertBefore(v, fb.firstChild); fb.hidden = false; fb.setAttribute('role', 'status');
-        kc.querySelector('.why').hidden = false;
-        if (M.answer(kc.getAttribute('data-key'), b.getAttribute('data-i'), right)) d.getElementById('done').hidden = false;
+        show(kc, btns, b, right);
+        if (M.answer(key, b.getAttribute('data-i'), right)) d.getElementById('done').hidden = false;
       });
     });
   });
+  if (M.complete()) d.getElementById('done').hidden = false;
   // sort_buckets: practice, so nothing goes to the LMS.
   Array.prototype.forEach.call(d.querySelectorAll('.sort .sc'), function (sc) {
     var sec = sc.parentNode.parentNode, btns = sc.querySelectorAll('.pick');

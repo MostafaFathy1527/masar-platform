@@ -251,6 +251,51 @@ describe('SCORM page in a browser DOM', () => {
     expect(d.querySelectorAll('.verdict')).toHaveLength(2)
   })
 
+  it('resumes: answers come back from suspend_data, exit is suspend until the end, score counts both visits', async () => {
+    type Dom = { window: Window & typeof globalThis }
+    type Ctor = new (html: string, o: { runScripts: string; beforeParse(w: Window): void }) => Dom
+    const { JSDOM } = (await import(/* untyped */ 'jsdom' as string)) as { JSDOM: Ctor }
+    const html = buildScorm(lesson, items, 'en').files[1].data.toString('utf-8')
+    const store: Record<string, string> = { 'cmi.core.lesson_status': 'not attempted' }
+    const open = () =>
+      new JSDOM(html, {
+        runScripts: 'dangerously',
+        beforeParse(w: Window) {
+          ;(w as unknown as { API: unknown }).API = {
+            LMSInitialize: () => 'true',
+            LMSGetValue: (k: string) => store[k] ?? '',
+            LMSSetValue: (k: string, v: string) => ((store[k] = v), 'true'),
+            LMSCommit: () => 'true',
+            LMSFinish: () => 'true',
+          }
+        },
+      })
+    // Visit 1: answer only the first check (right), then leave.
+    const one = open()
+    const first = one.window.document.querySelectorAll('.kc')[0]
+    ;(first.querySelector('[data-correct="1"]') as HTMLButtonElement).click()
+    one.window.dispatchEvent(new one.window.Event('pagehide'))
+    expect(store['cmi.core.exit']).toBe('suspend')
+    expect(store['cmi.core.lesson_status']).toBe('incomplete')
+    expect(JSON.parse(store['cmi.suspend_data']).a).toEqual({ [first.getAttribute('data-key')!]: [first.querySelector('[data-correct="1"]')!.getAttribute('data-i'), 1] })
+    store['cmi.interactions._count'] = '1'
+    // Visit 2: the first check is shown answered, the second is still open.
+    const two = open()
+    const d = two.window.document
+    const checks = [...d.querySelectorAll('.kc')]
+    expect(checks[0].querySelector('.verdict')!.textContent).toBe('Correct answer.')
+    expect((checks[0].querySelector('.opt') as HTMLButtonElement).disabled).toBe(true)
+    expect(checks[1].querySelector('.verdict')).toBeNull()
+    expect(d.getElementById('done')!.hidden).toBe(true)
+    ;(checks[1].querySelector('[data-correct="0"]') as HTMLButtonElement).click()
+    expect(store['cmi.core.lesson_status']).toBe('completed')
+    expect(store['cmi.core.score.raw']).toBe('50')
+    expect(store['cmi.interactions.1.id']).toBe(checks[1].getAttribute('data-key'))
+    expect(store['cmi.interactions.2.id']).toBeUndefined()
+    two.window.dispatchEvent(new two.window.Event('pagehide'))
+    expect(store['cmi.core.exit']).toBe('')
+  })
+
   it('sort_buckets says right or wrong with the reason and sends nothing to the LMS', async () => {
     type Dom = { window: Window & typeof globalThis }
     type Ctor = new (html: string, o: { runScripts: string; beforeParse(w: Window): void }) => Dom
