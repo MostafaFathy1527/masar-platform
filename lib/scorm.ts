@@ -18,7 +18,9 @@ import { LessonDoc, type Block } from './schema/lesson.ts'
  *   way starts the page from the top (answers already sent stay in the LMS).
  * - A retake keeps the first score: once the lesson is "completed", a later
  *   visit with a higher score does not replace the recorded one.
- * - sort_buckets and practice_sim blocks are left out; the CLI lists them.
+ * - practice_sim blocks are left out; the CLI lists them.
+ * - sort_buckets is practice: each card asks for its group and says right or
+ *   wrong with the reason, but it is not part of the LMS score.
  *
  * One package per language: an LMS course usually has one language, and the
  * manifest's title and the page's dir follow it.
@@ -87,6 +89,7 @@ const T = {
     l1: 'المستوى الأول', l2: 'المستوى الثاني', l3: 'المستوى الثالث',
     tip: 'نصيحة عملية', takeaways: 'الخلاصة', example: 'مثال محلول', why: 'لماذا',
     answer: 'الخلاصة', check: 'سؤال للتحقق', scenario: 'موقف', minutes: 'دقيقة',
+    sort: 'صنّف', sortHow: 'لكل بطاقة، اختر التصنيف الذي تنتمي إليه.',
     preview: 'معاينة: لم يُعثر على نظام إدارة تعلّم، فلن يُسجَّل التقدّم.',
     done: 'أنهيت الأسئلة. سُجِّل الدرس مكتملاً.', donePlain: 'أنهيت أسئلة الدرس.',
     right: 'إجابة صحيحة.', wrong: 'ليست الإجابة الصحيحة.',
@@ -95,6 +98,7 @@ const T = {
     l1: 'Level 1', l2: 'Level 2', l3: 'Level 3',
     tip: 'On the job', takeaways: 'Takeaways', example: 'Worked example', why: 'Why',
     answer: 'Answer', check: 'Knowledge check', scenario: 'Scenario', minutes: 'min',
+    sort: 'Sort', sortHow: 'For each card, choose the group it belongs to.',
     preview: 'Preview: no LMS found, so progress is not recorded.',
     done: 'All questions answered. The lesson is recorded as completed.', donePlain: 'All questions answered.',
     right: 'Correct answer.', wrong: 'Not the correct answer.',
@@ -197,8 +201,29 @@ function renderBlock(
         )
         .join('')}</tbody></table></div>`
     }
+    case 'sort_buckets': {
+      // One question per card: the groups are its answer buttons. Same idea as
+      // the site's pick-then-place, but with no state across cards, so it works
+      // by keyboard and on a phone. Practice only: not counted in the score.
+      const groups = b.payload.buckets.map((g) => ({ id: g.id, label: esc(pick(g.labelAr, g.labelEn)) }))
+      return `<section class="card sort" data-right="${esc(t.right)}" data-wrong="${esc(t.wrong)}"><h3>${t.sort}</h3><p>${esc(
+        t.sortHow,
+      )}</p><ol class="cards">${b.payload.cards
+        .map(
+          (c) =>
+            `<li class="sc"><p><strong>${esc(pick(c.textAr, c.textEn))}</strong></p><div class="grp" role="group" aria-label="${esc(
+              pick(c.textAr, c.textEn),
+            )}">${groups
+              .map(
+                (g) =>
+                  `<button type="button" class="pick" data-correct="${g.id === c.bucketId ? 1 : 0}">${g.label}</button>`,
+              )
+              .join('')}</div><div class="fb" hidden>${esc(pick(c.whyAr, c.whyEn))}</div></li>`,
+        )
+        .join('')}</ol></section>`
+    }
     default:
-      // sort_buckets, practice_sim: not in the
+      // practice_sim: not in the
       // prototype. Listed in the result so the CLI says what was left out.
       skipped.push(`${b.id} (${b.type})`)
       return ''
@@ -215,6 +240,8 @@ main{max-width:720px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.6rem;li
 .tbl{overflow-x:auto}.tbl:focus-visible{outline:3px solid var(--acc);outline-offset:2px}table{border-collapse:collapse;width:100%;font-size:.95rem}caption{caption-side:top;text-align:start;font-weight:700;padding-bottom:6px}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}thead th{background:var(--bg)}tbody th{font-weight:600}
 .opts{list-style:none;padding:0;margin:8px 0}.opts li{margin:6px 0}
+.cards{list-style:none;padding:0;margin:8px 0}.sc{border-top:1px solid var(--line);padding:10px 0}.sc p{margin:0 0 6px}
+.grp{display:flex;flex-wrap:wrap;gap:8px}.grp button{width:auto;flex:1 1 9em}
 button{font:inherit;text-align:start;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}button[disabled]{cursor:default}
 .right{border-color:var(--ok);border-inline-start-width:5px}.wrong{border-color:var(--no);border-inline-start-width:5px}
@@ -310,6 +337,20 @@ const WIRING = `
         fb.insertBefore(v, fb.firstChild); fb.hidden = false; fb.setAttribute('role', 'status');
         kc.querySelector('.why').hidden = false;
         if (M.answer(kc.getAttribute('data-key'), b.getAttribute('data-i'), right)) d.getElementById('done').hidden = false;
+      });
+    });
+  });
+  // sort_buckets: practice, so nothing goes to the LMS.
+  Array.prototype.forEach.call(d.querySelectorAll('.sort .sc'), function (sc) {
+    var sec = sc.parentNode.parentNode, btns = sc.querySelectorAll('.pick');
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener('click', function () {
+        var right = b.getAttribute('data-correct') === '1';
+        Array.prototype.forEach.call(btns, function (x) { x.disabled = true; if (x.getAttribute('data-correct') === '1') x.classList.add('right'); });
+        if (!right) b.classList.add('wrong');
+        var fb = sc.querySelector('.fb'), v = d.createElement('span');
+        v.className = 'verdict'; v.textContent = sec.getAttribute(right ? 'data-right' : 'data-wrong');
+        fb.insertBefore(v, fb.firstChild); fb.hidden = false; fb.setAttribute('role', 'status');
       });
     });
   });

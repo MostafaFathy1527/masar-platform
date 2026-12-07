@@ -95,6 +95,19 @@ describe('SCORM 1.2 export', () => {
     expect(ar).toContain('<th scope="row">Within 14 days (ع)</th><td>Refund (ع)</td>')
   })
 
+  it('renders sort_buckets as one question per card with the groups as answers', () => {
+    const { files, skipped, checks } = buildScorm(withSort(), items, 'en')
+    expect(skipped).toEqual([])
+    expect(checks).toBe(buildScorm(lesson, items, 'en').checks)
+    const html = files[1].data.toString('utf-8')
+    expect(html).toContain('<h3>Sort</h3>')
+    expect(html).toContain(
+      '<div class="grp" role="group" aria-label="Item 6 days old"><button type="button" class="pick" data-correct="0">Refund</button><button type="button" class="pick" data-correct="1">Replace &amp; repair</button></div>',
+    )
+    const ar = buildScorm(withSort(), items, 'ar').files[1].data.toString('utf-8')
+    expect(ar).toContain('<strong>مضى 30 يومًا</strong>')
+  })
+
   it('escapes content and turns **bold** into strong', () => {
     expect(mdToHtml('a <b> **c**\n\n- x\n- y')).toBe('<p>a &lt;b&gt; <strong>c</strong></p>\n<ul><li>x</li><li>y</li></ul>')
   })
@@ -182,6 +195,26 @@ describe('plain page for a browser with no LMS', () => {
   })
 })
 
+function withSort() {
+  const l = structuredClone(lesson)
+  l.blocks.l2.push({
+    id: 'b_l2_sort_test',
+    type: 'sort_buckets',
+    objectiveId: lesson.objectives[0],
+    payload: {
+      buckets: [
+        { id: 'refund', labelAr: 'استرداد', labelEn: 'Refund' },
+        { id: 'replace', labelAr: 'استبدال وإصلاح', labelEn: 'Replace & repair' },
+      ],
+      cards: [
+        { id: 'c1', textAr: 'مضى 6 أيام', textEn: 'Item 6 days old', bucketId: 'replace', whyAr: 'سبب 1', whyEn: 'Reason one' },
+        { id: 'c2', textAr: 'مضى 30 يومًا', textEn: 'Item 30 days old', bucketId: 'refund', whyAr: 'سبب 2', whyEn: 'Reason two' },
+      ],
+    },
+  })
+  return l
+}
+
 describe('SCORM page in a browser DOM', () => {
   it('answers both checks, says right or wrong in words, and marks the lesson completed', async () => {
     // jsdom ships without types here; only the constructor is used.
@@ -216,5 +249,38 @@ describe('SCORM page in a browser DOM', () => {
     // A second click on an answered check changes nothing.
     ;(checks[0].querySelector('.opt') as HTMLButtonElement).click()
     expect(d.querySelectorAll('.verdict')).toHaveLength(2)
+  })
+
+  it('sort_buckets says right or wrong with the reason and sends nothing to the LMS', async () => {
+    type Dom = { window: Window & typeof globalThis }
+    type Ctor = new (html: string, o: { runScripts: string; beforeParse(w: Window): void }) => Dom
+    const { JSDOM } = (await import(/* untyped */ 'jsdom' as string)) as { JSDOM: Ctor }
+    const html = buildScorm(withSort(), items, 'en').files[1].data.toString('utf-8')
+    const sets: string[] = []
+    const dom = new JSDOM(html, {
+      runScripts: 'dangerously',
+      beforeParse(w: Window) {
+        ;(w as unknown as { API: unknown }).API = {
+          LMSInitialize: () => 'true',
+          LMSGetValue: () => 'not attempted',
+          LMSSetValue: (k: string) => (sets.push(k), 'true'),
+          LMSCommit: () => 'true',
+          LMSFinish: () => 'true',
+        }
+      },
+    })
+    const d = dom.window.document
+    const before = sets.length
+    const cards = [...d.querySelectorAll('.sort .sc')]
+    expect(cards).toHaveLength(2)
+    ;(cards[0].querySelector('[data-correct="1"]') as HTMLButtonElement).click()
+    ;(cards[1].querySelector('[data-correct="0"]') as HTMLButtonElement).click()
+    const fbs = cards.map((c) => c.querySelector('.fb') as HTMLElement)
+    expect(fbs.map((f) => f.hidden)).toEqual([false, false])
+    expect(fbs.map((f) => f.textContent)).toEqual(['Correct answer.Reason one', 'Not the correct answer.Reason two'])
+    expect(cards[1].querySelector('.wrong')!.textContent).toBe('Replace & repair')
+    expect(cards[1].querySelector('.right')!.textContent).toBe('Refund')
+    expect(sets.length).toBe(before)
+    expect(d.getElementById('done')!.hidden).toBe(true)
   })
 })
