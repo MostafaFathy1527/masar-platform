@@ -98,6 +98,21 @@ def a_negative_question_closed_with_a_full_stop_is_still_a_question():
     assert ac.string_checks('The form is not complete. It lacks a date.\n') == []
 
 
+@test
+def case_pass_flags_tone_and_other_action_but_not_an_option_quote():
+    opts = [
+        {'option': 'Withdraw the message and', 'option_right': False, 'consequence_positive': True, 'other_action': ''},
+        {'option': 'Report to the officer', 'option_right': True, 'consequence_positive': True,
+         'other_action': 'withdrawal rarely works'},
+        {'option': 'Resend the statement and', 'option_right': False, 'consequence_positive': False,
+         'other_action': 'Report to the officer now'},
+        {'option': 'Wait until tomorrow and', 'option_right': False, 'consequence_positive': False, 'other_action': ''},
+    ]
+    got = [f['quote'] for f in ac.case_findings(opts)]
+    assert got == ['Withdraw the message and', 'Report to the officer'], got
+    assert all(f['category'] == 'scenario' for f in ac.case_findings(opts))
+
+
 def main() -> int:
     passed = sum(1 for _, ok, _ in RESULTS if ok)
     for name, ok, err in RESULTS:

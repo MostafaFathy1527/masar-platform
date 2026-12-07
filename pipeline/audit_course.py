@@ -98,6 +98,51 @@ Reply with JSON only:
   "fix": "<one sentence: what to change>"}}]}}
 An empty list is a valid answer when the module has no real defect."""
 
+# Case-study pass (7 December): the report prompt read whole Arabic-only modules and missed
+# rotated consequences in 2 of 2 reads (1 December). scenario_probe v3 got better results by
+# making the reader join each option to its own consequence in one "because" sentence, so
+# --report now asks that in a second, separate call over the same text.
+CASE_PROMPT = """The document below is a training module in the sender's own layout. Find every
+case study or branching scenario in it: a situation, then options the learner can choose, each
+followed by the result or consequence shown for that option.
+
+For each option, answer three questions, in this order:
+1. option_right: reading only the situation and what the module teaches, is this option the
+   right thing to do? Decide this BEFORE you read the consequence under it.
+2. consequence_positive: does the consequence shown under it present the choice as right or
+   good (true), or describe a bad outcome or a mistake (false)?
+3. other_action: does the consequence talk about an action that is not this option (for
+   example another option's action)? Quote those words, or "" if none.
+
+Document:
+{doc}
+
+Reply with JSON only (an empty list when the module has no case study):
+{{"options": [{{"option": "<the first five words of the option, copied>",
+  "option_right": true or false, "consequence_positive": true or false,
+  "other_action": "<words, or empty>", "reason": "<one short sentence>"}}]}}"""
+
+
+def case_findings(options: list[dict]) -> list[dict]:
+    """One scenario finding per option whose consequence does not fit it: the consequence praises
+    a wrong option or faults the right one, or it describes another action. Decided here from
+    the reader's three answers, not by asking it for a verdict (it took the consequence's word
+    for whether an option was right, 7 December)."""
+    out = []
+    starts = [(o.get('option') or '')[:12] for o in options]
+    for o in options:
+        tone = o.get('option_right') is not None and o.get('option_right') != o.get('consequence_positive')
+        other = (o.get('other_action') or '').strip()
+        if any(x and x in other for x in starts):  # it quoted an option, not a consequence (7 Dec, real PRV-01)
+            other = ''
+        if tone or other:
+            why = 'its tone does not match whether the option is right' if tone else f'it describes another action ("{other}")'
+            out.append({'where': o.get('option', ''), 'category': 'scenario', 'quote': o.get('option', ''),
+                        'problem': f"The consequence shown under this option does not fit it: {why}. {o.get('reason', '')}".strip(),
+                        'fix': 'Put under this option the consequence of this option.'})
+    return out
+
+
 REPORT_CATEGORIES = CATEGORIES[:-1] + ('stem_cue', 'language', 'other')
 PATTERN_AT = 5  # this many model findings in one category read as one pattern, not N points
 
@@ -292,12 +337,19 @@ def report_markdown(name: str, findings: list[dict], model: str, usage: dict) ->
     return '\n'.join(lines)
 
 
-def review(path: Path, model: str, region: str) -> tuple[list[dict], dict]:
+def review(path: Path, model: str, region: str, cases: bool = True) -> tuple[list[dict], dict]:
     text = path.read_text(encoding='utf-8')
     found = string_checks(text)
     prompt = REPORT_PROMPT.format(doc=text, cats=', '.join(REPORT_CATEGORIES))
     raw, usage = judge_bedrock.call_bedrock(prompt, model, region, max_tokens=3000)
     model_found = merge_patterns(judge_bedrock.extract_json(raw).get('findings', []))
+    if cases:
+        raw2, usage2 = judge_bedrock.call_bedrock(CASE_PROMPT.format(doc=text), model, region,
+                                                  max_tokens=3000)
+        usage = {k: usage.get(k, 0) + usage2.get(k, 0) for k in set(usage) | set(usage2)}
+        case = case_findings(judge_bedrock.extract_json(raw2).get('options', []))
+        if case:  # the case pass reads each option on its own; drop the first pass's scenario points
+            model_found = [f for f in model_found if f.get('category') != 'scenario'] + case
     seen = {(f['category'], f['quote']) for f in found}
     for f in model_found:
         if (f.get('category'), f.get('quote')) not in seen:
@@ -314,10 +366,12 @@ def main(argv=None) -> int:
     ap.add_argument('--samples', default=','.join(cj.SAMPLES))
     ap.add_argument('--build-only', action='store_true')
     ap.add_argument('--report', type=Path, help='review this one plain-text document')
+    ap.add_argument('--no-case-pass', action='store_true',
+                    help='--report without the second, per-option case-study call')
     args = ap.parse_args(argv)
     if args.report:
         model = args.models.split(',')[0]
-        found, usage = review(args.report, model, args.region)
+        found, usage = review(args.report, model, args.region, cases=not args.no_case_pass)
         Path(args.out).write_text(report_markdown(args.report.name, found, model, usage), encoding='utf-8')
         print(f'{len(found)} finding(s) -> {args.out}; usage {usage}')
         return 0
