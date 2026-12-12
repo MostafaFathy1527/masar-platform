@@ -26,6 +26,14 @@ import { LessonDoc, type Block } from './schema/lesson.ts'
  * - practice_sim blocks are left out; the CLI lists them.
  * - sort_buckets is practice: each card asks for its group and says right or
  *   wrong with the reason, but it is not part of the LMS score.
+ * - SCORM 1.2 caps cmi.suspend_data at 4096 characters. One saved answer
+ *   costs about 22 (an item key like CS-01-KC-01 plus [choice, 0|1]), so
+ *   roughly 180 checks fit in one lesson. Past the cap the page stops updating
+ *   suspend_data (the last copy that fit stays, still valid JSON) instead of
+ *   sending a value the LMS would cut or refuse; the score and the
+ *   interactions are still recorded, only resume forgets the later answers.
+ * - A lesson with no knowledge checks never completes from the page, and it
+ *   exits with "" (not "suspend"): there is nothing to resume.
  *
  * One package per language: an LMS course usually has one language, and the
  * manifest's title and the page's dir follow it.
@@ -305,7 +313,9 @@ export const RUNTIME = `
       answered++; if (isRight) correct++;
       saved[key] = [String(choice), isRight ? 1 : 0];
       if (live) {
-        call('LMSSetValue', 'cmi.suspend_data', JSON.stringify({ a: saved }));
+        // SCORM 1.2 caps suspend_data at 4096 characters: never send more.
+        var sd = JSON.stringify({ a: saved });
+        if (sd.length <= 4096) call('LMSSetValue', 'cmi.suspend_data', sd);
         var p = 'cmi.interactions.' + (n++) + '.';
         call('LMSSetValue', p + 'id', key);
         call('LMSSetValue', p + 'type', 'choice');
@@ -328,8 +338,9 @@ export const RUNTIME = `
     finish: function () {
       if (!live || finished) return; finished = true;
       call('LMSSetValue', 'cmi.core.session_time', span(Date.now() - started));
-      // "suspend" asks the LMS to resume next time; a finished lesson exits normally.
-      call('LMSSetValue', 'cmi.core.exit', total > 0 && answered >= total ? '' : 'suspend');
+      // "suspend" asks the LMS to resume next time; a finished lesson, or one
+      // with no checks at all, exits normally.
+      call('LMSSetValue', 'cmi.core.exit', total > 0 && answered < total ? 'suspend' : '');
       call('LMSCommit', ''); call('LMSFinish', '');
     },
     complete: function () { return total > 0 && answered >= total; },

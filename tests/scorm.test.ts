@@ -296,6 +296,64 @@ describe('SCORM page in a browser DOM', () => {
     expect(store['cmi.core.exit']).toBe('')
   })
 
+  it('never sends suspend_data over the SCORM 1.2 cap of 4096 characters', async () => {
+    type Dom = { window: Window & typeof globalThis }
+    type Ctor = new (html: string, o: { runScripts: string; beforeParse(w: Window): void }) => Dom
+    const { JSDOM } = (await import(/* untyped */ 'jsdom' as string)) as { JSDOM: Ctor }
+    const html = buildScorm(lesson, items, 'en').files[1].data.toString('utf-8')
+    // A saved copy just under the cap, as a long lesson would leave it.
+    const a: Record<string, [string, number]> = {}
+    for (let i = 0; JSON.stringify({ a }).length < 4080; i++) a[`X-${String(i).padStart(4, '0')}`] = ['1', 1]
+    const near = JSON.stringify({ a })
+    const store: Record<string, string> = { 'cmi.core.lesson_status': 'incomplete', 'cmi.suspend_data': near }
+    const sent: string[] = []
+    const dom = new JSDOM(html, {
+      runScripts: 'dangerously',
+      beforeParse(w: Window) {
+        ;(w as unknown as { API: unknown }).API = {
+          LMSInitialize: () => 'true',
+          LMSGetValue: (k: string) => store[k] ?? '',
+          LMSSetValue: (k: string, v: string) => (k === 'cmi.suspend_data' && sent.push(v), (store[k] = v), 'true'),
+          LMSCommit: () => 'true',
+          LMSFinish: () => 'true',
+        }
+      },
+    })
+    const first = dom.window.document.querySelectorAll('.kc')[0]
+    ;(first.querySelector('[data-correct="1"]') as HTMLButtonElement).click()
+    // The answer would push it past 4096: nothing is sent, the old copy stays valid.
+    expect(sent).toEqual([])
+    expect(store['cmi.suspend_data']).toBe(near)
+    // The interaction itself is still recorded.
+    expect(store['cmi.interactions.0.id']).toBe(first.getAttribute('data-key'))
+  })
+
+  it('a lesson with no knowledge checks exits with "" instead of "suspend"', async () => {
+    type Dom = { window: Window & typeof globalThis }
+    type Ctor = new (html: string, o: { runScripts: string; beforeParse(w: Window): void }) => Dom
+    const { JSDOM } = (await import(/* untyped */ 'jsdom' as string)) as { JSDOM: Ctor }
+    const none = structuredClone(lesson)
+    for (const lv of ['l1', 'l2', 'l3'] as const)
+      none.blocks[lv] = (none.blocks[lv] ?? []).filter((b: { type: string }) => b.type !== 'knowledge_check')
+    const { files, checks } = buildScorm(none, items, 'en')
+    expect(checks).toBe(0)
+    const store: Record<string, string> = { 'cmi.core.lesson_status': 'not attempted' }
+    const dom = new JSDOM(files[1].data.toString('utf-8'), {
+      runScripts: 'dangerously',
+      beforeParse(w: Window) {
+        ;(w as unknown as { API: unknown }).API = {
+          LMSInitialize: () => 'true',
+          LMSGetValue: (k: string) => store[k] ?? '',
+          LMSSetValue: (k: string, v: string) => ((store[k] = v), 'true'),
+          LMSCommit: () => 'true',
+          LMSFinish: () => 'true',
+        }
+      },
+    })
+    dom.window.dispatchEvent(new dom.window.Event('pagehide'))
+    expect(store['cmi.core.exit']).toBe('')
+  })
+
   it('sort_buckets says right or wrong with the reason and sends nothing to the LMS', async () => {
     type Dom = { window: Window & typeof globalThis }
     type Ctor = new (html: string, o: { runScripts: string; beforeParse(w: Window): void }) => Dom
