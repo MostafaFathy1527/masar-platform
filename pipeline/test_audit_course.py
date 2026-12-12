@@ -123,5 +123,20 @@ def main() -> int:
     return 0 if passed == len(RESULTS) else 1
 
 
+
+@test
+def case_pass_keeps_first_pass_scenario_points_it_does_not_cover():
+    case = [{'category': 'scenario', 'quote': 'Keep both entries because they show variety.'}]
+    first = [
+        {'category': 'scenario', 'quote': 'Keep both entries because they show variety. Result: the reader'},
+        {'category': 'scenario', 'quote': 'The deadline is today and the manager is on leave'},
+        {'category': 'language', 'quote': 'Keep both entries because they show variety.'},
+        {'category': 'scenario', 'quote': ''},
+    ]
+    got = [f['quote'] for f in ac.drop_covered(first, case)]
+    assert got == ['The deadline is today and the manager is on leave',
+                   'Keep both entries because they show variety.', ''], got
+
+
 if __name__ == '__main__':
     raise SystemExit(main())

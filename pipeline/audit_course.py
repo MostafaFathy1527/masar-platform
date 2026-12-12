@@ -143,6 +143,22 @@ def case_findings(options: list[dict]) -> list[dict]:
     return out
 
 
+def drop_covered(first: list[dict], case: list[dict]) -> list[dict]:
+    """Drop a first-pass scenario point only when its quote overlaps an option the case pass
+    flagged; keep the others (an unrealistic situation is not a consequence mismatch;
+    Tarek's review, 7 December)."""
+    def norm(t):
+        return ' '.join((t or '').split())
+
+    flagged = [norm(c.get('quote'))[:40] for c in case if norm(c.get('quote'))]
+
+    def covered(f):
+        q = norm(f.get('quote'))
+        return bool(q) and any(x in q or q[:40] in x for x in flagged)
+
+    return [f for f in first if f.get('category') != 'scenario' or not covered(f)]
+
+
 REPORT_CATEGORIES = CATEGORIES[:-1] + ('stem_cue', 'language', 'other')
 PATTERN_AT = 5  # this many model findings in one category read as one pattern, not N points
 
@@ -348,8 +364,8 @@ def review(path: Path, model: str, region: str, cases: bool = True) -> tuple[lis
                                                   max_tokens=3000)
         usage = {k: usage.get(k, 0) + usage2.get(k, 0) for k in set(usage) | set(usage2)}
         case = case_findings(judge_bedrock.extract_json(raw2).get('options', []))
-        if case:  # the case pass reads each option on its own; drop the first pass's scenario points
-            model_found = [f for f in model_found if f.get('category') != 'scenario'] + case
+        if case:  # the case pass reads each option on its own; it replaces only the points it covers
+            model_found = drop_covered(model_found, case) + case
     seen = {(f['category'], f['quote']) for f in found}
     for f in model_found:
         if (f.get('category'), f.get('quote')) not in seen:
