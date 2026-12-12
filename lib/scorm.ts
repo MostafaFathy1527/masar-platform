@@ -23,7 +23,8 @@ import { LessonDoc, type Block } from './schema/lesson.ts'
  *   the scenario and sort cards already opened.
  * - A retake keeps the first score: once the lesson is "completed", a later
  *   visit with a higher score does not replace the recorded one.
- * - practice_sim blocks are left out; the CLI lists them.
+ * - practice_sim is not inside the package: the learner sees a note that the
+ *   exercise runs on the platform (no link), and the CLI lists the block.
  * - sort_buckets is practice: each card asks for its group and says right or
  *   wrong with the reason, but it is not part of the LMS score.
  * - SCORM 1.2 caps cmi.suspend_data at 4096 characters. One saved answer
@@ -106,6 +107,8 @@ const T = {
     preview: 'معاينة: لم يُعثر على نظام إدارة تعلّم، فلن يُسجَّل التقدّم.',
     done: 'أنهيت الأسئلة. سُجِّل الدرس مكتملاً.', donePlain: 'أنهيت أسئلة الدرس.',
     right: 'إجابة صحيحة.', wrong: 'ليست الإجابة الصحيحة.',
+    practice: 'تدريب تطبيقي',
+    practiceNote: 'هذا الجزء تدريب تفاعلي يعمل على منصة مسار، وليس داخل هذه الحزمة. اسأل مسؤول التدريب عن طريقة الوصول إليه.',
   },
   en: {
     l1: 'Level 1', l2: 'Level 2', l3: 'Level 3',
@@ -115,6 +118,8 @@ const T = {
     preview: 'Preview: no LMS found, so progress is not recorded.',
     done: 'All questions answered. The lesson is recorded as completed.', donePlain: 'All questions answered.',
     right: 'Correct answer.', wrong: 'Not the correct answer.',
+    practice: 'Applied practice',
+    practiceNote: 'This part is an interactive exercise that runs on the Masār platform and is not inside this package. Ask your training lead how to reach it.',
   },
 } as const
 
@@ -235,11 +240,13 @@ function renderBlock(
         )
         .join('')}</ol></section>`
     }
-    default:
-      // practice_sim: not in the
-      // prototype. Listed in the result so the CLI says what was left out.
+    case 'practice_sim':
+      // The workbench reads its dataset from the database, so it cannot run
+      // inside a self-contained SCO. The learner sees a plain note (no link:
+      // nothing in the page reaches outside the LMS), and the block is still
+      // listed as skipped so the CLI says the exercise itself is not inside.
       skipped.push(`${b.id} (${b.type})`)
-      return ''
+      return `<section class="card sim" data-sim-slug="${esc(b.payload.simSlug)}"><h3>${t.practice}</h3><p>${t.practiceNote}</p></section>`
   }
 }
 

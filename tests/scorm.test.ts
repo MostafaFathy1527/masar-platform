@@ -95,6 +95,25 @@ describe('SCORM 1.2 export', () => {
     expect(ar).toContain('<th scope="row">Within 14 days (ع)</th><td>Refund (ع)</td>')
   })
 
+  it('shows practice_sim as a note with no link, and still lists it as not inside the package', () => {
+    const withSim = structuredClone(lesson)
+    withSim.levels = [...new Set([...withSim.levels, 'L3'])]
+    withSim.blocks.l3 = [
+      ...(withSim.blocks.l3 ?? []),
+      { id: 'b_l3_sim_test', type: 'practice_sim', objectiveId: lesson.objectives[0], payload: { simSlug: 'claim-review' } },
+    ]
+    const { files, skipped, checks } = buildScorm(withSim, items, 'en')
+    expect(skipped).toEqual(['b_l3_sim_test (practice_sim)'])
+    expect(checks).toBe(buildScorm(lesson, items, 'en').checks)
+    const html = files[1].data.toString('utf-8')
+    expect(html).toContain('<section class="card sim" data-sim-slug="claim-review"><h3>Applied practice</h3>')
+    expect(html).toContain('not inside this package')
+    expect(html).not.toMatch(/(src|href)="https?:/)
+    expect(html).not.toContain('/practice/claim-review')
+    const ar = buildScorm(withSim, items, 'ar').files[1].data.toString('utf-8')
+    expect(ar).toContain('<h3>تدريب تطبيقي</h3>')
+  })
+
   it('renders sort_buckets as one question per card with the groups as answers', () => {
     const { files, skipped, checks } = buildScorm(withSort(), items, 'en')
     expect(skipped).toEqual([])
