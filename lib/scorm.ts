@@ -371,9 +371,9 @@ export const RUNTIME = `
     finish: function () {
       if (!live || finished) return; finished = true;
       call('LMSSetValue', 'cmi.core.session_time', span(Date.now() - started));
-      // "suspend" asks the LMS to resume next time; a finished lesson, or one
-      // with no checks at all, exits normally.
-      call('LMSSetValue', 'cmi.core.exit', total > 0 && answered < total ? 'suspend' : '');
+      // "suspend" asks the LMS to resume next time; a finished lesson (also
+      // when it is only reopened to read), or one with no checks, exits normally.
+      call('LMSSetValue', 'cmi.core.exit', !doneBefore && total > 0 && answered < total ? 'suspend' : '');
       call('LMSCommit', ''); call('LMSFinish', '');
     },
     complete: function () { return total > 0 && answered >= total; },

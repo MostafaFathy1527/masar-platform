@@ -313,6 +313,12 @@ describe('SCORM page in a browser DOM', () => {
     expect(store['cmi.interactions.2.id']).toBeUndefined()
     two.window.dispatchEvent(new two.window.Event('pagehide'))
     expect(store['cmi.core.exit']).toBe('')
+    // Visit 3: the finished lesson is only reopened and closed, so there is nothing to resume.
+    const three = open()
+    three.window.dispatchEvent(new three.window.Event('pagehide'))
+    expect(store['cmi.core.exit']).toBe('')
+    expect(store['cmi.core.lesson_status']).toBe('completed')
+    expect(store['cmi.core.score.raw']).toBe('50')
   })
 
   it('never sends suspend_data over the SCORM 1.2 cap of 4096 characters', async () => {
