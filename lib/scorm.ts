@@ -18,6 +18,11 @@ import { LessonDoc, type Block } from './schema/lesson.ts'
  * checks come back answered (same choice, same feedback) and only the rest are
  * left to do; the score at the end counts both visits.
  *
+ * A "select all that apply" check is answered with a button once the learner
+ * has chosen. It earns the same partial credit as on the platform (scoreItem in
+ * lib/assessment/scoring.ts); the LMS interaction says "correct" only for the
+ * exact set, and student_response lists the choices as "0,2".
+ *
  * Known limits:
  * - Resume brings back the knowledge checks only, not the scroll position or
  *   the scenario and sort cards already opened.
@@ -72,6 +77,12 @@ function readItems(json: unknown): ItemDoc[] {
     if (it.type === 'MCQ_SINGLE' && it.options.filter((o) => o.isCorrect).length !== 1) {
       throw new Error(`item ${it.key} needs exactly one correct option`)
     }
+    if (it.type === 'MULTI_SELECT') {
+      const right = it.options.filter((o) => o.isCorrect).length
+      if (right < 2 || right === it.options.length) {
+        throw new Error(`item ${it.key} needs at least two correct options and at least one wrong one`)
+      }
+    }
     return it
   })
 }
@@ -107,6 +118,8 @@ const T = {
     preview: 'معاينة: لم يُعثر على نظام إدارة تعلّم، فلن يُسجَّل التقدّم.',
     done: 'أنهيت الأسئلة. سُجِّل الدرس مكتملاً.', donePlain: 'أنهيت أسئلة الدرس.',
     right: 'إجابة صحيحة.', wrong: 'ليست الإجابة الصحيحة.',
+    all: 'اختر كل ما ينطبق.', submit: 'تحقّق من إجابتي', part: 'إجابة صحيحة جزئيًا.',
+    optRight: 'صحيح', optWrong: 'غير صحيح', chose: ' — اخترتها',
     practice: 'تدريب تطبيقي',
     practiceNote: 'هذا الجزء تدريب تفاعلي يعمل على منصة مسار، وليس داخل هذه الحزمة. اسأل مسؤول التدريب عن طريقة الوصول إليه.',
   },
@@ -118,6 +131,8 @@ const T = {
     preview: 'Preview: no LMS found, so progress is not recorded.',
     done: 'All questions answered. The lesson is recorded as completed.', donePlain: 'All questions answered.',
     right: 'Correct answer.', wrong: 'Not the correct answer.',
+    all: 'Select all that apply.', submit: 'Check my answer', part: 'Partly correct.',
+    optRight: 'Correct', optWrong: 'Not correct', chose: ' — you chose this',
     practice: 'Applied practice',
     practiceNote: 'This part is an interactive exercise that runs on the Masār platform and is not inside this package. Ask your training lead how to reach it.',
   },
@@ -125,17 +140,23 @@ const T = {
 
 function renderCheck(item: ItemDoc, loc: ScormLocale, t: (typeof T)[ScormLocale]): string {
   const pick = (ar: string, en: string) => (loc === 'ar' ? ar : en)
+  const multi = item.type === 'MULTI_SELECT'
   const opts = item.options
     .map(
       (o, i) =>
-        `<li><button type="button" class="opt" data-i="${i}" data-correct="${o.isCorrect ? 1 : 0}">${esc(
+        `<li><button type="button" class="opt"${multi ? ' aria-pressed="false"' : ''} data-i="${i}" data-correct="${o.isCorrect ? 1 : 0}">${esc(
           pick(o.textAr, o.textEn),
         )}</button><div class="fb" hidden>${esc(pick(o.feedbackAr ?? '', o.feedbackEn ?? ''))}</div></li>`,
     )
     .join('')
-  return `<section class="kc" data-key="${esc(item.key)}" data-right="${esc(t.right)}" data-wrong="${esc(t.wrong)}"><h3>${t.check}</h3><p class="stem">${esc(
+  const words = multi
+    ? ` data-multi="1" data-part="${esc(t.part)}" data-opt-right="${esc(t.optRight)}" data-opt-wrong="${esc(t.optWrong)}" data-chose="${esc(t.chose)}"`
+    : ''
+  return `<section class="kc" data-key="${esc(item.key)}" data-right="${esc(t.right)}" data-wrong="${esc(t.wrong)}"${words}><h3>${t.check}</h3><p class="stem">${esc(
     pick(item.stemAr, item.stemEn),
-  )}</p><ol class="opts">${opts}</ol><p class="why" hidden>${esc(pick(item.rationaleAr ?? '', item.rationaleEn ?? ''))}</p></section>`
+  )}</p>${multi ? `<p class="how">${t.all}</p>` : ''}<ol class="opts">${opts}</ol>${
+    multi ? `<button type="button" class="go" disabled>${t.submit}</button>` : ''
+  }<p class="why" hidden>${esc(pick(item.rationaleAr ?? '', item.rationaleEn ?? ''))}</p></section>`
 }
 
 function renderBlock(
@@ -187,7 +208,7 @@ function renderBlock(
     case 'knowledge_check': {
       const item = items.get(b.payload.itemRef)
       if (!item) throw new Error(`knowledge_check ${b.id} points at ${b.payload.itemRef}, which is not in items.json`)
-      if (item.type !== 'MCQ_SINGLE') {
+      if (item.type !== 'MCQ_SINGLE' && item.type !== 'MULTI_SELECT') {
         skipped.push(`${b.id} (${item.type})`)
         return ''
       }
@@ -265,7 +286,10 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-al
 button{font:inherit;text-align:start;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}button[disabled]{cursor:default}
 .right{border-color:var(--ok);border-inline-start-width:5px}.wrong{border-color:var(--no);border-inline-start-width:5px}
-.verdict{font-weight:700;margin-inline-end:.4em}
+.how{color:var(--muted);font-size:.95rem;margin:4px 0}.opt[aria-pressed="true"]:not([disabled]){border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.opt[aria-pressed]::before{content:"\\2610";margin-inline-end:.5em}.opt[aria-pressed="true"]::before{content:"\\2611"}
+.go{width:auto;margin:4px 0 8px;font-weight:600}.go[disabled]{color:var(--muted)}
+.mark{font-weight:600}.verdict{font-weight:700;margin-inline-end:.4em}
 .fb{padding:6px 12px;color:var(--muted);font-size:.95rem}.why{font-size:.95rem}
 #lms{font-size:.85rem;color:var(--muted);border:1px dashed var(--line);padding:6px 10px;border-radius:6px}
 `
@@ -308,17 +332,19 @@ export const RUNTIME = `
   var M = w.MasarScorm = {
     live: function () { return live; },
     setTotal: function (t) { total = t; },
-    // An answer kept from the last visit: [choice, 1 if right], or null. It
+    // An answer kept from the last visit: [choice, credit 0 to 1], or null. It
     // counts again for the score, but nothing is sent to the LMS twice.
     restore: function (key, ok) {
       var s = saved[key];
       if (!s || typeof s[0] !== 'string' || (ok && !ok(s[0]))) return null;
-      answered++; if (s[1] === 1) correct++;
+      answered++; if (s[1] > 0 && s[1] <= 1) correct += s[1];
       return s;
     },
-    answer: function (key, choice, isRight) {
-      answered++; if (isRight) correct++;
-      saved[key] = [String(choice), isRight ? 1 : 0];
+    // credit: true/false, or a part of 1 for "select all that apply".
+    answer: function (key, choice, credit) {
+      credit = Math.round(Number(credit) * 10000) / 10000;
+      answered++; correct += credit;
+      saved[key] = [String(choice), credit];
       if (live) {
         // SCORM 1.2 caps suspend_data at 4096 characters: never send more.
         var sd = JSON.stringify({ a: saved });
@@ -327,7 +353,7 @@ export const RUNTIME = `
         call('LMSSetValue', p + 'id', key);
         call('LMSSetValue', p + 'type', 'choice');
         call('LMSSetValue', p + 'student_response', String(choice));
-        call('LMSSetValue', p + 'result', isRight ? 'correct' : 'wrong');
+        call('LMSSetValue', p + 'result', credit === 1 ? 'correct' : 'wrong');
       }
       if (M.complete()) {
         if (live && !doneBefore) {
@@ -372,7 +398,41 @@ const WIRING = `
     fb.insertBefore(v, fb.firstChild); fb.hidden = false; fb.setAttribute('role', 'status');
     kc.querySelector('.why').hidden = false;
   }
+  // "Select all that apply": toggles, then one button. Every option then says
+  // in words whether it belongs, and which ones the learner chose.
+  function multi(kc) {
+    var btns = Array.prototype.slice.call(kc.querySelectorAll('.opt')), key = kc.getAttribute('data-key'), go = kc.querySelector('.go');
+    function on(b) { return b.getAttribute('aria-pressed') === 'true'; }
+    function reveal() {
+      var need = 0, hits = 0, miss = 0;
+      btns.forEach(function (b) {
+        var ok = b.getAttribute('data-correct') === '1', fb = b.parentNode.querySelector('.fb'), v = d.createElement('span');
+        if (ok) need++;
+        if (on(b)) { if (ok) hits++; else miss++; }
+        b.disabled = true; if (ok) b.classList.add('right'); else if (on(b)) b.classList.add('wrong');
+        v.className = 'mark'; v.textContent = kc.getAttribute(ok ? 'data-opt-right' : 'data-opt-wrong') + (on(b) ? kc.getAttribute('data-chose') : '') + ': ';
+        fb.insertBefore(v, fb.firstChild); fb.hidden = false;
+      });
+      var credit = Math.max(0, hits - miss) / need, why = kc.querySelector('.why'), w = d.createElement('span');
+      w.className = 'verdict'; w.textContent = kc.getAttribute(credit === 1 ? 'data-right' : credit > 0 ? 'data-part' : 'data-wrong');
+      why.insertBefore(w, why.firstChild); why.hidden = false; why.setAttribute('role', 'status'); go.hidden = true;
+      return credit;
+    }
+    function at(i) { return btns.filter(function (b) { return b.getAttribute('data-i') === i; })[0]; }
+    var was = M.restore(key, function (c) { return c.split(',').every(at); });
+    if (was) { was[0].split(',').forEach(function (i) { at(i).setAttribute('aria-pressed', 'true'); }); reveal(); }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.setAttribute('aria-pressed', on(b) ? 'false' : 'true'); go.disabled = !btns.some(on);
+      });
+    });
+    go.addEventListener('click', function () {
+      var picked = btns.filter(on).map(function (b) { return b.getAttribute('data-i'); }).join(',');
+      if (M.answer(key, picked, reveal())) d.getElementById('done').hidden = false;
+    });
+  }
   Array.prototype.forEach.call(checks, function (kc) {
+    if (kc.getAttribute('data-multi')) return multi(kc);
     var btns = kc.querySelectorAll('.opt'), key = kc.getAttribute('data-key');
     var pick = function (c) { return kc.querySelector('.opt[data-i="' + c + '"]'); };
     var was = M.restore(key, pick);

@@ -406,3 +406,83 @@ describe('SCORM page in a browser DOM', () => {
     expect(d.getElementById('done')!.hidden).toBe(true)
   })
 })
+
+/** CS-01 with its second check turned into "select all that apply": right = 0, 1 and 2, wrong = the rest. */
+function withMulti() {
+  const it = structuredClone(items)
+  it.items[1].type = 'MULTI_SELECT'
+  it.items[1].options.forEach((o: { isCorrect: boolean }, i: number) => (o.isCorrect = i < 3))
+  return it
+}
+
+describe('select all that apply', () => {
+  type Dom = { window: Window & typeof globalThis }
+  type Ctor = new (html: string, o: { runScripts: string; beforeParse(w: Window): void }) => Dom
+  async function opener(store: Record<string, string>) {
+    const { JSDOM } = (await import(/* untyped */ 'jsdom' as string)) as { JSDOM: Ctor }
+    const { files, skipped, checks } = buildScorm(lesson, withMulti(), 'en')
+    expect(skipped).toEqual([])
+    expect(checks).toBe(2)
+    return () =>
+      new JSDOM(files[1].data.toString('utf-8'), {
+        runScripts: 'dangerously',
+        beforeParse(w: Window) {
+          ;(w as unknown as { API: unknown }).API = {
+            LMSInitialize: () => 'true',
+            LMSGetValue: (k: string) => store[k] ?? '',
+            LMSSetValue: (k: string, v: string) => ((store[k] = v), 'true'),
+            LMSCommit: () => 'true',
+            LMSFinish: () => 'true',
+          }
+        },
+      })
+  }
+  const parts = (dom: Dom) => {
+    const kc = dom.window.document.querySelector('.kc[data-multi]')!
+    return { kc, opts: [...kc.querySelectorAll('.opt')] as HTMLButtonElement[], go: kc.querySelector('.go') as HTMLButtonElement }
+  }
+
+  it.each([
+    { picks: [0, 1, 2], raw: '100', result: 'correct', verdict: 'Correct answer.' },
+    { picks: [0, 2], raw: '83', result: 'wrong', verdict: 'Partly correct.' },
+    { picks: [3], raw: '50', result: 'wrong', verdict: 'Not the correct answer.' },
+    { picks: [0, 3], raw: '50', result: 'wrong', verdict: 'Not the correct answer.' },
+  ])('picks $picks: $verdict score $raw, and the same after a resume', async ({ picks, raw, result, verdict }) => {
+    const store: Record<string, string> = { 'cmi.core.lesson_status': 'not attempted' }
+    const open = await opener(store)
+    const one = open()
+    const { kc, opts, go } = parts(one)
+    expect(go.disabled).toBe(true)
+    // A choice can be taken back before checking, and nothing is sent until then.
+    opts[1].click()
+    opts[1].click()
+    expect(go.disabled).toBe(true)
+    for (const i of picks) opts[i].click()
+    expect(store['cmi.suspend_data']).toBeUndefined()
+    go.click()
+    expect(kc.querySelector('.verdict')!.textContent).toBe(verdict)
+    expect(store['cmi.interactions.0.student_response']).toBe(picks.join(','))
+    expect(store['cmi.interactions.0.result']).toBe(result)
+    expect(opts.every((o) => o.disabled)).toBe(true)
+    expect([...kc.querySelectorAll('.mark')].map((m) => m.textContent)).toEqual(
+      opts.map((_, i) => `${i < 3 ? 'Correct' : 'Not correct'}${picks.includes(i) ? ' — you chose this' : ''}: `),
+    )
+    one.window.dispatchEvent(new one.window.Event('pagehide'))
+    store['cmi.interactions._count'] = '1'
+    // Next visit: same choices, same verdict; the other check finishes the lesson.
+    const two = open()
+    const again = parts(two)
+    expect(again.kc.querySelector('.verdict')!.textContent).toBe(verdict)
+    expect(again.opts.flatMap((o, i) => (o.getAttribute('aria-pressed') === 'true' ? [i] : []))).toEqual(picks)
+    expect(again.go.hidden).toBe(true)
+    ;(two.window.document.querySelector('.kc:not([data-multi]) [data-correct="1"]') as HTMLButtonElement).click()
+    expect(store['cmi.core.lesson_status']).toBe('completed')
+    expect(store['cmi.core.score.raw']).toBe(raw)
+  })
+
+  it('refuses an item whose key cannot tell answers apart', () => {
+    const all = withMulti()
+    all.items[1].options.forEach((o: { isCorrect: boolean }) => (o.isCorrect = true))
+    expect(() => buildScorm(lesson, all, 'en')).toThrow(/at least one wrong/)
+  })
+})
