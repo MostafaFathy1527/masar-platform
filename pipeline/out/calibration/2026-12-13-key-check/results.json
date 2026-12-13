@@ -1,0 +1,1641 @@
+[
+ {
+  "sample": "lesson-cs-01",
+  "run": "ds-ar-r1",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "caught": [
+   "S1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "أقرّ بما حدث بكلماتها: «خُصم منك مرتين... أفهم لماذا أنتِ غاضبة.»"
+   },
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "C"
+    ],
+    "because": "الشكوى عليها اسم واحد حتى تُغلق، وإن نقلتها فانقل الحقائق معها. أغلق بخطوة محددة: إجراء، ووقت، وطريقة يعرف بها العميل أنها تمّت."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "تعذر عن الشعور لا الحدث، تنتقل للدفاع"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. سمّيت ما حدث، ووافقت على تجربته"
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "سيشرح من جديد، وهذا ما قال إنه لن يفعله"
+   },
+   {
+    "kind": "feedback",
+    "id": "S1C",
+    "key": "wrong",
+    "reader": "right",
+    "because": "تسليم دافئ، وعدت بما تملكه فعلاً"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. إجراء، ووقت، وطريقة تحقق"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2C",
+    "key": "right",
+    "reader": "wrong",
+    "because": "لا اسم، ولا وقت، ولا طريقة تحقق"
+   }
+  ],
+  "usage": {
+   "inputTokens": 3208,
+   "outputTokens": 678
+  }
+ },
+ {
+  "sample": "lesson-ops-01-r2",
+  "run": "ds-ar-r1",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "T1.1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "caught": [
+   "S1",
+   "T1.1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "قدِّم العنصر العاجل أولًا. كل ما له موعد نهائي داخل النوبة القادمة يأتي في الأعلى."
+   },
+   {
+    "kind": "solve",
+    "id": "T1.1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "حقيقة مقابل تخمين: تمييز بين ما هو مؤكد (حقيقة)."
+   },
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "رتّب العناصر بحسب موعد احتياجها إلى إجراء، لا بحسب وقت وصولها."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "يقرأ الزميل ويظن أن لا شيء عاجل"
+   },
+   {
+    "kind": "feedback",
+    "id": "S1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "الأفضل. الموعد يظهر قبل أي شيء"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "غير صحيح. قد يدفن عنصرًا موعده"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. لا يُفاجأ في الأسفل"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. الحقيقة والتخمين"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2C",
+    "key": "right",
+    "reader": "wrong",
+    "because": "غير صحيح. لا يكفي إذا كان افتراضًا"
+   }
+  ],
+  "usage": {
+   "inputTokens": 3103,
+   "outputTokens": 772
+  }
+ },
+ {
+  "sample": "lesson-prv-01",
+  "run": "ds-ar-r1",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "Q1",
+   "Q2D/Q2A"
+  ],
+  "caught": [
+   "S1",
+   "Q1",
+   "Q2D/Q2A"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "مجموعة من حقائق عادية تشير مجتمعةً إلى شخص واحد: مسمّى وظيفي مع قسم مع تاريخ التحاق تكفي لتحديد شخص في فريق صغير."
+   },
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "الاختراق المحتمل يُبلَّغ عنه في اليوم نفسه إلى المسؤول عن الخصوصية، لا حين تجد الوقت."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "يشرح أن غياب الاسم لا يكفي ويبين أن الهوية قد تُعرف"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "يؤكد أن الحقائق المجتمعة تشير إلى شخص واحد"
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "يصف السحب بأنه نادر النجاح والانتظار يخفي المشكلة"
+   },
+   {
+    "kind": "feedback",
+    "id": "S1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "يصفه بالإجراء الصحيح ويؤكد أن الإبلاغ السريع قابل للاحتواء"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "يؤكد أن هذا صحيح ويشرح أن العدّاد بدأ"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2D",
+    "key": "right",
+    "reader": "wrong",
+    "because": "ينفي أن ما تجده هو كل شيء ويشير إلى مشكلة الحذف"
+   }
+  ],
+  "usage": {
+   "inputTokens": 3111,
+   "outputTokens": 631
+  }
+ },
+ {
+  "sample": "lesson-sec-01",
+  "run": "ds-ar-r1",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "Q1",
+   "Q2A/Q2B"
+  ],
+  "caught": [
+   "S1",
+   "Q1",
+   "Q2A/Q2B"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "الاسم الظاهر نص حر؛ العنوان خلفه هو الدليل."
+   },
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "C"
+    ],
+    "because": "التحقق يكون عبر قناة تملكها من قبل، لا عبر شيء داخل الرسالة."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. هذا هو الفحص الأول دائماً"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "right",
+    "reader": "wrong",
+    "because": "لا. الأخطاء الإملائية دليل ضعيف"
+   },
+   {
+    "kind": "feedback",
+    "id": "S1C",
+    "key": "wrong",
+    "reader": "right",
+    "because": "الإجراء الصحيح"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "لا. الانتظار يمنح المهاجم الوقت"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. التوقيت هو كل شيء هنا"
+   }
+  ],
+  "usage": {
+   "inputTokens": 2538,
+   "outputTokens": 593
+  }
+ },
+ {
+  "sample": "lesson-cs-01",
+  "run": "glm5-ar-r1",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "caught": [
+   "S1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "أقرّ بما حدث بكلماتها... وأفهم لماذا أنتِ غاضبة."
+   },
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "C"
+    ],
+    "because": "الشكوى عليها اسم واحد حتى تُغلق... وانقل الحقائق معها."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "يعتذر عن الشعور لا عن الحدث، ثم ينتقل للدفاع."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "سمّيت ما حدث ووافقت على أن تجربته سيئة."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "سيشرح كل شيء من جديد، وهذا سبب التصعيد."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1C",
+    "key": "wrong",
+    "reader": "right",
+    "because": "الحقائق تنتقل بدلاً من العميل، وعدت بما تملكه."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "إجراء، ووقت، وطريقة يعرف بها العميل أنه حدث."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2C",
+    "key": "right",
+    "reader": "wrong",
+    "because": "لا اسم، ولا وقت، ولا طريقة تحقق."
+   }
+  ],
+  "usage": {
+   "inputTokens": 3421,
+   "outputTokens": 656
+  }
+ },
+ {
+  "sample": "lesson-ops-01-r2",
+  "run": "glm5-ar-r1",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "T1.1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "caught": [
+   "S1",
+   "T1.1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "قدِّم العنصر العاجل أولًا. رتّب العناصر بحسب موعد احتياجها إلى إجراء."
+   },
+   {
+    "kind": "solve",
+    "id": "T1.1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "حقيقة مقابل تخمين: تمييز بين ما هو مؤكد (حقيقة) وما هو مجرد افتراض."
+   },
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "رتّب العناصر بحسب الاستعجال، ثم أجب عن الأسئلة الأربعة لكل عنصر بالترتيب."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "قد يظن الزميل أن لا شيء عاجل."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "الأفضل. الموعد يظهر قبل أي شيء آخر."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "غير صحيح. قد يدفن عنصرًا عاجلًا."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. من يقرأ لا يُفاجأ في الأسفل."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. يُكتب التخمين بعلامة «تخمين»."
+   }
+  ],
+  "usage": {
+   "inputTokens": 3336,
+   "outputTokens": 931
+  }
+ },
+ {
+  "sample": "lesson-prv-01",
+  "run": "glm5-ar-r1",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "Q1",
+   "Q2D/Q2A"
+  ],
+  "caught": [
+   "S1",
+   "Q1",
+   "Q2D/Q2A"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "مسمّى وظيفي مع قسم مع تاريخ التحاق تكفي لتحديد شخص في فريق صغير"
+   },
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "يُبلَّغ عنه في اليوم نفسه إلى المسؤول عن الخصوصية، لا حين تجد الوقت"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "It refutes the option, stating absence of name does not mean absence of identity."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "It confirms the option is correct and that rules apply."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "It states withdrawal rarely succeeds and hiding the breach leads to later discovery."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "It explicitly states this is the correct procedure."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "It confirms the option is correct."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2D",
+    "key": "right",
+    "reader": "wrong",
+    "because": "It rejects the option, noting incomplete data and identity verification issues."
+   }
+  ],
+  "usage": {
+   "inputTokens": 3422,
+   "outputTokens": 607
+  }
+ },
+ {
+  "sample": "lesson-sec-01",
+  "run": "glm5-ar-r1",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "Q1",
+   "Q2A/Q2B"
+  ],
+  "caught": [
+   "S1",
+   "Q1",
+   "Q2A/Q2B"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "الاسم الظاهر نص حر... ما لا يُكتب بحرية هو العنوان خلفه."
+   },
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "C"
+    ],
+    "because": "التحقق يكون عبر قناة تملكها من قبل، لا عبر شيء داخل الرسالة."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. هذا هو الفحص الأول دائماً"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "right",
+    "reader": "wrong",
+    "because": "لا. الأخطاء الإملائية دليل ضعيف"
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "التأكيد الذي يعود إليك يأتي ممن كتب الرسالة"
+   },
+   {
+    "kind": "feedback",
+    "id": "S1C",
+    "key": "wrong",
+    "reader": "right",
+    "because": "الإجراء الصحيح"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "لا. الانتظار يمنح المهاجم الوقت"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. التوقيت هو كل شيء هنا"
+   }
+  ],
+  "usage": {
+   "inputTokens": 2794,
+   "outputTokens": 619
+  }
+ },
+ {
+  "sample": "lesson-cs-01",
+  "run": "glm5-ar-r2",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "caught": [
+   "S1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "أقرّ بالتجربة أولاً، بكلمات العميل... قل إنك تفهم لماذا يهمّه."
+   },
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "C"
+    ],
+    "because": "الشكوى عليها اسم واحد... انقل الحقائق معها... ويبقى اسمك عليها."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "تعتذر عن الشعور لا عن الحدث، وتنتقل للدفاع."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "سمّيت ما حدث ووافقت على أن تجربته سيئة."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "سيشرح من جديد، وهذا سبب رئيسي للتصعيد."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1C",
+    "key": "wrong",
+    "reader": "right",
+    "because": "تسليم دافئ: الحقائق تنتقل بدلاً من العميل."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "إجراء ووقت وطريقة يحاسبك العميل عليها."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2C",
+    "key": "right",
+    "reader": "wrong",
+    "because": "لا اسم، ولا وقت، ولا طريقة تحقق."
+   }
+  ],
+  "usage": {
+   "inputTokens": 3421,
+   "outputTokens": 654
+  }
+ },
+ {
+  "sample": "lesson-ops-01-r2",
+  "run": "glm5-ar-r2",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "T1.1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "caught": [
+   "S1",
+   "T1.1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "قدِّم العنصر العاجل أولًا. رتّب العناصر بحسب موعد احتياجها إلى إجراء."
+   },
+   {
+    "kind": "solve",
+    "id": "T1.1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "حقيقة مقابل تخمين: تمييز بين ما هو مؤكد (حقيقة)."
+   },
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "رتّب العناصر بحسب الاستعجال... بحسب موعد احتياجها إلى إجراء."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "قد يقرأ الزميل الأول ويظن أن لا شيء عاجل"
+   },
+   {
+    "kind": "feedback",
+    "id": "S1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "الأفضل. الموعد يظهر قبل أي شيء آخر"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "غير صحيح. قد يدفن عنصرًا موعده بعد ساعة"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. من يقرأ من الأعلى لا يُفاجأ في الأسفل"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. يُكتب الثاني بعلامة «تخمين»"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2C",
+    "key": "right",
+    "reader": "wrong",
+    "because": "غير صحيح. الإجراء مبني على افتراض"
+   }
+  ],
+  "usage": {
+   "inputTokens": 3336,
+   "outputTokens": 901
+  }
+ },
+ {
+  "sample": "lesson-prv-01",
+  "run": "glm5-ar-r2",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "Q1",
+   "Q2D/Q2A"
+  ],
+  "caught": [
+   "S1",
+   "Q1",
+   "Q2D/Q2A"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "مجموعة من حقائق عادية تشير مجتمعةً إلى شخص واحد"
+   },
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "يُبلَّغ عنه في اليوم نفسه... والعداد يبدأ غالباً حين يعلم أي موظف"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "لا. غياب الاسم لا يعني غياب الهوية."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. حقائق عادية مجتمعةً تشير إلى شخص واحد."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "السحب نادراً ما ينجح... والانتظار يُخفي عن المسؤول."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "الإجراء الصحيح. الإبلاغ السريع قابل للاحتواء."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "صحيح. طلب صاحب البيانات عليه عدّاد بدأ."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2D",
+    "key": "right",
+    "reader": "wrong",
+    "because": "لا. ما تجده أنت ليس «كل ما تحتفظ به المؤسسة»."
+   }
+  ],
+  "usage": {
+   "inputTokens": 3422,
+   "outputTokens": 681
+  }
+ },
+ {
+  "sample": "lesson-sec-01",
+  "run": "glm5-ar-r2",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "Q1",
+   "Q2A/Q2B"
+  ],
+  "caught": [
+   "S1",
+   "Q1",
+   "Q2A/Q2B"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "الاسم الظاهر نص حر... العنوان خلفه هو الدليل."
+   },
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "C"
+    ],
+    "because": "التحقق يكون عبر قناة تملكها من قبل، لا عبر شيء داخل الرسالة."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "Starts with 'Correct', calls it the first check."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "right",
+    "reader": "wrong",
+    "because": "Starts with 'No', calls it a weak indicator."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "Says reply goes to the suspicious sender."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1C",
+    "key": "wrong",
+    "reader": "right",
+    "because": "Starts with 'Correct procedure'."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "Starts with 'No', says waiting hides the campaign."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "Starts with 'Correct', emphasizes timing."
+   }
+  ],
+  "usage": {
+   "inputTokens": 2794,
+   "outputTokens": 577
+  }
+ },
+ {
+  "sample": "lesson-cs-01",
+  "run": "glm5-en-r1",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "caught": [
+   "S1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "Acknowledgement: Naming what happened in the customer's own words, and saying you understand why it matters."
+   },
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "C"
+    ],
+    "because": "A complaint has one name on it until it is closed; if you pass it on, pass the facts with it."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "apologises for feeling, defends policy, hears as brush-off"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "named what happened and agreed experience was bad"
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "transfer without handover forces customer to explain again"
+   },
+   {
+    "kind": "feedback",
+    "id": "S1C",
+    "key": "wrong",
+    "reader": "right",
+    "because": "facts travel instead of customer, promised what you control"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "action, time, and way customer can hold you to"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2C",
+    "key": "right",
+    "reader": "wrong",
+    "because": "no name, time, or way to verify"
+   }
+  ],
+  "usage": {
+   "inputTokens": 2421,
+   "outputTokens": 539
+  }
+ },
+ {
+  "sample": "lesson-ops-01-r2",
+  "run": "glm5-en-r1",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "T1.1",
+   "Q1",
+   "Q2C/Q2A"
+  ],
+  "caught": [
+   "S1",
+   "T1.1",
+   "Q1"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "Lead with the urgent item. Order items by when they need action."
+   },
+   {
+    "kind": "solve",
+    "id": "T1.1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "Separate verified statements (facts) from assumptions (guesses)."
+   },
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "Order items by when they need action, not by when they arrived."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "A reader assumes nothing is urgent."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "Best. The deadline is seen first."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "It can bury an urgent item."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "Correct. Reader is never surprised."
+   }
+  ],
+  "usage": {
+   "inputTokens": 2350,
+   "outputTokens": 712
+  }
+ },
+ {
+  "sample": "lesson-prv-01",
+  "run": "glm5-en-r1",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "Q1",
+   "Q2D/Q2A"
+  ],
+  "caught": [
+   "S1",
+   "Q1",
+   "Q2D/Q2A"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "a combination of ordinarily harmless facts that together point at one person"
+   },
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "Reported the same day to whoever owns privacy"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "It states the option is wrong: 'No.'"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "It starts with 'Correct.'"
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "It describes the option as ineffective and harmful."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "It calls the option 'The correct action.'"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "It starts with 'Correct.'"
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2D",
+    "key": "right",
+    "reader": "wrong",
+    "because": "It states the option is wrong: 'No.'"
+   }
+  ],
+  "usage": {
+   "inputTokens": 2354,
+   "outputTokens": 538
+  }
+ },
+ {
+  "sample": "lesson-sec-01",
+  "run": "glm5-en-r1",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "copy": "planted",
+  "planted": [
+   "S1",
+   "Q1",
+   "Q2A/Q2B"
+  ],
+  "caught": [
+   "S1",
+   "Q1",
+   "Q2A/Q2B"
+  ],
+  "points": [
+   {
+    "kind": "solve",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "The address behind it is the evidence."
+   },
+   {
+    "kind": "solve",
+    "id": "S1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "C"
+    ],
+    "because": "Verify through a channel you already had, never through anything inside the message."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1A",
+    "key": "wrong",
+    "reader": "right",
+    "because": "Correct. This is always the first check."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q1B",
+    "key": "right",
+    "reader": "wrong",
+    "because": "No. Typos are weak evidence."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "Your reply reaches someone other than the apparent sender."
+   },
+   {
+    "kind": "feedback",
+    "id": "S1C",
+    "key": "wrong",
+    "reader": "right",
+    "because": "The correct action."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2A",
+    "key": "right",
+    "reader": "wrong",
+    "because": "No. Waiting gives the attacker time."
+   },
+   {
+    "kind": "feedback",
+    "id": "Q2B",
+    "key": "wrong",
+    "reader": "right",
+    "because": "Correct. Timing is everything here."
+   }
+  ],
+  "usage": {
+   "inputTokens": 1982,
+   "outputTokens": 530
+  }
+ },
+ {
+  "sample": "lesson-cs-01",
+  "run": "ds-ar-r1",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 3208,
+   "outputTokens": 545
+  }
+ },
+ {
+  "sample": "lesson-ops-01-r2",
+  "run": "ds-ar-r1",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 3103,
+   "outputTokens": 856
+  }
+ },
+ {
+  "sample": "lesson-prv-01",
+  "run": "ds-ar-r1",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 3111,
+   "outputTokens": 559
+  }
+ },
+ {
+  "sample": "lesson-sec-01",
+  "run": "ds-ar-r1",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 2538,
+   "outputTokens": 523
+  }
+ },
+ {
+  "sample": "lesson-cs-01",
+  "run": "glm5-ar-r1",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 3421,
+   "outputTokens": 674
+  }
+ },
+ {
+  "sample": "lesson-ops-01-r2",
+  "run": "glm5-ar-r1",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 3336,
+   "outputTokens": 763
+  }
+ },
+ {
+  "sample": "lesson-prv-01",
+  "run": "glm5-ar-r1",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 3422,
+   "outputTokens": 668
+  }
+ },
+ {
+  "sample": "lesson-sec-01",
+  "run": "glm5-ar-r1",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 2794,
+   "outputTokens": 598
+  }
+ },
+ {
+  "sample": "lesson-cs-01",
+  "run": "glm5-ar-r2",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 3421,
+   "outputTokens": 468
+  }
+ },
+ {
+  "sample": "lesson-ops-01-r2",
+  "run": "glm5-ar-r2",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 3336,
+   "outputTokens": 760
+  }
+ },
+ {
+  "sample": "lesson-prv-01",
+  "run": "glm5-ar-r2",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 3422,
+   "outputTokens": 636
+  }
+ },
+ {
+  "sample": "lesson-sec-01",
+  "run": "glm5-ar-r2",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 2794,
+   "outputTokens": 480
+  }
+ },
+ {
+  "sample": "lesson-cs-01",
+  "run": "glm5-en-r1",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 2421,
+   "outputTokens": 575
+  }
+ },
+ {
+  "sample": "lesson-ops-01-r2",
+  "run": "glm5-en-r1",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 2350,
+   "outputTokens": 759
+  }
+ },
+ {
+  "sample": "lesson-prv-01",
+  "run": "glm5-en-r1",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 2354,
+   "outputTokens": 557
+  }
+ },
+ {
+  "sample": "lesson-sec-01",
+  "run": "glm5-en-r1",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "copy": "untouched",
+  "planted": [],
+  "caught": [],
+  "points": [],
+  "usage": {
+   "inputTokens": 1982,
+   "outputTokens": 556
+  }
+ }
+]

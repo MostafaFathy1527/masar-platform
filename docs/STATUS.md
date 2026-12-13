@@ -2,6 +2,17 @@
 
 Update this file at the end of every session. It is the first thing the next session reads.
 
+## 13 December 2026: the answer key checked by a reader who never sees it
+
+- `pipeline/key_check.py` (experiment, not a gate): the model solves a lesson's exercises from
+  its teaching text with the key removed, and says what each option's feedback argues for; code
+  compares both with the key. On the four samples: 51 of 52 planted faults caught over four
+  reads, 0 points on 16 untouched reads. Planted faults are plain ones; faults a person writes
+  are subtler and it finds a minority of them, so it is a list for the reader of the lesson.
+- A third question (does a good example keep the lesson's own rules?) failed twice and is out.
+- Report: `pipeline/out/calibration/2026-12-13-key-check/README.md`. Next: an advisory line in
+  `run_lesson.py` after the gates, if the reviewer agrees.
+
 ## 1 December 2026: the module review on a Word layout and on Arabic alone
 
 - The weekly panel of 30 November rented the two-card node (2 x 32 GB), put every layer of
