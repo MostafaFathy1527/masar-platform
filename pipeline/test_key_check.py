@@ -65,6 +65,23 @@ def planted_faults_change_the_key_and_leave_the_original_alone():
     assert kc.caught(['S1', 'Q2A/Q2B'], [{'kind': 'also', 'id': 'S1'}, {'kind': 'feedback', 'id': 'Q2B'}]) == ['Q2A/Q2B']
 
 
+def a_feedback_entry_the_reader_leaves_out_is_said():
+    got = kc.compare_feedback(PAIRS, [])
+    assert [(g['kind'], g['id']) for g in got] == [('unanswered', 'Q1A'), ('unanswered', 'Q1B'), ('unanswered', 'Q1C')], got
+    got = kc.compare_feedback(PAIRS, [{'id': 'Q1A', 'says': 'right'}, {'id': 'Q1B', 'says': 'wrong'}])
+    assert [(g['kind'], g['id']) for g in got] == [('unanswered', 'Q1C')], got
+
+
+def traded_feedback_on_two_options_stays_as_a_weak_point():
+    two = [('S1A', '', '', '', True), ('S1B', '', '', '', False)]
+    got = kc.compare_feedback(two, [{'id': 'S1A', 'says': 'wrong'}, {'id': 'S1B', 'says': 'right'}])
+    assert [(g['kind'], g['id']) for g in got] == [('feedback-weak', 'S1A'), ('feedback-weak', 'S1B')], got
+    assert kc.caught(['S1A/S1B'], got) == ['S1A/S1B']
+    # three or more options all reversed is still the question, not a fault
+    assert kc.compare_feedback(PAIRS, [{'id': 'Q1A', 'says': 'wrong'}, {'id': 'Q1B', 'says': 'right'},
+                                       {'id': 'Q1C', 'says': 'right'}]) == []
+
+
 if __name__ == '__main__':
     tests = [v for v in list(globals().values()) if callable(v) and getattr(v, '__module__', '') == '__main__']
     bad = 0

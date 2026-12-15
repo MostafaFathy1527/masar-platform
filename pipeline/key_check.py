@@ -139,22 +139,36 @@ def compare_answers(key: dict, answers: list[dict]) -> list[dict]:
 
 def compare_feedback(pairs: list[tuple], entries: list[dict]) -> list[dict]:
     """Only a sentence that says the opposite of the key counts; 'unclear' never does, because
-    plenty of fair feedback names one merit and then the fault."""
+    plenty of fair feedback names one merit and then the fault. An entry the reader leaves out
+    is said, as compare_answers does: silence is not "no points"."""
     right = {p[0]: p[4] for p in pairs}
-    out = []
+    out, seen = [], set()
     flips: dict[str, int] = {}
     for e in entries:
         i = str(e.get('id', '')).strip('[]')
-        if i in right and e.get('says') == ('wrong' if right[i] else 'right'):
+        if i not in right or i in seen:
+            continue
+        seen.add(i)
+        if e.get('says') == ('wrong' if right[i] else 'right'):
             out.append({'kind': 'feedback', 'id': i, 'key': 'right' if right[i] else 'wrong',
                         'reader': e['says'], 'because': e.get('because', '')})
             flips[i[:-1]] = flips.get(i[:-1], 0) + 1
     # "Which of these would you delete?": the sentence faults the thing, and choosing it is right.
-    # When every option of a question reads the other way round, that is the question, not a fault.
+    # When every option of a question reads the other way round, that is the question, not a fault,
+    # unless there are only two options: then right and wrong feedback traded looks exactly the
+    # same, so it stays as a weak point for a person instead of being dropped.
     size: dict[str, int] = {}
     for i in right:
         size[i[:-1]] = size.get(i[:-1], 0) + 1
-    return [f for f in out if flips[f['id'][:-1]] < size[f['id'][:-1]]]
+    kept = []
+    for f in out:
+        q = f['id'][:-1]
+        if flips[q] < size[q]:
+            kept.append(f)
+        elif size[q] <= 2:
+            kept.append({**f, 'kind': 'feedback-weak',
+                         'note': 'both options read the other way round: traded feedback, or the question asks for the bad one'})
+    return kept + [{'kind': 'unanswered', 'id': i} for i in right if i not in seen]
 
 
 def plant(lesson: dict, bank: dict) -> tuple[dict, dict, list[str]]:
@@ -202,7 +216,7 @@ def caught(ids: list[str], points: list[dict]) -> list[str]:
     """A planted key counts only when the solver disagrees with it; traded feedback only when the
     feedback question names one of the two options."""
     solve = {p['id'] for p in points if p['kind'] == 'solve'}
-    fb = {p['id'] for p in points if p['kind'] == 'feedback'}
+    fb = {p['id'] for p in points if p['kind'] in ('feedback', 'feedback-weak')}
     return [i for i in ids if (set(i.split('/')) & fb if '/' in i else i in solve)]
 
 
