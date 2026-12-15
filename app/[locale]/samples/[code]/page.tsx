@@ -57,7 +57,8 @@ const COPY = {
     notRun: 'لم يُشغَّل',
     files: 'الملفات في المستودع',
     allSamples: 'كل العينات',
-    commission: 'اطلب درسًا من مادتك',
+    commission: 'اطلب درسك الأول مجانًا',
+    commissionNote: 'أرسل مادة درس واحد أو موضوعًا واحدًا، وتصلك مسودة مع تقرير البوابات خلال خمسة أيام عمل، من دون التزام.',
     disclaimer: 'محتوى تدريبي أصلي من معرفة عامة. كل الجهات والأشخاص خياليون للتدريب فقط. ليس استشارة قانونية أو تنظيمية.',
   },
   en: {
@@ -78,7 +79,8 @@ const COPY = {
     notRun: 'Not run',
     files: 'Files in the repository',
     allSamples: 'All samples',
-    commission: 'Commission one from your material',
+    commission: 'Get your first lesson free',
+    commissionNote: 'Send one lesson\'s worth of material, or just one topic. A draft with its gate report comes back within five working days, with no commitment.',
     disclaimer: 'Original training content from public knowledge. Every organisation and person is fictional and for training only. Not legal or regulatory advice.',
   },
 } as const
@@ -206,6 +208,9 @@ export default async function SamplePage({
             <a className="btn-primary" href={`/${l}/commission`}>{t.commission}</a>
             {' '}
             <a className="link" href={`/${l}/samples`} style={{ marginInlineStart: '1rem' }}>{t.allSamples}</a>
+          </p>
+          <p style={{ marginBlockStart: '0.5rem', fontSize: '0.875rem', lineHeight: 1.65, color: 'var(--color-muted)', maxInlineSize: '36rem' }}>
+            {t.commissionNote}
           </p>
 
           <footer className="rule-top" style={{ marginBlockStart: '2rem', paddingBlockStart: '1.5rem', fontSize: '0.75rem', lineHeight: 1.65, color: 'var(--color-muted)' }}>
