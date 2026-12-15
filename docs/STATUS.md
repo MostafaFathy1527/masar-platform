@@ -2,6 +2,62 @@
 
 Update this file at the end of every session. It is the first thing the next session reads.
 
+## 13 December 2026: the answer key checked by a reader who never sees it
+
+- `pipeline/key_check.py` (experiment, not a gate): the model solves a lesson's exercises from
+  its teaching text with the key removed, and says what each option's feedback argues for; code
+  compares both with the key. On the four samples: 51 of 52 planted faults caught over four
+  reads, 0 points on 16 untouched reads. Planted faults are plain ones; faults a person writes
+  are subtler and it finds a minority of them, so it is a list for the reader of the lesson.
+- A third question (does a good example keep the lesson's own rules?) failed twice and is out.
+- Report: `pipeline/out/calibration/2026-12-13-key-check/README.md`. Next: an advisory line in
+  `run_lesson.py` after the gates, if the reviewer agrees.
+
+## 1 December 2026: the module review on a Word layout and on Arabic alone
+
+- The weekly panel of 30 November rented the two-card node (2 x 32 GB), put every layer of
+  the open judge on the cards and scored all four samples with five judges in 23 minutes,
+  all PASS. On 23 November the one-card fallback took about three and a half hours. The
+  per-card holdback in `served_judge_setup.sh` is still untested where memory is tight
+  (two or three 16 GB cards).
+- `audit_course.py --report`: on the CS-01 copy with rotated scenario consequences the
+  29 November prompt reported 2, 1 and 2 of the 3 options in three reads, always leaving
+  out the same one. Its "report a repeated problem once" rule was being applied to the
+  options. The scenario line now asks for each failing option as its own finding: 3, 3, 2.
+- A sample written out as a Word file in one language, answer key and explanations at the
+  end. English (SEC-01): 0 points on the untouched file in two reads, 4 of 4 planted kinds
+  in both. Arabic alone (PRV-01): wrong key, negative stem and empty explanations caught
+  in both reads, rotated consequences missed in both, and one false point per read on the
+  untouched file, a different one each time.
+- Two string-check faults found by the Arabic file and fixed: an explanation line was
+  reported as a negative stem, and empty feedback was only seen under the label
+  "feedback:". Report: `pipeline/out/calibration/2026-12-01-module-review/README.md`.
+- Next: Arabic case studies (one question per option, as the scenario probe does), and a
+  real outside module with teaching text.
+
+## 29 November 2026: the module review read a quiz that is not ours
+
+- `audit_course.py --report` was run on an open-licence quiz in its own layout: Wikiversity
+  "IC3/Spreadsheets/Quiz" (CC BY-SA), wiki quiz markup, English only, 30 multiple-choice
+  questions, no feedback. A copy had five planted defects: three wrong answer keys and two
+  negative stems that keep the old key.
+- With the 23 November prompt the planted copy was read well (5 of 5 in both runs, nothing
+  else raised), but the untouched quiz was not: one run wrote "weak wrong options" under 25
+  questions, the next wrote 8 points, 4 of them about letter case, and invented [p1]..[p8]
+  tags the file does not have. Two runs at temperature 0 gave 26 and 8 findings.
+- `--report` now has its own prompt (no promised tags, one language allowed, a repeated
+  problem reported once) and merges five or more findings of one category into one pattern
+  point. Same files again: the untouched quiz gives 4 and 3 points, three of them real
+  spelling and grammar slips in both runs; the planted copy 5 of 5 in both runs. Our own
+  CS-01: 0 points on the real lesson, 2 of the 3 swapped consequences on the broken copy
+  (3 of 3 with the old prompt, one run each).
+- What it still misses on the outside quiz, in every run with the new prompt: no option has
+  feedback, wrong options are borrowed from other questions, and one stem contains its own
+  answer. The report now ends with those three as a by-eye check for the second reviewer.
+- Report: `pipeline/out/calibration/2026-11-29-module-review-outside/README.md`. The 23
+  November measurements use the unchanged `PROMPT`. Next: a module with teaching text and
+  feedback in a Word or PDF layout, and Arabic.
+
 ## 23 November 2026: auditing a course as a plain document
 
 - `pipeline/audit_course.py` (experiment, not a seat) reads a course as plain bilingual

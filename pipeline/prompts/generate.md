@@ -68,6 +68,9 @@ generated lesson, more than once. Check the draft against every one before retur
   than testing one part twice.
 - **Say each thing once.** Takeaways may not restate the introduction; a job tip may not
   repeat a rule already given. If a point appears twice, cut one.
+- **Everything a learner reads is written in words, never as a code identifier.** Terms
+  (`termEn`, `termAr`), labels, titles, captions and headings say "verification step",
+  not `verification_step`; underscores belong only in ids. The gate rejects the draft.
 
 **Arabic is written, not translated.** Write the Arabic as a fluent writer of Modern
 Standard Arabic would, from the meaning, then make the English mirror carry the same
