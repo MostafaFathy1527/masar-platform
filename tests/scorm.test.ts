@@ -486,6 +486,22 @@ describe('select all that apply', () => {
     expect(store['cmi.core.score.raw']).toBe(raw)
   })
 
+  it('an option with no feedback shows its mark without a trailing colon', async () => {
+    const { JSDOM } = (await import(/* untyped */ 'jsdom' as string)) as { JSDOM: Ctor }
+    const it2 = withMulti()
+    it2.items[1].options[3].feedbackEn = ''
+    const dom = new JSDOM(buildScorm(lesson, it2, 'en').files[1].data.toString('utf-8'), {
+      runScripts: 'dangerously',
+      beforeParse() {},
+    })
+    const { kc, opts, go } = parts(dom)
+    opts[0].click()
+    go.click()
+    const marks = [...kc.querySelectorAll('.mark')].map((m) => m.textContent)
+    expect(marks[0]).toBe('Correct — you chose this: ')
+    expect(marks[3]).toBe('Not correct')
+  })
+
   it('refuses an item whose key cannot tell answers apart', () => {
     const all = withMulti()
     all.items[1].options.forEach((o: { isCorrect: boolean }) => (o.isCorrect = true))

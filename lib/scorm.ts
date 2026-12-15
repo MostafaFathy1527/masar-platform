@@ -410,7 +410,7 @@ const WIRING = `
         if (ok) need++;
         if (on(b)) { if (ok) hits++; else miss++; }
         b.disabled = true; if (ok) b.classList.add('right'); else if (on(b)) b.classList.add('wrong');
-        v.className = 'mark'; v.textContent = kc.getAttribute(ok ? 'data-opt-right' : 'data-opt-wrong') + (on(b) ? kc.getAttribute('data-chose') : '') + ': ';
+        v.className = 'mark'; v.textContent = kc.getAttribute(ok ? 'data-opt-right' : 'data-opt-wrong') + (on(b) ? kc.getAttribute('data-chose') : '') + (fb.textContent.trim() ? ': ' : '');
         fb.insertBefore(v, fb.firstChild); fb.hidden = false;
       });
       var credit = Math.max(0, hits - miss) / need, why = kc.querySelector('.why'), w = d.createElement('span');
