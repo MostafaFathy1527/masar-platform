@@ -330,7 +330,66 @@ def string_checks(text: str) -> list[dict]:
     for f in merged.values():
         if ',' in f['where']:
             f['where'] = f['where'].replace('line ', 'lines ', 1)
-    return list(merged.values())
+    out = list(merged.values())
+    cue = answer_length_check(text)
+    if cue:
+        out.append(cue)
+    return out
+
+
+# A client's own layout: lettered options ("a<tab>text", "(b) text", "c. text", "أ) ...") and a key
+# line ("Answer key: b", «مفتاح الإجابة: ب»). Found 22/12 on dry run 02: in both questions the key
+# was the longest option, which the reader and the second reviewer's eye both missed at first.
+_AR_LETTERS = dict(zip('أبجدهو', 'abcdef'))
+_OPTION = re.compile(r'^\s*\(?([a-fA-Fأبجدهو])(?:[).:]|\t)\s*(\S.*)$')
+_KEY = re.compile(r'(?:answer\s*key|correct\s*answer|مفتاح الإجابة|الإجابة الصحيحة)\s*:\s*\(?([a-fA-Fأبجدهو])\)?\s*$',
+                  re.I)
+
+
+def _letter(c: str) -> str:
+    return _AR_LETTERS.get(c, c.lower())
+
+
+def _option_text(t: str) -> str:
+    """The option as the learner sees it before answering: cut its feedback off."""
+    s = _AR_MARKS.sub('', t)  # harakat are not length a learner reads
+    for lab in FEEDBACK_LABEL.finditer(s):
+        if s[lab.end():].lstrip().startswith(':'):
+            return s[:lab.start()].strip()
+    return s.strip()
+
+
+def answer_length_check(text: str) -> dict | None:
+    """One point when the keyed option is the longest in more than
+    run_lesson.LONGEST_WARN_SHARE of the single-answer questions and in at least
+    run_lesson.LONGEST_WARN_MIN of them (the same thresholds as the generator's advisory)."""
+    opts: dict[str, str] = {}
+    hits, total, where = 0, 0, []
+    for n, line in enumerate(text.splitlines(), 1):
+        k = _KEY.search(line.strip())
+        if k:
+            key = _letter(k.group(1))
+            if key in opts and len(opts) >= 2:
+                right = len(opts[key])
+                total += 1
+                if right > max(len(v) for c, v in opts.items() if c != key):
+                    hits += 1
+                    where.append(str(n))
+            opts = {}
+            continue
+        m = _OPTION.match(line)
+        if m:
+            c = _letter(m.group(1))
+            if c == 'a' or c in opts:  # a new list starts
+                opts = {}
+            opts[c] = _option_text(m.group(2))
+    if hits >= run_lesson.LONGEST_WARN_MIN and hits / total > run_lesson.LONGEST_WARN_SHARE:
+        return {'where': f'key lines {", ".join(where)}', 'category': 'stem_cue',
+                'quote': f'the keyed option is the longest in {hits} of {total} questions',
+                'problem': 'A learner who picks the longest option scores without knowing the content.',
+                'fix': 'Shorten the right option or lengthen the wrong ones so length gives nothing away.',
+                'by': 'string check'}
+    return None
 
 
 def report_markdown(name: str, findings: list[dict], model: str, usage: dict) -> str:

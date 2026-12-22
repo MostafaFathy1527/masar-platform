@@ -113,6 +113,35 @@ def case_pass_flags_tone_and_other_action_but_not_an_option_quote():
     assert all(f['category'] == 'scenario' for f in ac.case_findings(opts))
 
 
+_AR_TWO = ('سؤال 1\n\ta\tقصير. التغذية الراجعة: شرح طويل جدًا جدًا جدًا جدًا جدًا جدًا.\n'
+           '\tb\tهذا هو الخيار الصحيح الطويل الذي يشرح كل شيء. التغذية الراجعة: صح.\n'
+           '\tc\tقصير أيضًا. التغذية الراجعة: لا.\nمفتاح الإجابة: b\n'
+           'سؤال 2\n\ta\tمكتب التحويل وإعادة الحجز، وفقًا للإجراءات. التغذية الراجعة: نعم.\n'
+           '\tb\tالوكيل. التغذية الراجعة: لا.\n\tc\tالطاقم. التغذية الراجعة: لا.\nمفتاح الإجابة: a\n')
+
+
+@test
+def keyed_option_longest_in_two_of_two_is_one_point_and_feedback_does_not_count():
+    f = ac.answer_length_check(_AR_TWO)
+    assert f and f['category'] == 'stem_cue' and '2 of 2' in f['quote'], f
+    assert [x for x in ac.string_checks(_AR_TWO) if x['category'] == 'stem_cue']
+
+
+@test
+def english_layout_with_parenthesised_letters_and_capital_key():
+    text = ('Q1. Who decides?\n(a) The agent\n(b) The rebooking desk, under the airline procedure\n'
+            '(c) The crew\nAnswer key: B\nQ2. What do you say?\na. Wait\n'
+            'b. Go away\nc. I cannot open the gate, but I can record it and show you the desk\nCorrect answer: c\n')
+    assert ac.answer_length_check(text), 'English layout missed'
+
+
+@test
+def one_longest_key_alone_or_a_short_key_is_no_point():
+    one = _AR_TWO.replace('مفتاح الإجابة: a', 'مفتاح الإجابة: b')  # Q2 key now the short one
+    assert ac.answer_length_check(one) is None
+    assert ac.answer_length_check('a) yes\nb) no\nAnswer key: a\n') is None
+
+
 def main() -> int:
     passed = sum(1 for _, ok, _ in RESULTS if ok)
     for name, ok, err in RESULTS:
