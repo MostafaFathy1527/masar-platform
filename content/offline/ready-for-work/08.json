@@ -36,7 +36,7 @@
      "type": "rich_text",
      "objectiveId": "OPS-01",
      "payload": {
-      "mdAr": "تسليم الورديّة هو اللحظة التي ينتقل فيها العمل دون السياق. الشخص المغادر يعرف لماذا لم يُكتمل التذكرة، وأي عميل سيردّ الاتصال، وما الذي جُرِّب بالفعل. الشخص القادم لا يعرف شيئًا من ذلك. كل ما لم يُكتب في نهاية الورديّة يُفقد عمليًا.\n\nالمعيار الوحيد لتسليم الورديّة هو: **هل يستطيع الشخص التالي التصرف بناءً عليه دون الاتصال بك؟** إذا احتاجوا إلى الاتصال أو التخمين، فقد فشل التسليم، مهما كان طويلًا. صفحة كاملة من السرد الذي يخفي العنصر العاجل أسوأ من ثلاث أسطر دقيقة.",
+      "mdAr": "تسليم الورديّة هو اللحظة التي ينتقل فيها العمل دون السياق. الشخص المغادر يعرف لماذا لم تكتمل التذكرة، وأي عميل سيردّ الاتصال، وما الذي جُرِّب بالفعل. الشخص القادم لا يعرف شيئًا من ذلك. كل ما لم يُكتب في نهاية الورديّة يُفقد عمليًا.\n\nالمعيار الوحيد لتسليم الورديّة هو: **هل يستطيع الشخص التالي التصرف بناءً عليه دون الاتصال بك؟** إذا احتاجوا إلى الاتصال أو التخمين، فقد فشل التسليم، مهما كان طويلًا. صفحة كاملة من السرد الذي يخفي العنصر العاجل أسوأ من ثلاثة أسطر دقيقة.",
       "mdEn": "A handover is the moment work changes hands while context does not. The person leaving knows why a ticket is half-done, which customer is about to call back, and what was already tried. The person arriving knows none of it. Whatever is not written down at the end of a shift is, for practical purposes, lost.\n\nThe only test of a handover is: **can the next person act on it without contacting you?** If they would have to call, message, or guess, the handover failed, however long it was. A page of narrative that buries the one urgent item is a worse handover than three precise lines."
      }
     },
@@ -195,7 +195,7 @@
         "id": "q1",
         "labelAr": "ما هذا؟",
         "labelEn": "What is it?",
-        "detailAr": "تحديد واحد للبحث عنه: رقم التذكرة، العميل، المهمة.",
+        "detailAr": "معرِّف واحد يُبحث به: رقم التذكرة، العميل، المهمة.",
         "detailEn": "One-line identifier to find it: ticket number, customer, job."
        },
        {
@@ -266,7 +266,7 @@
      "payload": {
       "itemsAr": [
        "تسليم الورديّة هو مستند قصير يجيب على أربعة أسئلة لكل عنصر مفتوح: ما هذا؟ أين يقف؟ ما الذي تم فعله؟ ما التالي ومتى؟",
-       "العناصر العاجلة تأتي أولاً وتُشار إليها بوضوح.",
+       "العناصر العاجلة تأتي أولاً ويُشار إليها بوضوح.",
        "افصل بين الحقائق والتخمينات، وسمِّ التخمينات بوضوح.",
        "الالتزامات تنتقل مع العمل، وليس مع الشخص، ويجب ذكرها بوضوح.",
        "اكتب التسليم في السجل المشترك حتى يمكن العثور عليه لاحقًا."
@@ -297,12 +297,12 @@
      "type": "worked_example",
      "objectiveId": "OPS-01",
      "payload": {
-      "promptAr": "أنت تغادر الورديّة، ولديك ثلاث مهام مفتوحة:\n\n1. تذكرة دعم رقم 312: عميل أبلغ عن خطأ في الفاتورة، وأرسلت بريدًا إلكترونيًا إلى المحاسبة في الساعة 16:10 ولم يردوا بعد.\n2. طلب استرداد رقم 789: تمت الموافقة ولكن لم يُرسل بعد، والعميل يتوقع استلامه اليوم.\n3. تقرير أسبوعي: يجب إرساله بحلول الساعة 17:00، ولم يبدأ بعد.\n\nاكتب تسليم الورديّة.",
-      "promptEn": "You are leaving shift, and you have three open items:\n\n1. Support ticket #312: Customer reported a billing error. You emailed Accounting at 16:10 and have not heard back.\n2. Refund request #789: Approved but not sent. Customer expects it today.\n3. Weekly report: Due by 17:00, not started yet.\n\nWrite the handover.",
+      "promptAr": "أنت تغادر الورديّة، ولديك ثلاث مهام مفتوحة:\n\n1. تذكرة دعم رقم 312: عميل أبلغ عن خطأ في الفاتورة، وأرسلت بريدًا إلكترونيًا إلى المحاسبة في الساعة 16:10 ولم يردوا بعد.\n2. طلب استرداد رقم 789: تمت الموافقة ولكن لم يُرسل بعد، والعميل يتوقع استلامه اليوم.\n3. تقرير أسبوعي: يجب إرساله بعد يومين، ولم يبدأ بعد.\n\nاكتب تسليم الورديّة.",
+      "promptEn": "You are leaving shift, and you have three open items:\n\n1. Support ticket #312: Customer reported a billing error. You emailed Accounting at 16:10 and have not heard back.\n2. Refund request #789: Approved but not sent. Customer expects it today.\n3. Weekly report: Due in two days, not started yet.\n\nWrite the handover.",
       "steps": [
        {
-        "showAr": "**العنصر العاجل أولاً:** طلب الاسترداد رقم 789 يأتي أولاً لأنه يجب إرساله اليوم.",
-        "showEn": "**Lead with the urgent item:** Refund request #789 goes first because it must be sent today.",
+        "showAr": "**العنصر العاجل أولاً:** طلب الاسترداد رقم 789 يأتي أولاً لأنه يجب إرساله اليوم، أما التقرير فموعده بعد يومين فيأتي أخيرًا.",
+        "showEn": "**Lead with the urgent item:** Refund request #789 goes first because it must be sent today. The report is due in two days, so it goes last.",
         "whyAr": "العميل يتوقع الاستلام اليوم، والتأخير يعني وعدًا مكسورًا.",
         "whyEn": "The customer expects it today, and delay means a broken promise."
        },
@@ -313,10 +313,10 @@
         "whyEn": "A vague state makes the next person guess what to do."
        },
        {
-        "showAr": "**ما تم فعله:** اذكر ما تم تجربته وفشل، مثل \"جرّبت إعادة التشغيل ولكن الخطأ استمر\".",
-        "showEn": "**What was done:** List what was tried and failed, e.g., \"Tried restarting but error persisted\".",
-        "whyAr": "بدون ذلك، قد يكرر الشخص التالي المحاولة الفاشلة.",
-        "whyEn": "Without it, the next person may repeat the failed attempt."
+        "showAr": "**ما تم فعله:** اذكر ما جرّبته ولم ينجح بعد، مثل \"أرسلت بريدًا إلكترونيًا إلى المحاسبة في الساعة 16:10 ولم يردوا\".",
+        "showEn": "**What was done:** List what was tried and has not worked yet, e.g., \"Emailed Accounting at 16:10, no reply\".",
+        "whyAr": "بدون ذلك، قد يكرر الشخص التالي المحاولة نفسها، فيرسل البريد مرة ثانية بدل أن يتابع.",
+        "whyEn": "Without it, the next person may repeat the same attempt and send the email again instead of following up."
        },
        {
         "showAr": "**الإجراء التالي مع وقت:** \"أرسل الاسترداد قبل نهاية الورديّة\" وليس \"أرسل الاسترداد قريبًا\".",
@@ -331,8 +331,8 @@
         "whyEn": "The commitment travels with the work, not the person."
        }
       ],
-      "answerAr": "**تسليم الورديّة:**\n\n1. **طلب الاسترداد رقم 789** (عاجل): تمت الموافقة ولكن لم يُرسل بعد. العميل يتوقع استلامه اليوم. أرسل قبل نهاية الورديّة.\n2. تذكرة الدعم رقم 312: أبلغ العميل عن خطأ في الفاتورة. أرسلت بريدًا إلكترونيًا إلى المحاسبة في الساعة 16:10 ولم يردوا بعد. اتبع معهم قبل الساعة 10:00 غدًا.\n3. التقرير الأسبوعي: يجب إرساله بحلول الساعة 17:00، ولم يبدأ بعد. أكمله وأرسله قبل الموعد النهائي.",
-      "answerEn": "**Handover:**\n\n1. **Refund request #789** (urgent): Approved but not sent. Customer expects it today. Send before end of shift.\n2. Support ticket #312: Customer reported billing error. Emailed Accounting at 16:10, no reply yet. Follow up by 10:00 tomorrow.\n3. Weekly report: Due by 17:00, not started. Complete and send before deadline."
+      "answerAr": "**تسليم الورديّة:**\n\n1. **طلب الاسترداد رقم 789** (عاجل): تمت الموافقة ولكن لم يُرسل بعد. العميل يتوقع استلامه اليوم. أرسل قبل نهاية الورديّة.\n2. تذكرة الدعم رقم 312: أبلغ العميل عن خطأ في الفاتورة. أرسلت بريدًا إلكترونيًا إلى المحاسبة في الساعة 16:10 ولم يردوا بعد. تابِع معهم قبل الساعة 10:00 غدًا.\n3. التقرير الأسبوعي: يجب إرساله بعد يومين، ولم يبدأ بعد. أكمله وأرسله قبل الموعد النهائي.",
+      "answerEn": "**Handover:**\n\n1. **Refund request #789** (urgent): Approved but not sent. Customer expects it today. Send before end of shift.\n2. Support ticket #312: Customer reported billing error. Emailed Accounting at 16:10, no reply yet. Follow up by 10:00 tomorrow.\n3. Weekly report: Due in two days, not started. Complete and send before deadline."
      }
     },
     {
@@ -345,24 +345,24 @@
       "decisions": [
        {
         "id": "d1",
-        "optionAr": "اكتب في التسليم: \"التذكرة رقم 123: في انتظار رد الشحن. اتبع معهم غدًا.\"",
-        "optionEn": "Write in the handover: \"Ticket #123: Waiting for Shipping reply. Follow up tomorrow.\"",
+        "optionAr": "اكتب في التسليم: \"التذكرة رقم 123: أرسلت بريدًا إلكترونيًا إلى الشحن في الساعة 15:30 ولم يردوا بعد. تابِع معهم غدًا.\"",
+        "optionEn": "Write in the handover: \"Ticket #123: Emailed Shipping at 15:30, no reply yet. Follow up tomorrow.\"",
         "consequenceAr": "الشخص التالي لا يعرف عن الوعد بمعاودة الاتصال، والعميل لن يتلقى تحديثًا بحلول الساعة 16:00. الوعد يُعتبر مكسورًا.",
         "consequenceEn": "The next person does not know about the callback promise, and the customer will not receive an update by 16:00. The promise is treated as broken.",
         "isBest": false
        },
        {
         "id": "d2",
-        "optionAr": "اتصل بالعميل الآن وقل إنك لم تتلق ردًا بعد، ثم اكتب في التسليم: \"التذكرة رقم 123: وعدت العميل بمعاودة الاتصال بحلول الساعة 16:00. أرسلت بريدًا إلكترونيًا إلى الشحن في الساعة 15:30 ولم يردوا بعد. اتصل بالعميل قبل الساعة 16:00 لتحديثه.\"",
-        "optionEn": "Call the customer now and say you have not received a reply yet, then write in the handover: \"Ticket #123: Promised customer callback by 16:00. Emailed Shipping at 15:30, no reply yet. Call customer by 16:00 with update.\"",
-        "consequenceAr": "العميل يتلقى تحديثًا فوريًا، والالتزام يُنقل بوضوح إلى الشخص التالي. الوعد يُحفظ.",
-        "consequenceEn": "The customer receives an immediate update, and the commitment is clearly transferred to the next person. The promise is kept.",
+        "optionAr": "اتصل بالعميل الآن وقل إنك لم تتلق ردًا بعد، وعِده بتحديث قبل الساعة 11:00 غدًا. ثم اكتب في التسليم: \"التذكرة رقم 123: اتصلت بالعميل في الساعة 15:55 ووعدته بتحديث قبل الساعة 11:00 غدًا. أرسلت بريدًا إلكترونيًا إلى الشحن في الساعة 15:30 ولم يردوا بعد. تابِع مع الشحن، ثم اتصل بالعميل قبل الساعة 11:00.\"",
+        "optionEn": "Call the customer now, say you have not received a reply yet, and promise an update by 11:00 tomorrow. Then write in the handover: \"Ticket #123: Called customer at 15:55 and promised an update by 11:00 tomorrow. Emailed Shipping at 15:30, no reply yet. Follow up with Shipping, then call customer by 11:00.\"",
+        "consequenceAr": "العميل يتلقى تحديثًا قبل الساعة 16:00، والوعد الجديد وموعده ينتقلان بوضوح إلى الشخص التالي. الوعد يُحفظ.",
+        "consequenceEn": "The customer gets an update before 16:00, and the new promise and its time pass clearly to the next person. The promise is kept.",
         "isBest": true
        },
        {
         "id": "d3",
-        "optionAr": "اكتب في التسليم: \"التذكرة رقم 123: في انتظار رد الشحن. اتصل بالعميل إذا لم يردوا بحلول الساعة 16:00.\"",
-        "optionEn": "Write in the handover: \"Ticket #123: Waiting for Shipping reply. Call customer if they do not reply by 16:00.\"",
+        "optionAr": "اكتب في التسليم: \"التذكرة رقم 123: أرسلت بريدًا إلكترونيًا إلى الشحن في الساعة 15:30 ولم يردوا بعد. اتصل بالعميل إذا لم يردوا بحلول الساعة 16:00.\"",
+        "optionEn": "Write in the handover: \"Ticket #123: Emailed Shipping at 15:30, no reply yet. Call customer if they do not reply by 16:00.\"",
         "consequenceAr": "الالتزام بمعاودة الاتصال بحلول الساعة 16:00 غير واضح، وقد يفوته الشخص التالي. الوعد قد يُكسر.",
         "consequenceEn": "The commitment to call back by 16:00 is not clear, and the next person may miss it. The promise may be broken.",
         "isBest": false
@@ -388,7 +388,7 @@
        },
        {
         "id": "d2",
-        "optionAr": "اكتب: \"التذكرة رقم 456: أرسلت الطلب إلى المحاسبة في الساعة 14:45 ولم يردوا بعد. اتبع معهم قبل الساعة 10:00 غدًا.\"",
+        "optionAr": "اكتب: \"التذكرة رقم 456: أرسلت الطلب إلى المحاسبة في الساعة 14:45 ولم يردوا بعد. تابِع معهم قبل الساعة 10:00 غدًا.\"",
         "optionEn": "Write: \"Ticket #456: Sent request to Accounting at 14:45, no reply yet. Follow up by 10:00 tomorrow.\"",
         "consequenceAr": "الشخص التالي يعرف بالضبط ما حدث ومتى يتصرف. الاسترداد يُسرع.",
         "consequenceEn": "The next person knows exactly what happened and when to act. The refund is expedited.",
@@ -525,8 +525,8 @@
    "type": "MULTI_SELECT",
    "bloom": "APPLY",
    "formative": true,
-   "stemAr": "أي من هذه يجب أن يُذكر بوضوح في تسليم الورديّة؟",
-   "stemEn": "Which of these must be clearly stated in a handover?",
+   "stemAr": "أي من هذه يجب أن يُذكر بوضوح في تسليم الورديّة؟ (اختر كل ما ينطبق)",
+   "stemEn": "Which of these must be clearly stated in a handover? (Select all that apply)",
    "rationaleAr": "العناصر العاجلة، الحقائق مقابل التخمينات، والالتزامات يجب ذكرها بوضوح.",
    "rationaleEn": "Urgent items, facts vs. guesses, and commitments must be clearly stated.",
    "options": [
@@ -534,14 +534,14 @@
      "textAr": "العنصر الذي له موعد نهائي خلال الورديّة التالية.",
      "textEn": "The item with a deadline inside the next shift.",
      "isCorrect": true,
-     "feedbackAr": "العناصر العاجلة تأتي أولاً وتُشار إليها بوضوح.",
+     "feedbackAr": "العناصر العاجلة تأتي أولاً ويُشار إليها بوضوح.",
      "feedbackEn": "Urgent items go first and are clearly marked."
     },
     {
-     "textAr": "ما تعتقد أنه قد يكون المشكلة.",
-     "textEn": "What you think might be the problem.",
+     "textAr": "ما تعتقد أنه قد يكون المشكلة، مع تسميته تخمينًا.",
+     "textEn": "What you think might be the problem, marked as a guess.",
      "isCorrect": true,
-     "feedbackAr": "التخمينات يجب تسميتها بوضوح، وإلا قد يُعامل الشخص التالي كحقيقة.",
+     "feedbackAr": "التخمينات يجب تسميتها بوضوح، وإلا قد يعاملها الشخص التالي على أنها حقيقة.",
      "feedbackEn": "Guesses must be labelled clearly, or the next person may treat them as fact."
     },
     {

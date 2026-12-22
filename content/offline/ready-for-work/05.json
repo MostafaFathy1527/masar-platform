@@ -38,7 +38,7 @@
      "type": "rich_text",
      "objectiveId": "JOB-05",
      "payload": {
-      "mdAr": "في العمل، عادة ما يكون هناك أكثر مما يمكنك إنجازه في الوقت المتاح. المهارة ليست في إنجاز كل شيء، بل في تحديد ما يجب إنجازه أولاً والإبلاغ مبكرًا عندما لا يمكن إنجاز شيء ما في موعده.\n\nالمشكلة ليست في وجود عمل كثير، بل في ترك المواعيد النهائية تُفوت دون إبلاغ مسبق. عندما تخبر مديرك قبل يومين من الموعد النهائي، يكون لديه خيارات: مزيد من الوقت، أو مساعدة إضافية، أو نسخة مختصرة، أو أولوية مختلفة. عندما تخبره في يوم الموعد النهائي، لا يكون لديه أي خيارات.",
+      "mdAr": "في العمل، عادة ما يكون هناك أكثر مما يمكنك إنجازه في الوقت المتاح. المهارة ليست في إنجاز كل شيء، بل في تحديد ما يجب إنجازه أولاً والإبلاغ مبكرًا عندما لا يمكن إنجاز شيء ما في موعده.\n\nالمشكلة ليست في وجود عمل كثير، بل في ترك المواعيد النهائية تفوت دون إبلاغ مسبق. عندما تخبر مديرك قبل يومين من الموعد النهائي، يكون لديه خيارات: مزيد من الوقت، أو مساعدة إضافية، أو نسخة مختصرة، أو أولوية مختلفة. عندما تخبره في يوم الموعد النهائي، لا يكون لديه أي خيارات.",
       "mdEn": "At work, there is usually more to do than time to do it. The skill is not doing everything; it is deciding what comes first and saying early when something will not be finished on time.\n\nThe problem is not having too much work — it is missing deadlines without warning. When you tell your manager two days before the deadline, they have options: more time, more help, a smaller version, or a different priority. When you tell them on the day, they have none."
      }
     },
@@ -112,7 +112,7 @@
          "textEn": "Schedule time"
         },
         {
-         "textAr": "أنجز بسرعة أو أعد التوكيل",
+         "textAr": "أنجز بسرعة أو فوّضه لغيرك",
          "textEn": "Handle quickly or delegate"
         },
         {
@@ -155,7 +155,7 @@
       "defAr": "تقدير الوقت الذي ستستغرقه المهمة حقًا، بما في ذلك التحقق والمقاطعات.",
       "defEn": "An estimate of how long the task will actually take, including checking and interruptions.",
       "icon": "⏱️",
-      "exampleAr": "مثال تدريبي: كتابة تقرير مدته ساعة، لكن التقدير الصادق هو ساعتين ونصف مع المراجعة.",
+      "exampleAr": "مثال تدريبي: كتابة تقرير مدته ساعة، لكن التقدير الصادق هو ساعتان ونصف مع المراجعة.",
       "exampleEn": "Training example: writing a report takes one hour, but the honest estimate is two and a half hours with review."
      }
     },
@@ -286,8 +286,8 @@
      "type": "worked_example",
      "objectiveId": "JOB-05",
      "payload": {
-      "promptAr": "لديك ثلاث مهام: \n1. تقرير التحليل (موعد التسليم الخميس، ينتظره فريق التسويق)\n2. تحديث قاعدة البيانات (موعد التسليم الجمعة، ينتظره فريق تكنولوجيا المعلومات)\n3. الرد على بريد إلكتروني من عميل (موعد التسليم اليوم، يطلب معلومات عامة)\n\nما الذي تنجزه أولاً؟",
-      "promptEn": "You have three tasks:\n1. Analytics report (due Thursday, awaited by the marketing team)\n2. Database update (due Friday, awaited by the IT team)\n3. Reply to a client email (due today, asking for general information)\n\nWhat do you do first?",
+      "promptAr": "لديك ثلاث مهام: \n1. تقرير التحليل (موعد التسليم الخميس، ينتظره فريق التسويق)\n2. تحديث قاعدة البيانات (موعد التسليم بعد أسبوعين، ينتظره فريق تكنولوجيا المعلومات)\n3. الرد على بريد إلكتروني من عميل (موعد التسليم اليوم، يطلب معلومات عامة)\n\nما الذي تنجزه أولاً؟",
+      "promptEn": "You have three tasks:\n1. Analytics report (due Thursday, awaited by the marketing team)\n2. Database update (due in two weeks, awaited by the IT team)\n3. Reply to a client email (due today, asking for general information)\n\nWhat do you do first?",
       "steps": [
        {
         "showAr": "صنّف كل مهمة حسب العاجل والمهم.",
@@ -308,14 +308,14 @@
         "whyEn": "Scheduling prevents it from becoming urgent later."
        },
        {
-        "showAr": "أنجز البريد الإلكتروني بسرعة أو أعد توكيله.",
+        "showAr": "أنجز البريد الإلكتروني بسرعة أو فوّضه لغيرك.",
         "showEn": "Handle the email quickly or delegate it.",
         "whyAr": "هذا عمل عاجل لكنه ليس مهمًا، لذا لا يستحق وقتًا طويلًا.",
         "whyEn": "This is urgent but not important, so it does not deserve much time."
        }
       ],
-      "answerAr": "ابدأ بتقرير التحليل، ثم خطط وقتًا لتحديث قاعدة البيانات، وأجب على البريد الإلكتروني بسرعة أو أعد توكيله.",
-      "answerEn": "Start with the analytics report, then schedule time for the database update, and reply to the email quickly or delegate it."
+      "answerAr": "ابدأ بتقرير التحليل، ثم خطط وقتًا لتحديث قاعدة البيانات، وردّ على البريد الإلكتروني اليوم بسرعة أو فوّضه لغيرك.",
+      "answerEn": "Start with the analytics report, then schedule time for the database update, and reply to the email quickly today or delegate it."
      }
     },
     {
@@ -351,7 +351,7 @@
         "whyEn": "Raising early is not dumping the problem — it is showing you are thinking of solutions."
        }
       ],
-      "answerAr": "«التقرير مطلوب يوم الخميس. البيانات من الفريق الآخر لم تصل، وبدونها لا يمكنني إنهاء القسمين الثالث. سألتهم مرتين. يمكنني إرسال القسمين الأول والثاني يوم الخميس والقسم الثالث بعد يوم من وصول البيانات — هل هذا مناسب؟»",
+      "answerAr": "«التقرير مطلوب يوم الخميس. البيانات من الفريق الآخر لم تصل، وبدونها لا يمكنني إنهاء القسم الثالث. سألتهم مرتين. يمكنني إرسال القسمين الأول والثاني يوم الخميس والقسم الثالث بعد يوم من وصول البيانات — هل هذا مناسب؟»",
       "answerEn": "\"The report is due Thursday. The data from the other team has not arrived, and without it I cannot finish section three. I have asked them twice. I can send the first two sections on Thursday and section three a day after the data arrives — does that work?\""
      }
     },
@@ -360,31 +360,31 @@
      "type": "scenario",
      "objectiveId": "JOB-05",
      "payload": {
-      "situationAr": "لديك أربع مهام: \n1. إعداد عرض تقديمي لعملاء جدد (موعد التسليم بعد ثلاثة أيام، ينتظره فريق المبيعات)\n2. مراجعة عقد مع مورد (موعد التسليم بعد أسبوع، ينتظره القسم القانوني)\n3. الرد على بريد إلكتروني من زميل يطلب معلومات عن مشروع قديم (موعد التسليم اليوم)\n4. حضور اجتماع دوري لفريقك (موعده بعد ساعتين)\n\nما ترتيب الأولويات الذي تختاره؟",
-      "situationEn": "You have four tasks:\n1. Prepare a presentation for new clients (due in three days, awaited by the sales team)\n2. Review a contract with a vendor (due in one week, awaited by the legal department)\n3. Reply to an email from a colleague asking for information about an old project (due today)\n4. Attend your team's recurring meeting (in two hours)\n\nWhat order of priority do you choose?",
+      "situationAr": "لديك أربع مهام: \n1. إعداد عرض تقديمي لعملاء جدد (موعد التسليم بعد ثلاثة أيام، ينتظره فريق المبيعات)\n2. مراجعة عقد مع مورد (موعد التسليم بعد أسبوع، ينتظره القسم القانوني)\n3. الرد على بريد إلكتروني من زميل يطلب معلومات عن مشروع قديم (موعد التسليم اليوم)\n4. ترتيب ملفات مشروع قديم أُغلق (بلا موعد محدد، ولا ينتظره أحد)\n\nكيف ترتّب عملك؟",
+      "situationEn": "You have four tasks:\n1. Prepare a presentation for new clients (due in three days, awaited by the sales team)\n2. Review a contract with a vendor (due in one week, awaited by the legal department)\n3. Reply to an email from a colleague asking for information about an old project (due today)\n4. Tidy the files of an old, closed project (no deadline, nobody is waiting)\n\nHow do you order your work?",
       "decisions": [
        {
         "id": "d1",
-        "optionAr": "الاجتماع، البريد الإلكتروني، العرض التقديمي، العقد",
-        "optionEn": "Meeting, email, presentation, contract",
-        "consequenceAr": "الاجتماع والبريد الإلكتروني عاجلان، لكنهما ليسا مهمين. العرض التقديمي والعقد مهمان، لكنهما يُنجزان في اللحظة الأخيرة، مما يزيد من خطر الخطأ أو الفشل.",
-        "consequenceEn": "The meeting and email are urgent but not important. The presentation and contract are important, but they are done at the last minute, increasing the risk of error or failure.",
+        "optionAr": "ابدأ بالبريد لأنه مطلوب اليوم، ثم رتّب الملفات لأنها سهلة، ثم انتقل إلى العرض التقديمي، ثم العقد.",
+        "optionEn": "Start with the email because it is due today, then tidy the files because they are easy, then move to the presentation, then the contract.",
+        "consequenceAr": "البريد عاجل لكنه غير مهم، وترتيب الملفات ليس عاجلًا ولا مهمًا. بدأت بالأسهل، فضاق الوقت على العرض التقديمي، وهو العاجل والمهم.",
+        "consequenceEn": "The email is urgent but not important, and tidying the files is neither. You started with what was easy, which leaves less time for the presentation, the task that is both urgent and important.",
         "isBest": false
        },
        {
         "id": "d2",
-        "optionAr": "العرض التقديمي، العقد، البريد الإلكتروني، الاجتماع",
-        "optionEn": "Presentation, contract, email, meeting",
-        "consequenceAr": "العرض التقديمي والعقد هما الأهم، لذا يُنجزان أولاً. البريد الإلكتروني والاجتماع عاجلان لكنهما ليسا مهمين، لذا يُنجزان بسرعة أو يُعاد توكيلهما.",
-        "consequenceEn": "The presentation and contract are the most important, so they are done first. The email and meeting are urgent but not important, so they are handled quickly or delegated.",
+        "optionAr": "ابدأ بالعرض التقديمي، وردّ على البريد اليوم ردًّا سريعًا، وحدّد وقتًا للعقد، واسأل هل يحتاج ترتيب الملفات إلى الإنجاز أصلًا.",
+        "optionEn": "Start with the presentation, send a quick reply to the email today, set a time for the contract, and ask whether the files need tidying at all.",
+        "consequenceAr": "العاجل والمهم يأخذ وقتك أولًا. البريد يُنجز في موعده دون أن يأخذ وقتًا طويلًا، والعقد له وقت محدد قبل أن يصبح عاجلًا.",
+        "consequenceEn": "The urgent and important task gets your time first. The email is done on time without taking long, and the contract has a set time before it becomes urgent.",
         "isBest": true
        },
        {
         "id": "d3",
-        "optionAr": "البريد الإلكتروني، العرض التقديمي، العقد، الاجتماع",
-        "optionEn": "Email, presentation, contract, meeting",
-        "consequenceAr": "البريد الإلكتروني يُنجز أولاً لأنه عاجل، لكن العرض التقديمي والعقد هما الأهم ويُنهيان في اللحظة الأخيرة، مما قد يؤدي إلى أخطاء أو تأخير.",
-        "consequenceEn": "The email is done first because it is urgent, but the presentation and contract are the most important and are finished at the last minute, which may lead to errors or delay.",
+        "optionAr": "ابدأ بالعرض التقديمي، ثم أنهِ العقد مباشرة لأنه مهم أيضًا، واترك البريد والملفات حتى تنتهي منهما.",
+        "optionEn": "Start with the presentation, then finish the contract straight away because it is important too, and leave the email and the files until both are done.",
+        "consequenceAr": "البدء بالعرض التقديمي صحيح. لكن العقد ما زال أمامه أسبوع، أما البريد فكان مطلوبًا اليوم وفات موعده، مع أنه يحتاج إلى دقائق فقط.",
+        "consequenceEn": "Starting with the presentation is right. But the contract still has a week, while the email was due today: it is now late, and it needed only a few minutes.",
         "isBest": false
        }
       ]
@@ -395,29 +395,29 @@
      "type": "scenario",
      "objectiveId": "JOB-05",
      "payload": {
-      "situationAr": "اكتشفت أن مراجعة العقد لن تُنجز في موعدها الأسبوع المقبل لأن القسم القانوني طلب معلومات إضافية لم تصل بعد. الموعد النهائي هو الجمعة، واليوم هو الثلاثاء. ماذا تفعل؟",
-      "situationEn": "You find the contract review will not be finished by next week's deadline because the legal department asked for additional information that has not arrived yet. The deadline is Friday, and today is Tuesday. What do you do?",
+      "situationAr": "اكتشفت أن مراجعة العقد لن تُنجز في موعدها لأن القسم القانوني طلب معلومات إضافية لم تصل بعد. الموعد النهائي هو الخميس، واليوم هو الاثنين. ماذا تفعل؟",
+      "situationEn": "You find the contract review will not be finished by its deadline because the legal department asked for additional information that has not arrived yet. The deadline is Thursday, and today is Monday. What do you do?",
       "decisions": [
        {
         "id": "d1",
-        "optionAr": "انتظر حتى يوم الخميس لترى إذا وصلت المعلومات، ثم أبلغ إذا لم تصل.",
-        "optionEn": "Wait until Thursday to see if the information arrives, then raise it if it has not.",
+        "optionAr": "انتظر حتى يوم الأربعاء لترى إذا وصلت المعلومات، ثم أبلغ إذا لم تصل.",
+        "optionEn": "Wait until Wednesday to see if the information arrives, then raise it if it has not.",
         "consequenceAr": "إذا لم تصل المعلومات، سيكون لديك يوم واحد فقط لحل المشكلة، مما يقلل من خيارات مديرك.",
         "consequenceEn": "If the information does not arrive, you will have only one day to solve the problem, reducing your manager's options.",
         "isBest": false
        },
        {
         "id": "d2",
-        "optionAr": "أبلغ مديرك اليوم بالمشكلة والحل المقترح.",
+        "optionAr": "أبلغ مديرك اليوم بالمشكلة، مع الحقائق والحل المقترح.",
         "optionEn": "Raise the problem with your manager today, with the facts and a proposed solution.",
-        "consequenceAr": "مديرك لديه ثلاثة أيام كاملة لاستكشاف الخيارات: مزيد من الوقت، أو مساعدة إضافية، أو نسخة مختصرة من المراجعة.",
-        "consequenceEn": "Your manager has three full days to explore options: more time, more help, or a smaller version of the review.",
+        "consequenceAr": "مديرك لديه الوقت حتى يوم الخميس لاستكشاف الخيارات: مزيد من الوقت، أو مساعدة إضافية، أو نسخة مختصرة من المراجعة.",
+        "consequenceEn": "Your manager has until Thursday to explore options: more time, more help, or a smaller version of the review.",
         "isBest": true
        },
        {
         "id": "d3",
-        "optionAr": "أنجز ما تستطيع من المراجعة الآن، ثم أبلغ يوم الجمعة إذا لم تصل المعلومات.",
-        "optionEn": "Do what you can of the review now, then raise it on Friday if the information has not arrived.",
+        "optionAr": "أنجز ما تستطيع من المراجعة الآن، ثم أبلغ يوم الخميس إذا لم تصل المعلومات.",
+        "optionEn": "Do what you can of the review now, then raise it on Thursday if the information has not arrived.",
         "consequenceAr": "هذا يترك لمديرك أقل وقت ممكن، وقد يؤدي إلى عدم إنجاز المراجعة في موعدها.",
         "consequenceEn": "This leaves your manager the least time possible, and may result in the review not being finished on time.",
         "isBest": false
@@ -482,8 +482,8 @@
         "textAr": "اجتماع دوري لا يضيف قيمة",
         "textEn": "Recurring meeting that adds no value",
         "bucketId": "neither",
-        "whyAr": "ليس له موعد نهائي قريب ولا تأثير كبير.",
-        "whyEn": "It has no near deadline and no high impact."
+        "whyAr": "لا عمل عليك تسليمه في موعد قريب، ولا تأثير كبير إن لم يُعقد.",
+        "whyEn": "There is no work due soon, and little changes if it does not take place."
        }
       ]
      }
@@ -514,8 +514,8 @@
    "type": "MCQ_SINGLE",
    "bloom": "APPLY",
    "formative": true,
-   "stemAr": "ما الخطوة الأولى عند اكتشاف أن مهمة لن تُنجز في موعدها؟",
-   "stemEn": "What is the first step when you find a task will not be finished on time?",
+   "stemAr": "ما أول ما تفعله بعد أن تكتشف أن مهمة لن تُنجز في موعدها؟",
+   "stemEn": "What do you do first after you find that a task will not be finished on time?",
    "rationaleAr": "الإبلاغ المبكر يبدأ بجمع الحقائق والحل المقترح، وليس بإلقاء المشكلة.",
    "rationaleEn": "Raising early starts with gathering the facts and a proposed solution, not dumping the problem.",
    "options": [
@@ -557,7 +557,7 @@
    "formative": true,
    "stemAr": "أي من هذه المهام يجب إنجازها أولاً؟",
    "stemEn": "Which of these tasks should be done first?",
-   "rationaleAr": "العاجل والمهم يُنجزان أولاً، المهم غير العاجل يُخطط له، والعاجل غير المهم يُنجز بسرعة أو يُعاد توكيله.",
+   "rationaleAr": "العاجل والمهم يُنجزان أولاً، المهم غير العاجل يُخطط له، والعاجل غير المهم يُنجز بسرعة أو يُفوَّض لغيرك.",
    "rationaleEn": "Urgent and important is done first, important but not urgent is scheduled, and urgent but not important is handled quickly or delegated.",
    "options": [
     {
@@ -578,7 +578,7 @@
      "textAr": "رد على بريد إلكتروني يطلب معلومات عامة، موعده اليوم",
      "textEn": "Reply to an email asking for general information, due today",
      "isCorrect": false,
-     "feedbackAr": "هذا عمل عاجل لكنه ليس مهمًا، لذا يجب إنجازه بسرعة أو إعادة توكيله، وليس أولاً.",
+     "feedbackAr": "هذا عمل عاجل لكنه ليس مهمًا، لذا يجب إنجازه بسرعة أو تفويضه لغيرك، وليس أولاً.",
      "feedbackEn": "This is urgent but not important, so it should be handled quickly or delegated, not done first."
     },
     {

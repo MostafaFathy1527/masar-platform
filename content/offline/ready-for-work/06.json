@@ -80,7 +80,7 @@
      "payload": {
       "termAr": "ليست كل الملاحظات صحيحة",
       "termEn": "Not all feedback is correct",
-      "defAr": "إذا اختلفت مع الملاحظة، عبر عن ذلك بهدوء مع ذكر السبب، بعد أن تفهم وجهة نظر الشخص.",
+      "defAr": "إذا اختلفت مع الملاحظة، عبِّر عن ذلك بهدوء مع ذكر السبب، بعد أن تفهم وجهة نظر الشخص.",
       "defEn": "If you disagree with feedback, state your reason calmly, after you have understood the other person's point.",
       "icon": "⚖️",
       "exampleAr": "«أرى لماذا يبدو هذا الجزء غير مكتمل؛ لقد حذفته لأن العميل طلب نسخة أقصر. هل أضيفه مرة أخرى؟»",
@@ -124,10 +124,10 @@
        },
        {
         "id": "s3",
-        "labelAr": "قيم",
+        "labelAr": "قيِّم",
         "labelEn": "Evaluate",
-        "detailAr": "قرر ما إذا كانت الملاحظة صحيحة.",
-        "detailEn": "Decide whether the feedback is correct."
+        "detailAr": "قارن الملاحظة بالحقائق: هل تدعمها أم تخالفها؟",
+        "detailEn": "Compare the feedback with the facts: do they support it or contradict it?"
        },
        {
         "id": "s4",
@@ -138,9 +138,9 @@
        },
        {
         "id": "s5",
-        "labelAr": "صلح",
+        "labelAr": "أصلِح",
         "labelEn": "Correct",
-        "detailAr": "صلح ما يمكن إصلاحه.",
+        "detailAr": "أصلِح ما يمكن إصلاحه.",
         "detailEn": "Fix what can be fixed."
        },
        {
@@ -158,7 +158,7 @@
      "type": "job_tip",
      "objectiveId": "JOB-06",
      "payload": {
-      "mdAr": "شكر الشخص على الملاحظة المحددة، حتى لو كانت غير مريحة، يجعله أكثر احتمالًا لإخبارك في المرة القادمة إذا كان هناك خطأ.",
+      "mdAr": "شكر الشخص على الملاحظة المحددة، حتى لو كانت غير مريحة، يزيد احتمال أن يخبرك في المرة القادمة إذا كان هناك خطأ.",
       "mdEn": "Thanking someone for specific feedback, even if it is uncomfortable, makes them more likely to tell you next time if something is wrong."
      }
     },
@@ -238,14 +238,14 @@
      "type": "worked_example",
      "objectiveId": "JOB-06",
      "payload": {
-      "promptAr": "اكتشفت أنك أرسلت فاتورة بمبلغ 1,500 جنيه بدلًا من 1,200 جنيه إلى عميل. الموعد النهائي للدفع كان أمس. ماذا تفعل؟",
-      "promptEn": "You discover you sent an invoice for 1,500 instead of 1,200 to a client. The payment deadline was yesterday. What do you do?",
+      "promptAr": "اكتشفت أنك أرسلت فاتورة بمبلغ 1,500 بدلًا من 1,200 إلى عميل. ماذا تفعل؟",
+      "promptEn": "You discover you sent an invoice for 1,500 instead of 1,200 to a client. What do you do?",
       "steps": [
        {
-        "showAr": "أبلغ العميل فورًا.",
-        "showEn": "Notify the client immediately.",
-        "whyAr": "الاعتراف المبكر يقلل من الضرر ويظهر النزاهة.",
-        "whyEn": "Early admission limits damage and shows integrity."
+        "showAr": "أبلغ المحاسب أو مديرك فورًا، ثم العميل.",
+        "showEn": "Tell the accountant or your manager immediately, then the client.",
+        "whyAr": "من يتابع الفاتورة داخل الشركة يحتاج إلى أن يعرف أولًا. والاعتراف المبكر يقلل الضرر ويظهر النزاهة.",
+        "whyEn": "The person who follows the invoice inside the company needs to know first. Early admission limits damage and shows integrity."
        },
        {
         "showAr": "قل ما حدث وتأثيره.",
@@ -266,8 +266,8 @@
         "whyEn": "This builds trust and turns the mistake into an improvement opportunity."
        }
       ],
-      "answerAr": "اتصل بالعميل وقل: «أخطأت في الفاتورة وأرسلت مبلغ 1,500 جنيه بدلًا من 1,200 جنيه. أعتذر عن الخطأ وأرسل الفاتورة المصححة الآن. سأضيف خطوة مراجعة قبل الإرسال لمنع تكرار ذلك.»",
-      "answerEn": "Call the client and say, \"I made a mistake on the invoice and sent 1,500 instead of 1,200. I apologize for the error and am sending the corrected invoice now. I will add a review step before sending to prevent this from happening again.\""
+      "answerAr": "أبلغ المحاسب أو مديرك، ثم اتصل بالعميل وقل: «أخطأت في الفاتورة وأرسلت مبلغ 1,500 بدلًا من 1,200. المبلغ المطلوب منك هو 1,200 فقط. أعتذر عن الخطأ وأرسل الفاتورة المصححة الآن. سأضيف خطوة مراجعة قبل الإرسال لمنع تكرار ذلك.»",
+      "answerEn": "Tell the accountant or your manager, then call the client and say, \"I made a mistake on the invoice and sent 1,500 instead of 1,200. The amount you owe is only 1,200. I apologize for the error and am sending the corrected invoice now. I will add a review step before sending to prevent this from happening again.\""
      }
     },
     {
@@ -282,8 +282,8 @@
         "id": "d1",
         "optionAr": "اشرح لماذا أضفت هذا الجزء.",
         "optionEn": "Explain why you included this section.",
-        "consequenceAr": "المشرف يكرر أن الجزء غير مفيد، ويبدو أنك تدافع بدلاً من الاستماع.",
-        "consequenceEn": "The supervisor repeats that the section is not helpful, and you appear defensive rather than listening.",
+        "consequenceAr": "المشرف يكرر أن الجزء غير مفيد، ويبدو أنك تدافع قبل أن تفهم ما يقصده. اسأله أولًا، ثم اشرح سببك.",
+        "consequenceEn": "The supervisor repeats that the section is not helpful, and you seem to defend yourself before you understand the point. Ask first, then explain your reason.",
         "isBest": false
        },
        {
@@ -360,19 +360,19 @@
       "cards": [
        {
         "id": "c1",
-        "textAr": "«هذا الجدول غير منظم.» الجدول يحتوي على أعمدة غير متساوية العرض.",
-        "textEn": "\"This table is disorganized.\" The table has columns of unequal width.",
+        "textAr": "«هذا الجدول غير منظم.» تراجع الجدول فتجد التواريخ مكتوبة بثلاث صيغ مختلفة.",
+        "textEn": "\"This table is disorganized.\" You check the table and find the dates written in three different formats.",
         "bucketId": "correct",
-        "whyAr": "الملاحظة محددة وقابلة للتحقق.",
-        "whyEn": "The feedback is specific and verifiable."
+        "whyAr": "الملاحظة عامة، لكنك راجعت الجدول ووجدت ما يدعمها.",
+        "whyEn": "The feedback is vague, but you checked the table and found what supports it."
        },
        {
         "id": "c2",
-        "textAr": "«هذا التقرير غير واضح.» التقرير يحتوي على جميع المعلومات المطلوبة.",
-        "textEn": "\"This report is unclear.\" The report contains all required information.",
+        "textAr": "«سلّمت التقرير متأخرًا.» سجل الإرسال يبيّن أنك سلّمته قبل الموعد بيومين.",
+        "textEn": "\"You submitted the report late.\" The sending log shows you submitted it two days before the deadline.",
         "bucketId": "incorrect",
-        "whyAr": "الملاحظة عامة وغير مدعومة بأدلة.",
-        "whyEn": "The feedback is vague and not supported by evidence."
+        "whyAr": "الملاحظة تخالف سجل الإرسال. وضّح ذلك بهدوء بعد أن تفهم ما يقصده صاحبها.",
+        "whyEn": "The feedback contradicts the sending log. Say so calmly, after you understand what the person means."
        },
        {
         "id": "c3",
@@ -497,8 +497,8 @@
      "textAr": "من ساهم في الخطأ.",
      "textEn": "Who contributed to the mistake.",
      "isCorrect": false,
-     "feedbackAr": "التركيز على المسؤولية الجماعية يقلل من مسؤوليتك.",
-     "feedbackEn": "Focusing on shared responsibility dilutes your ownership."
+     "feedbackAr": "الاعتراف يخص ما فعلته أنت. ذكر الآخرين يبدو لومًا لهم، ولا يصلح الخطأ.",
+     "feedbackEn": "The admission is about what you did. Naming others sounds like blame and does not fix the mistake."
     }
    ]
   }
