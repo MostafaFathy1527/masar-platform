@@ -470,12 +470,16 @@ const WIRING = `
  * `plain: true` gives the same page for reading in a browser with no LMS: the
  * "preview, nothing is recorded" line is left out and the closing line makes no
  * claim about a record. files[1] is then the page to hand over on its own.
+ *
+ * `meta: false` leaves out the line under the title (estimated minutes and
+ * objective code): the minutes are an estimate, not a measurement, and the code
+ * means nothing to a client.
  */
 export function buildScorm(
   lessonJson: unknown,
   itemsJson: unknown,
   loc: ScormLocale,
-  opts: { plain?: boolean } = {},
+  opts: { plain?: boolean; meta?: boolean } = {},
 ): ScormResult {
   const lesson = LessonDoc.parse(lessonJson)
   const items = new Map(readItems(itemsJson).map((i) => [i.key, i]))
@@ -499,8 +503,7 @@ export function buildScorm(
 <title>${esc(title)}</title><style>${CSS}</style></head>
 <body><main>
 ${opts.plain ? '' : `<p id="lms" hidden>${t.preview}</p>\n`}<h1>${esc(title)}</h1>
-<p class="meta">${lesson.estMinutes} ${t.minutes} · ${esc(lesson.objectives.join(', '))}</p>
-${levels}
+${opts.meta === false ? '' : `<p class="meta">${lesson.estMinutes} ${t.minutes} · ${esc(lesson.objectives.join(', '))}</p>\n`}${levels}
 <p id="done" class="card" hidden>${opts.plain ? t.donePlain : t.done}</p>
 </main>
 <script>${RUNTIME}</script>

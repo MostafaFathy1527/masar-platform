@@ -200,6 +200,14 @@ describe('SCORM 1.2 export', () => {
 })
 
 describe('plain page for a browser with no LMS', () => {
+  it('leaves out the minutes and objective code only when asked', () => {
+    const page = (opts: { plain: boolean; meta?: boolean }) =>
+      buildScorm(lesson, items, 'en', opts).files[1].data.toString('utf-8')
+    const line = `<p class="meta">${lesson.estMinutes} min · ${lesson.objectives.join(', ')}</p>\n`
+    expect(page({ plain: true })).toContain(line)
+    expect(page({ plain: true, meta: false })).toBe(page({ plain: true }).replace(line, ''))
+  })
+
   it('drops the LMS wording and still marks answers', async () => {
     type Dom = { window: Window & typeof globalThis }
     type Ctor = new (html: string, o: { runScripts: string }) => Dom
