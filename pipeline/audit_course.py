@@ -364,25 +364,32 @@ def answer_length_check(text: str) -> dict | None:
     run_lesson.LONGEST_WARN_SHARE of the single-answer questions and in at least
     run_lesson.LONGEST_WARN_MIN of them (the same thresholds as the generator's advisory)."""
     opts: dict[str, str] = {}
+    last: dict[str, str] = {}  # the list before a lone "A. Note: ..." line opened a new one
     hits, total, where = 0, 0, []
     for n, line in enumerate(text.splitlines(), 1):
         k = _KEY.search(line.strip())
         if k:
             key = _letter(k.group(1))
+            if len(opts) < 2:
+                opts = last
             if key in opts and len(opts) >= 2:
                 right = len(opts[key])
                 total += 1
                 if right > max(len(v) for c, v in opts.items() if c != key):
                     hits += 1
                     where.append(str(n))
-            opts = {}
+            opts, last = {}, {}
             continue
         m = _OPTION.match(line)
         if m:
             c = _letter(m.group(1))
-            if c == 'a' or c in opts:  # a new list starts
+            if c == 'a':  # a new list starts
+                if len(opts) >= 2:
+                    last = opts
                 opts = {}
-            opts[c] = _option_text(m.group(2))
+            # Options come in order; any other lettered line ("c. Note: ...") is prose.
+            if c == 'abcdef'[len(opts):len(opts) + 1]:
+                opts[c] = _option_text(m.group(2))
     if hits >= run_lesson.LONGEST_WARN_MIN and hits / total > run_lesson.LONGEST_WARN_SHARE:
         return {'where': f'key lines {", ".join(where)}', 'category': 'stem_cue',
                 'quote': f'the keyed option is the longest in {hits} of {total} questions',

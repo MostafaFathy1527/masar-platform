@@ -142,6 +142,17 @@ def one_longest_key_alone_or_a_short_key_is_no_point():
     assert ac.answer_length_check('a) yes\nb) no\nAnswer key: a\n') is None
 
 
+@test
+def a_prose_line_that_looks_like_an_option_does_not_hide_or_change_a_question():
+    q1 = 'Q1. Who decides?\na) The agent\n{}b) The rebooking desk, under the airline procedure\nc) The crew\n{}Answer key: b\n'
+    q2 = 'Q2. What next?\na) Wait\nb) Go\nc) Record it and show the desk\nAnswer key: c\n'
+    long = 'Note: this paragraph is ordinary prose and is far longer than any of the options above it.\n'
+    for text in (q1.format('', 'A. ' + long) + q2, q1.format('', 'c. ' + long) + q2,
+                 q1.format('', 'f: ' + long) + q2, q1.format('e. ' + long, '') + q2, 'A. ' + long + q1.format('', '') + q2):
+        f = ac.answer_length_check(text)
+        assert f and '2 of 2' in f['quote'], (text, f)
+
+
 def main() -> int:
     passed = sum(1 for _, ok, _ in RESULTS if ok)
     for name, ok, err in RESULTS:
