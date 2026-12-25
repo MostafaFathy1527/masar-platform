@@ -289,6 +289,13 @@ _AR_MARKS = re.compile("[\u064B-\u0652\u0640]")  # harakat and tatweel
 ASKS_ANYWAY = re.compile(r"(?:which\b|أي(?:ّ|ها)?(?![\u0621-\u064A]))", re.I)
 
 
+# A heading that names both sides ("What counts as X and what does not", «ما يُعدّ اعترافًا وما لا
+# يُعدّ») is not a negative question. Found 25/12 on a comparison table's title in our own course,
+# reported in every read. With a question mark it asks, and stays a finding.
+_BOTH_SIDES = re.compile(r"^(?:what|who|which)\b[^.?!:]*\band (?:what|who|which)\b[^.?!:]*?(?:\bnot\b|n't\b)[^.?!:]*$"
+                         r'|^ما\s[^.?!؟:]*\sوما\s+(?:لا|ليس)(?:\s[^.?!؟:]*)?$', re.I)
+
+
 def string_checks(text: str) -> list[dict]:
     """The defects a model misses and a string check does not (23/11: GLM-5 missed
     generic feedback). Line-based, so they also run on a client's own layout."""
@@ -301,6 +308,7 @@ def string_checks(text: str) -> list[dict]:
         # ..." and "ما تجده ليس ..." open explanations as well.
         asks = [s for s in re.split(r'(?<=[.!?؟:])\s+', line.strip())
                 if s.endswith(('?', '؟', ':')) or not s.endswith(('.', '!')) or ASKS_ANYWAY.match(s)]
+        asks = [s for s in asks if not _BOTH_SIDES.match(_AR_MARKS.sub('', s))]
         neg = next((m for m in (validate.negative_stem(s, s) for s in asks) if m), None)
         if neg:
             found.append({'where': f'line {n}', 'category': 'negative_stem', 'quote': line.strip()[:160],

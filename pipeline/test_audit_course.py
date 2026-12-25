@@ -178,5 +178,17 @@ def case_pass_keeps_first_pass_scenario_points_it_does_not_cover():
                    'Keep both entries because they show variety.', ''], got
 
 
+@test
+def a_heading_that_names_both_sides_is_not_a_negative_question():
+    neg = lambda t: [f for f in ac.string_checks(t) if f['category'] == 'negative_stem']  # noqa: E731
+    for heading in ('ما يُعدّ اعترافًا وما لا يُعدّ', 'ما هو خرق وما ليس خرقًا',
+                    'What counts as a breach and what does not'):
+        assert not neg(heading), heading
+    for asks in ('ما الذي لا يُعدّ خرقًا', 'أي مما يلي لا يُعدّ خرقًا وما السبب', 'ما الخيار الذي ليس صحيحًا وما السبب؟',
+                 'ما يُعدّ خرقًا وما لا يُعدّ خرقًا؟', 'Which of these is NOT a breach and what is the reason?',
+                 'Which option is NOT a breach and who reports it'):
+        assert neg(asks), asks
+
+
 if __name__ == '__main__':
     raise SystemExit(main())
