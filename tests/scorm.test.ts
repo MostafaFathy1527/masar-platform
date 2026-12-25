@@ -268,14 +268,22 @@ describe('SCORM page in a browser DOM', () => {
     // First check: the correct option. Second: a wrong one.
     ;(checks[0].querySelector('[data-correct="1"]') as HTMLButtonElement).click()
     ;(checks[1].querySelector('[data-correct="0"]') as HTMLButtonElement).click()
-    const verdicts = [...d.querySelectorAll('.verdict')].map((v) => v.textContent)
-    expect(verdicts).toEqual(['Correct answer.', 'Not the correct answer.'])
+    const said = (kc: Element, sel: string) => kc.querySelector(sel)!.parentNode!.querySelector('.verdict')?.textContent
+    expect(said(checks[0], '[data-correct="1"]')).toBe('Correct answer.')
+    expect(checks[0].querySelectorAll('.verdict')).toHaveLength(1)
+    // After a wrong answer the correct option is named in words too, with its
+    // feedback open, and only the chosen option is announced.
+    expect(said(checks[1], '.wrong')).toBe('Not the correct answer.')
+    expect(said(checks[1], '[data-correct="1"]')).toBe('Correct answer.')
+    expect(checks[1].querySelectorAll('.verdict')).toHaveLength(2)
+    expect([...checks[1].querySelectorAll<HTMLElement>('.fb')].filter((f) => !f.hidden)).toHaveLength(2)
+    expect(checks[1].querySelectorAll('[role="status"]')).toHaveLength(1)
     expect(d.getElementById('done')!.hidden).toBe(false)
     expect(store['cmi.core.lesson_status']).toBe('completed')
     expect(store['cmi.core.score.raw']).toBe('50')
     // A second click on an answered check changes nothing.
     ;(checks[0].querySelector('.opt') as HTMLButtonElement).click()
-    expect(d.querySelectorAll('.verdict')).toHaveLength(2)
+    expect(d.querySelectorAll('.verdict')).toHaveLength(3)
   })
 
   it('resumes: answers come back from suspend_data, exit is suspend until the end, score counts both visits', async () => {

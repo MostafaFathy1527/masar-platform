@@ -392,10 +392,17 @@ const WIRING = `
   M.setTotal(checks.length);
   function show(kc, btns, b, right) {
     Array.prototype.forEach.call(btns, function (x) { x.disabled = true; if (x.getAttribute('data-correct') === '1') x.classList.add('right'); });
-    if (!right) b.classList.add('wrong');
-    var fb = b.parentNode.querySelector('.fb'), v = d.createElement('span');
-    v.className = 'verdict'; v.textContent = kc.getAttribute(right ? 'data-right' : 'data-wrong');
-    fb.insertBefore(v, fb.firstChild); fb.hidden = false; fb.setAttribute('role', 'status');
+    function say(x, word) {
+      var fb = x.parentNode.querySelector('.fb'), v = d.createElement('span');
+      v.className = 'verdict'; v.textContent = kc.getAttribute(word);
+      fb.insertBefore(v, fb.firstChild); fb.hidden = false; return fb;
+    }
+    say(b, right ? 'data-right' : 'data-wrong').setAttribute('role', 'status');
+    if (!right) {
+      b.classList.add('wrong');
+      // Name the correct option in words too, not only by its green border.
+      Array.prototype.forEach.call(btns, function (x) { if (x.getAttribute('data-correct') === '1') say(x, 'data-right'); });
+    }
     kc.querySelector('.why').hidden = false;
   }
   // "Select all that apply": toggles, then one button. Every option then says
