@@ -2,6 +2,13 @@
 
 Update this file at the end of every session. It is the first thing the next session reads.
 
+## 25 December 2026: calibration gives a hosted judge its seat's reply budget
+
+- `calibrate_judges.py` now passes `panel.HOSTED_MAX_TOKENS`, as the panel does. Before this, Kimi
+  K3 was calibrated with the default 4,000 tokens (longest reply so far 3,684) but seated with
+  8,000. Kimi K3.1 has the same room listed, so it can be measured as K3's successor. It has no
+  seat and has not been called.
+
 ## 13 December 2026: the answer key checked by a reader who never sees it
 
 - `pipeline/key_check.py` (experiment, not a gate): the model solves a lesson's exercises from
