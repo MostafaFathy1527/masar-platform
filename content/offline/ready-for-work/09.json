@@ -113,7 +113,7 @@
          "textEn": "Is there a name?"
         },
         {
-         "textAr": "هل يمكن لشخص ما معرفة من يتعلق الأمر؟",
+         "textAr": "هل يمكن لشخص ما معرفة بمن يتعلق الأمر؟",
          "textEn": "Could someone work out who this is about?"
         }
        ],
@@ -180,7 +180,7 @@
         "id": "s4",
         "labelAr": "التصرف",
         "labelEn": "Act",
-        "detailAr": "طبق قواعد التعامل المناسبة.",
+        "detailAr": "طبِّق قواعد التعامل المناسبة.",
         "detailEn": "Apply the appropriate handling rules."
        }
       ]
@@ -191,7 +191,7 @@
      "type": "job_tip",
      "objectiveId": "PRV-01",
      "payload": {
-      "mdAr": "اجمع واستخدم فقط ما تحتاجه المهمة. إذا طلب النموذج تاريخ الميلاد ولم يستخدمه العملية أبدًا، فهذا الحقل مسؤولية وليس راحة. وينطبق الشيء نفسه على النسخ: جدول بيانات مُصدَّر «للتأكد فقط» هو نسخة ثانية من البيانات الشخصية التي لا يحميها أحد.",
+      "mdAr": "اجمع واستخدم فقط ما تحتاجه المهمة. إذا طلب النموذج تاريخ الميلاد ولم تستخدمه العملية أبدًا، فهذا الحقل مسؤولية وليس راحة. وينطبق الشيء نفسه على النسخ: جدول بيانات مُصدَّر «للتأكد فقط» هو نسخة ثانية من البيانات الشخصية التي لا يحميها أحد.",
       "mdEn": "Collect and use only what the task needs. If a form asks for a date of birth and the process never uses it, that field is a liability, not a convenience. The same applies to copying: a spreadsheet exported \"just in case\" is a second copy of personal data that nobody is protecting."
      }
     },
@@ -249,7 +249,7 @@
       "itemsAr": [
        "البيانات الشخصية هي أي معلومة يمكن أن تحدد شخصًا، وليس فقط ما يحمل اسمًا.",
        "البيانات الحساسة تتطلب حماية أعلى بسبب المخاطر المحتملة عند الكشف عنها.",
-       "ثلاثة عادات تغطي معظم ما يتوقع من الموظف القيام به: جمع واستخدام ما تحتاجه المهمة فقط، والمشاركة على أساس الحاجة إلى المعرفة عبر القنوات المعتمدة فقط، والاحتفاظ بالبيانات فقط طالما كانت هناك حاجة إليها ثم التخلص منها بشكل صحيح.",
+       "ثلاث عادات تغطي معظم ما يتوقع من الموظف القيام به: جمع واستخدام ما تحتاجه المهمة فقط، والمشاركة على أساس الحاجة إلى المعرفة عبر القنوات المعتمدة فقط، والاحتفاظ بالبيانات فقط طالما كانت هناك حاجة إليها ثم التخلص منها بشكل صحيح.",
        "إذا طلب شخص ما معرفة البيانات التي تحتفظ بها عنه أو تصحيحها أو حذفها، فهذا طلب صاحب بيانات، ويجب إرساله إلى الشخص المسؤول في نفس اليوم.",
        "إذا وصلت البيانات الشخصية إلى مكان لا ينبغي أن تكون فيه، فهذا خرق محتمل، ويجب الإبلاغ عنه في نفس اليوم."
       ],
@@ -283,7 +283,7 @@
       "promptEn": "You find a file on a shared drive named \"Meeting notes\". Opening it, you see handwritten notes that include: \"Patient in room 4, preliminary diagnosis DX-A102, started treatment today, will need follow-up for two weeks.\" Is this personal data?",
       "steps": [
        {
-        "showAr": "اسأل: هل يمكن لشخص ما معرفة من يتعلق الأمر؟",
+        "showAr": "اسأل: هل يمكن لشخص ما معرفة بمن يتعلق الأمر؟",
         "showEn": "Ask: could someone work out who this is about?",
         "whyAr": "الغرفة 4 وحدها قد لا تكون كافية، لكن التشخيص والعلاج يضيقان النطاق. في جناح صغير، يمكن أن يحددا شخصًا.",
         "whyEn": "Room 4 alone might not be enough, but the diagnosis and treatment narrow it down. In a small ward, they could identify someone."
@@ -368,8 +368,8 @@
         "id": "d2",
         "optionAr": "احذف الملفات الآن.",
         "optionEn": "Delete the files now.",
-        "consequenceAr": "الاحتفاظ لم يعد مبررًا، والحذف هو التصرف الصحيح، لكن يجب التأكد من عدم وجود سياسة احتفاظ تتطلب أرشفة أولًا.",
-        "consequenceEn": "Retention is no longer justified, and deletion is the right action, but you must check whether a retention policy requires archiving first.",
+        "consequenceAr": "قد يكون الحذف صحيحًا، لكن قرار الحذف أو الأرشفة ليس قرارك، وقد تفرض سياسة الاحتفاظ أرشفة الملفات أولًا.",
+        "consequenceEn": "Deletion may be right, but deciding to delete or archive is not your call, and a retention policy may require archiving first.",
         "isBest": false
        },
        {
@@ -427,19 +427,19 @@
        },
        {
         "id": "c3",
-        "textAr": "«المريض في الغرفة 3»",
-        "textEn": "\"Patient in room 3\"",
+        "textAr": "عدد الموظفين في الفرع",
+        "textEn": "Number of staff in the branch",
         "bucketId": "not_personal",
-        "whyAr": "الغرفة وحدها لا تحدد شخصًا في جناح كبير، ولا توجد معلومات أخرى متاحة بشكل معقول.",
-        "whyEn": "The room alone does not identify a person in a large ward, and no other reasonably available information is present."
+        "whyAr": "عدد إجمالي لا يتعلق بشخص محدد.",
+        "whyEn": "A total number does not relate to an identified person."
        },
        {
         "id": "c4",
         "textAr": "«المريض الذي بدأ العلاج في 15 يناير»",
         "textEn": "\"Patient who started treatment on January 15\"",
         "bucketId": "personal",
-        "whyAr": "في جناح صغير، يمكن أن يحدد التاريخ شخصًا إذا كان متاحًا بشكل معقول.",
-        "whyEn": "In a small ward, the date could identify someone if it is reasonably available."
+        "whyAr": "مع سجلات القسم التي يراها الموظفون، يكفي التاريخ لمعرفة الشخص.",
+        "whyEn": "With the department's records, which staff can see, the date is enough to find the person."
        },
        {
         "id": "c5",
@@ -488,15 +488,15 @@
    "formative": true,
    "stemAr": "أي من هذه المعلومات يُعتبر بيانات شخصية؟",
    "stemEn": "Which of these is personal data?",
-   "rationaleAr": "الاختبار هو قابلية التعرف، وليس وجود اسم واضح. المعلومات الشخصية هي أي معلومة يمكن ربطها بشخص محدد، سواء بمفردها أو مع معلومات أخرى متاحة بشكل معقول.",
+   "rationaleAr": "الاختبار هو قابلية التعرف، وليس وجود اسم واضح. البيانات الشخصية هي أي معلومة يمكن ربطها بشخص محدد، سواء بمفردها أو مع معلومات أخرى متاحة بشكل معقول.",
    "rationaleEn": "The test is identifiability, not the presence of an obvious name. Personal data is any information that can be linked to a specific person, either alone or with other reasonably available information.",
    "options": [
     {
-     "textAr": "عنوان الشارع بدون رقم الشقة",
-     "textEn": "A street address without the apartment number",
+     "textAr": "المدينة التي يقع فيها المقر الرئيسي للشركة",
+     "textEn": "The city where the company's head office is",
      "isCorrect": false,
-     "feedbackAr": "المفهوم الخاطئ: العنوان بدون رقم الشقة قد يكون كافيًا للتعرف على الشخص في سياق محدد، مثل حي صغير أو إذا كان العنوان فريدًا.",
-     "feedbackEn": "Misconception: A street address without the apartment number may be sufficient to identify a person in a specific context, such as a small neighborhood or if the address is unique."
+     "feedbackAr": "المفهوم الخاطئ: هذه معلومة عن الشركة، ولا تتعلق بشخص.",
+     "feedbackEn": "Misconception: This is information about the company, not about a person."
     },
     {
      "textAr": "رقم هاتف المريض",
@@ -506,11 +506,11 @@
      "feedbackEn": "Correct: A phone number can be directly linked to a specific person, making it personal data regardless of context."
     },
     {
-     "textAr": "«المريض في الغرفة 3»",
-     "textEn": "\"Patient in room 3\"",
+     "textAr": "مواعيد عمل الفرع",
+     "textEn": "The branch's opening hours",
      "isCorrect": false,
-     "feedbackAr": "المفهوم الخاطئ: الغرفة وحدها لا تحدد شخصًا في جناح كبير ما لم تكن هناك معلومات أخرى متاحة بشكل معقول.",
-     "feedbackEn": "Misconception: The room alone does not identify a person in a large ward unless other reasonably available information is present."
+     "feedbackAr": "المفهوم الخاطئ: هذه معلومة عن الفرع، ولا تتعلق بشخص.",
+     "feedbackEn": "Misconception: This is information about the branch, not about a person."
     },
     {
      "textAr": "مجموع المبيعات لشهر يناير",
@@ -527,8 +527,8 @@
    "type": "MULTI_SELECT",
    "bloom": "APPLY",
    "formative": true,
-   "stemAr": "أي من هذه المواقف يُعتبر خرقًا محتملًا يتطلب الإبلاغ عنه في نفس اليوم؟",
-   "stemEn": "Which of these situations is a potential breach requiring same-day reporting?",
+   "stemAr": "أي من هذه المواقف يُعتبر خرقًا محتملًا يتطلب الإبلاغ عنه في نفس اليوم؟ (اختر كل ما ينطبق)",
+   "stemEn": "Which of these situations is a potential breach requiring same-day reporting? (Select all that apply)",
    "rationaleAr": "الخرق المحتمل هو أي وصول غير مصرح به للبيانات الشخصية إلى مكان لا ينبغي أن تكون فيه، بغض النظر عن النية أو الضرر.",
    "rationaleEn": "A potential breach is any unauthorized access of personal data to a place it should not be, regardless of intent or harm.",
    "options": [

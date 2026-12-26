@@ -38,7 +38,7 @@
      "type": "rich_text",
      "objectiveId": "JOB-03",
      "payload": {
-      "mdAr": "رسالة العمل هي أداة، وليست تعبيرًا عن الذات. هدفها أن يعرف القارئ ما تريده بالضبط ومتى تريد ذلك، دون أن يضطر إلى قراءة الرسالة مرتين أو كتابة سؤال للعودة إليك.\n\nالقارئ مشغول، وغالبًا ما يقرأ على هاتف بين مهام أخرى. إذا جعلته يفكر في ما تعنيه رسالتك، فقد يتأخر الرد أو يأتي غير صحيح أو لا يأتي على الإطلاق.",
+      "mdAr": "رسالة العمل هي أداة، وليست تعبيرًا عن الذات. هدفها أن يعرف القارئ ما تريده بالضبط ومتى تريد ذلك، دون أن يضطر إلى قراءة الرسالة مرتين أو كتابة سؤال للعودة إليك.\n\nالقارئ مشغول، وغالبًا ما يقرأ على هاتف بين مهام أخرى. إذا جعلته يفكر فيما تعنيه رسالتك، فقد يتأخر الرد أو يأتي غير صحيح أو لا يأتي على الإطلاق.",
       "mdEn": "A work message is a tool, not self-expression. Its purpose is to tell the reader exactly what you want and by when, without making them read it twice or write back to ask.\n\nThe reader is busy, often reading on a phone between other tasks. If you make them work out what your message means, the reply may be late, wrong, or not come at all."
      }
     },
@@ -63,11 +63,11 @@
      "payload": {
       "termAr": "طلب واضح",
       "termEn": "Clear ask",
-      "defAr": "تحديد ما تريده بالضبط، ممن، ومتى. إذا كان هناك أكثر من طلب، رقّمها.",
-      "defEn": "Saying exactly what you want, from whom, and by when. If there are several requests, number them.",
+      "defAr": "تحديد ما تريده بالضبط، ممن، ومتى. إذا كان هناك أكثر من طلب، رقّمها. الغرض يوضح لماذا تكتب، والطلب يوضح ما على القارئ فعله، وقد يجتمعان في سطر واحد.",
+      "defEn": "Saying exactly what you want, from whom, and by when. If there are several requests, number them. The purpose says why you are writing; the ask says what the reader has to do. One line can do both.",
       "icon": "✓",
-      "exampleAr": "مثال: \"1. هل الأرقام في القسم الثاني نهائية؟\n2. إذا لم تكن كذلك، متى ستكون جاهزة؟\"",
-      "exampleEn": "Example: \"1. Are the figures in section two final?\n2. If not, when will they be ready?\""
+      "exampleAr": "مثال: \"أحتاج إلى ردك بحلول يوم الخميس:\n1. هل الأرقام في القسم الثاني نهائية؟\n2. إذا لم تكن كذلك، متى ستكون جاهزة؟\"",
+      "exampleEn": "Example: \"I need your reply by Thursday:\n1. Are the figures in section two final?\n2. If not, when will they be ready?\""
      }
     },
     {
@@ -94,8 +94,8 @@
       "defAr": "فكرة واحدة لكل فقرة، بدون مقدمات طويلة أو اعتذارات متكررة.",
       "defEn": "One idea per paragraph. Avoid long introductions and repeated apologies.",
       "icon": "✂️",
-      "exampleAr": "مثال: \"التقرير جاهز للمراجعة. هل يمكنك إعادته بحلول يوم الجمعة؟ شكرًا.\"",
-      "exampleEn": "Example: \"The report is ready for review. Can you return it by Friday? Thanks.\""
+      "exampleAr": "مثال: \"التقرير جاهز للمراجعة. هل يمكنك إعادته بحلول يوم الخميس؟ شكرًا.\"",
+      "exampleEn": "Example: \"The report is ready for review. Can you return it by Thursday? Thanks.\""
      }
     },
     {
@@ -108,8 +108,8 @@
       "defAr": "قراءة الرسالة كما لو كنت القارئ: هل تبدو باردة أو غاضبة؟ لا تكتب وأنت غاضب.",
       "defEn": "Read the message as if you were the receiver: does it sound cold or angry? Do not write when angry.",
       "icon": "😊",
-      "exampleAr": "مثال: \"هل يمكنك إرسال الأرقام المحدثة؟ شكرًا.\" بدلاً من \"لم أتلق الأرقام بعد.\"",
-      "exampleEn": "Example: \"Can you send the updated figures? Thanks.\" instead of \"I still haven't received the figures.\""
+      "exampleAr": "مثال: \"هل يمكنك إرسال الأرقام المحدثة بحلول الثالثة عصر اليوم؟ شكرًا.\" بدلاً من \"لم أتلق الأرقام بعد.\"",
+      "exampleEn": "Example: \"Can you send the updated figures by 3 pm today? Thanks.\" instead of \"I still haven't received the figures.\""
      }
     },
     {
@@ -119,7 +119,7 @@
      "payload": {
       "termAr": "قبل الإرسال",
       "termEn": "Before sending",
-      "defAr": "التحقق من أن الشخص الصحيح مخاطب، وأن المرفقات مرفقة، وأن الأسماء والتواريخ والأرقام صحيحة.",
+      "defAr": "التحقق من أن الرسالة موجّهة إلى الشخص الصحيح، وأن المرفقات مرفقة، وأن الأسماء والتواريخ والأرقام صحيحة.",
       "defEn": "Check that the right person is addressed, attachments are attached, and names, dates, and numbers are correct.",
       "icon": "✅",
       "exampleAr": "مثال: \"هل أضفت ملف الميزانية؟ هل تاريخ الاجتماع صحيح؟\"",
@@ -270,8 +270,8 @@
      "type": "worked_example",
      "objectiveId": "JOB-03",
      "payload": {
-      "promptAr": "لديك تقرير جاهز للمراجعة. تريد من زميلك مراجعته وإعادته بحلول يوم الجمعة. كيف تكتب الرسالة؟",
-      "promptEn": "You have a report ready for review. You want your colleague to review it and return it by Friday. How do you write the message?",
+      "promptAr": "لديك تقرير جاهز للمراجعة. تريد من زميلك مراجعته وإعادته بحلول يوم الخميس. كيف تكتب الرسالة؟",
+      "promptEn": "You have a report ready for review. You want your colleague to review it and return it by Thursday. How do you write the message?",
       "steps": [
        {
         "showAr": "ابدأ بالغرض مباشرة.",
@@ -298,8 +298,8 @@
         "whyEn": "Avoid a tone that might sound cold or angry."
        }
       ],
-      "answerAr": "الموضوع: تقرير مارس — المراجعة مطلوبة بحلول الجمعة\n\nمرحبًا [الاسم],\n\nأحتاج إلى مراجعتك لتقرير مارس وإعادته إليّ بحلول يوم الجمعة.\n\nشكرًا،\n[اسمك]",
-      "answerEn": "Subject: March report — review needed by Friday\n\nHi [Name],\n\nI need you to review the March report and return it to me by Friday.\n\nThanks,\n[Your name]"
+      "answerAr": "الموضوع: تقرير مارس — المراجعة مطلوبة بحلول الخميس\n\nمرحبًا [الاسم]،\n\nأحتاج إلى مراجعتك لتقرير مارس وإعادته إليّ بحلول يوم الخميس.\n\nشكرًا،\n[اسمك]",
+      "answerEn": "Subject: March report — review needed by Thursday\n\nHi [Name],\n\nI need you to review the March report and return it to me by Thursday.\n\nThanks,\n[Your name]"
      }
     },
     {
@@ -342,21 +342,21 @@
      "type": "scenario",
      "objectiveId": "JOB-03",
      "payload": {
-      "situationAr": "اكتشفت خطأً في تقرير أرسلته بالأمس. تحتاج إلى أن يراجعه زميلك ويصححه اليوم.",
-      "situationEn": "You have found an error in a report you sent yesterday. You need your colleague to review and correct it today.",
+      "situationAr": "اكتشفت خطأً في الأرقام التي أعدّها زميلك لتقرير أرسلته بالأمس. تحتاج إلى أن يراجعها ويصححها اليوم.",
+      "situationEn": "You have found an error in the figures your colleague prepared for a report you sent yesterday. You need them to review and correct the figures today.",
       "decisions": [
        {
         "id": "d1",
-        "optionAr": "اكتب رسالة تقول \"أرسلت التقرير الخطأ. أصلحه الآن.\"",
-        "optionEn": "Write a message saying \"I sent the wrong report. Fix it now.\"",
+        "optionAr": "اكتب رسالة تقول \"أرقامك خطأ. أصلحها الآن.\"",
+        "optionEn": "Write a message saying \"Your figures are wrong. Fix them now.\"",
         "consequenceAr": "قد يقرأ القارئ الرسالة على أنها غاضبة أو فظة، وقد لا يرغب في المساعدة.",
         "consequenceEn": "The reader may read the message as angry or abrupt, and may not want to help.",
         "isBest": false
        },
        {
         "id": "d2",
-        "optionAr": "اكتب رسالة تقول \"مرحبًا، وجدت خطأً في التقرير الذي أرسلته بالأمس. هل يمكنك مراجعته وتصحيحه اليوم؟ شكرًا.\"",
-        "optionEn": "Write a message saying \"Hi, I found an error in the report I sent yesterday. Can you review and correct it today? Thanks.\"",
+        "optionAr": "اكتب رسالة تقول \"مرحبًا، وجدت خطأً في أرقام التقرير الذي أرسلته بالأمس. هل يمكنك مراجعتها وتصحيحها اليوم؟ شكرًا.\"",
+        "optionEn": "Write a message saying \"Hi, I found an error in the figures of the report I sent yesterday. Can you review and correct them today? Thanks.\"",
         "consequenceAr": "القارئ يعرف ما هو مطلوب ومتى، والرسالة مهذبة ومباشرة.",
         "consequenceEn": "The reader knows what is needed and by when, and the message is polite and direct.",
         "isBest": true
@@ -397,35 +397,35 @@
       "cards": [
        {
         "id": "c1",
-        "textAr": "\"أحتاج إلى موافقتك على تاريخ التسليم الجديد.\"",
-        "textEn": "\"I need your approval on the new delivery date.\"",
+        "textAr": "\"هذا تحديث بخصوص تاريخ التسليم الجديد.\"",
+        "textEn": "\"This is an update on the new delivery date.\"",
         "bucketId": "purpose",
-        "whyAr": "يذكر الغرض مباشرة.",
-        "whyEn": "States the purpose immediately."
+        "whyAr": "يقول لماذا تكتب (تحديث) وعن أي موضوع، ولا يطلب من القارئ شيئًا.",
+        "whyEn": "Says why you are writing (an update) and about what, and asks nothing of the reader."
        },
        {
         "id": "c2",
-        "textAr": "\"هل الأرقام في القسم الثاني نهائية؟\"",
-        "textEn": "\"Are the figures in section two final?\"",
+        "textAr": "\"هل يمكنك تأكيد أرقام القسم الثاني بحلول يوم الخميس؟\"",
+        "textEn": "\"Can you confirm the figures in section two by Thursday?\"",
         "bucketId": "ask",
-        "whyAr": "يحدد ما هو مطلوب بالضبط.",
-        "whyEn": "Specifies exactly what is needed."
+        "whyAr": "يقول ما على القارئ فعله ومتى.",
+        "whyEn": "Says what the reader has to do and by when."
        },
        {
         "id": "c3",
-        "textAr": "\"التقرير جاهز للمراجعة.\"",
-        "textEn": "\"The report is ready for review.\"",
+        "textAr": "\"نعمل مع هذا العميل منذ ثلاث سنوات.\"",
+        "textEn": "\"We have worked with this client for three years.\"",
         "bucketId": "background",
-        "whyAr": "يوفر سياقًا، لكنه ليس طلبًا.",
-        "whyEn": "Provides context, but is not an ask."
+        "whyAr": "يعطي سياقًا، لكنه لا يقول لماذا تكتب ولا ما على القارئ فعله.",
+        "whyEn": "Gives context, but says neither why you are writing nor what the reader has to do."
        },
        {
         "id": "c4",
-        "textAr": "\"أحتاج إلى إعادته بحلول يوم الجمعة.\"",
-        "textEn": "\"I need it returned by Friday.\"",
+        "textAr": "\"أحتاج إلى إعادته بحلول يوم الخميس.\"",
+        "textEn": "\"I need it returned by Thursday.\"",
         "bucketId": "ask",
-        "whyAr": "يحدد الموعد النهائي.",
-        "whyEn": "Specifies the deadline."
+        "whyAr": "يقول ما على القارئ فعله، ويحدد الموعد النهائي.",
+        "whyEn": "Says what the reader has to do, and gives the deadline."
        }
       ]
      }
@@ -497,7 +497,7 @@
    "type": "MULTI_SELECT",
    "bloom": "APPLY",
    "formative": true,
-   "stemAr": "أي من هذه الطلبات تعتبر واضحة؟ (اختر كل ما ينطبق)",
+   "stemAr": "أيُّ هذه الطلبات واضح؟ (اختر كل ما ينطبق)",
    "stemEn": "Which of these asks are clear? (Select all that apply)",
    "rationaleAr": "الطلب الواضح يقول ما هو مطلوب ومتى، دون ترك مجال للتخمين.",
    "rationaleEn": "A clear ask says what is needed and by when, without leaving room for guesswork.",
@@ -524,11 +524,11 @@
      "feedbackEn": "This ask does not specify when the review should be completed, making it unclear."
     },
     {
-     "textAr": "\"أحتاج إلى مراجعتك للتقرير وإعادته إليّ بحلول يوم الجمعة.\"",
-     "textEn": "\"I need you to review the report and return it to me by Friday.\"",
+     "textAr": "\"أحتاج إلى مراجعتك للتقرير وإعادته إليّ بحلول يوم الخميس.\"",
+     "textEn": "\"I need you to review the report and return it to me by Thursday.\"",
      "isCorrect": true,
-     "feedbackAr": "هذا الطلب واضح: يحدد ما هو مطلوب (مراجعة التقرير وإعادته) ومتى (يوم الجمعة).",
-     "feedbackEn": "This ask is clear: it specifies what is needed (review the report and return it) and by when (Friday)."
+     "feedbackAr": "هذا الطلب واضح: يحدد ما هو مطلوب (مراجعة التقرير وإعادته) ومتى (يوم الخميس).",
+     "feedbackEn": "This ask is clear: it specifies what is needed (review the report and return it) and by when (Thursday)."
     }
    ]
   }

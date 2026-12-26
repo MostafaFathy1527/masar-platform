@@ -38,7 +38,7 @@
      "type": "rich_text",
      "objectiveId": "SEC-01",
      "payload": {
-      "mdAr": "التصيّد الاحتيالي لا يستهدف البرامج، بل يستهدف الشخص الذي يقرأ الشاشة. ولهذا السبب، حتى النظام المحمي تمامًا قد يقع ضحية لمهاجم مدرب جيدًا. الدفاع ليس أداة، بل عادة تتمثل في التحقق من شيئين أو ثلاثة قبل اتخاذ أي إجراء.\n\nرسالة التصيّد الاحتيالي تبدو غالبًا كرسالة شرعية، لكنها مصممة لخداع المتلقي لاتخاذ إجراء ضار، مثل النقر على رابط أو فتح مرفق أو مشاركة معلومات حساسة.",
+      "mdAr": "التصيّد الاحتيالي لا يستهدف البرامج، بل يستهدف الشخص الذي يقرأ الشاشة. ولهذا السبب، حتى النظام المحمي تمامًا قد يقع ضحية لمهاجم متمرّس. الدفاع ليس أداة، بل عادة تتمثل في التحقق من شيئين أو ثلاثة قبل اتخاذ أي إجراء.\n\nرسالة التصيّد الاحتيالي تبدو غالبًا كرسالة شرعية، لكنها مصممة لخداع المتلقي لاتخاذ إجراء ضار، مثل النقر على رابط أو فتح مرفق أو مشاركة معلومات حساسة.",
       "mdEn": "Phishing does not attack software — it attacks the person reading the screen. That is why a fully patched system with a well-trained attacker can still lose. The defence is not a tool; it is a habit of checking two or three things before acting.\n\nA phishing email often looks like a legitimate message, but it is designed to trick the recipient into taking a harmful action, such as clicking a link, opening an attachment, or sharing sensitive information."
      }
     },
@@ -49,7 +49,7 @@
      "payload": {
       "termAr": "اسم العرض",
       "termEn": "Display name",
-      "defAr": "النص الحر الذي يظهر بجانب عنوان البريد الإلكتروني للمرسل. يمكن لأي شخص تعيينه لأي شيء، ولهذا السبب لا يجب الوثوق به دون التحقق من العنوان الفعلي.",
+      "defAr": "النص الحر الذي يظهر بجانب عنوان البريد الإلكتروني للمرسل. يستطيع أي شخص أن يكتب فيه ما يشاء، ولهذا السبب لا يجب الوثوق به دون التحقق من العنوان الفعلي.",
       "defEn": "The free text shown next to a sender's email address. Anyone can set it to anything, which is why it should never be trusted without checking the actual address behind it.",
       "icon": "👤",
       "exampleAr": "اسم العرض: \"دعم بنك الجزيرة\"، العنوان الفعلي: support@g00gle.com",
@@ -77,7 +77,7 @@
      "payload": {
       "termAr": "وجهة الرابط",
       "termEn": "Link destination",
-      "defAr": "العنوان الفعلي الذي سيذهب إليه المستخدم عند النقر على الرابط. النص الظاهر للرابط (نص الرابط) منفصل عن الوجهة ويمكن تعيينه لأي شيء.",
+      "defAr": "العنوان الفعلي الذي سيذهب إليه المستخدم عند النقر على الرابط. النص الظاهر للرابط (نص الرابط) منفصل عن الوجهة ويستطيع أي شخص أن يكتب فيه ما يشاء.",
       "defEn": "The actual address a user will go to when they click a link. The visible text of the link (anchor text) is separate from the destination and can be set to anything.",
       "icon": "🔗",
       "exampleAr": "نص الرابط: \"تحديث كلمة المرور\"، الوجهة الفعلية: https://phishing-site.com/password-reset",
@@ -182,11 +182,11 @@
          "textEn": "Requests"
         },
         {
-         "textAr": "لا يطلب كلمات مرور أو رموز لمرة واحدة",
+         "textAr": "لا يطلب كلمات مرور أو رموز التحقق التي تُستخدم مرة واحدة",
          "textEn": "Never asks for passwords or one-time codes"
         },
         {
-         "textAr": "يطلب كلمات مرور أو رموز لمرة واحدة أو معلومات حساسة",
+         "textAr": "يطلب كلمات مرور أو رموز التحقق التي تُستخدم مرة واحدة أو معلومات حساسة",
          "textEn": "Asks for passwords, one-time codes, or sensitive information"
         }
        ]
@@ -232,7 +232,7 @@
         "id": "s5",
         "labelAr": "تجاهل الطلبات المحظورة",
         "labelEn": "Ignore forbidden requests",
-        "detailAr": "كلمات المرور ورموز لمرة واحدة لا تُشارك أبدًا.",
+        "detailAr": "كلمات المرور ورموز التحقق التي تُستخدم مرة واحدة لا تُشارك أبدًا.",
         "detailEn": "Passwords and one-time codes are never shared."
        },
        {
@@ -280,7 +280,7 @@
      "type": "job_tip",
      "objectiveId": "SEC-01",
      "payload": {
-      "mdAr": "الإلحاح المصطنع موجود لإزالة التوقف الذي قد تفكر فيه. إذا كانت الرسالة تقول \"الآن أو أبدًا\"، فهذا سبب لفعل العكس: توقف وتحقق.",
+      "mdAr": "الإلحاح المصطنع هدفه أن يمنعك من التوقف والتفكير. إذا كانت الرسالة تقول \"الآن أو أبدًا\"، فهذا سبب لفعل العكس: توقف وتحقق.",
       "mdEn": "Engineered urgency exists to remove the pause in which you might think. If a message says \"now or never\", that is a reason to do the opposite: pause and verify."
      }
     },
@@ -290,11 +290,11 @@
      "objectiveId": "SEC-01",
      "payload": {
       "itemsAr": [
-       "اسم العرض ليس عنوانًا — يمكن تعيينه لأي شيء.",
+       "اسم العرض ليس عنوانًا — يستطيع أي شخص أن يكتب فيه ما يشاء.",
        "النطاقات الشبيهة تعتمد على القراءة السريعة، وليس الفحص.",
        "نص الرابط ووجهته مستقلان — أظهر الوجهة قبل النقر.",
        "الإلحاح المصطنع مصمم لإزالة التوقف.",
-       "كلمات المرور ورموز لمرة واحدة لا تُشارك أبدًا.",
+       "كلمات المرور ورموز التحقق التي تُستخدم مرة واحدة لا تُشارك أبدًا.",
        "الإجراء الصحيح هو التحقق ثم الإبلاغ، وليس النقر أو الرد."
       ],
       "itemsEn": [
@@ -342,8 +342,8 @@
        {
         "showAr": "تحقق من وجود طلب غير معتاد.",
         "showEn": "Check for an unusual request.",
-        "whyAr": "الدعم الشرعي لا يطلب كلمات مرور عبر البريد الإلكتروني.",
-        "whyEn": "Legitimate support never asks for passwords via email."
+        "whyAr": "قسم تقنية المعلومات لا يطلب منك تغيير كلمة المرور عبر رابط من نطاق غير معروف.",
+        "whyEn": "IT does not ask you to change your password through a link from an unknown domain."
        },
        {
         "showAr": "لا ترد أو تنقر على أي روابط.",
@@ -367,13 +367,13 @@
      "type": "scenario",
      "objectiveId": "SEC-01",
      "payload": {
-      "situationAr": "تتلقى رسالة بريد إلكتروني من \"المدير المالي\" تقول: \"أحتاج إلى تحويل 50,000 جنيه إلى حساب جديد فورًا. أنا في اجتماع ولا يمكنني الرد على الهاتف. أرسل لي تفاصيل الحساب الآن.\" عنوان المرسل هو cfo@company.com، وعنوان الرد هو finance-update@company-secure.net.",
-      "situationEn": "You receive an email from \"The CFO\" saying: \"I need 50,000 transferred to a new account immediately. I'm in a meeting and can't take calls. Send me the account details now.\" The sender address is cfo@company.com, and the reply-to address is finance-update@company-secure.net.",
+      "situationAr": "تتلقى رسالة بريد إلكتروني من \"المدير المالي\" تقول: \"حوّل 50,000 جنيه إلى هذا الحساب الجديد فورًا. أنا في اجتماع ولا يمكنني الرد على الهاتف. أرسل لي تأكيد التحويل عندما تنتهي.\" عنوان المرسل هو cfo@company.com، وعنوان الرد هو finance-update@company-secure.net.",
+      "situationEn": "You receive an email from \"The CFO\" saying: \"Transfer 50,000 EGP to this new account immediately. I'm in a meeting and can't take calls. Send me the confirmation when it is done.\" The sender address is cfo@company.com, and the reply-to address is finance-update@company-secure.net.",
       "decisions": [
        {
         "id": "d1",
-        "optionAr": "أرسل تفاصيل الحساب كما طلب.",
-        "optionEn": "Send the account details as requested.",
+        "optionAr": "حوّل المبلغ كما طلب.",
+        "optionEn": "Transfer the money as requested.",
         "consequenceAr": "المال يُحوّل إلى حساب المهاجم، ولا يمكن استرداده.",
         "consequenceEn": "The money is transferred to the attacker's account and cannot be recovered.",
         "isBest": false
@@ -510,8 +510,8 @@
    "formative": true,
    "stemAr": "تتلقى رسالة بريد إلكتروني من \"دعم الموارد البشرية\" تطلب منك تحديث معلومات حسابك. اسم العرض هو \"دعم الموارد البشرية\"، والعنوان الفعلي هو hr-support@company-services.net. ما هو أفضل إجراء؟",
    "stemEn": "You receive an email from \"HR Support\" asking you to update your account information. The display name is \"HR Support\", and the actual address is hr-support@company-services.net. What is the best action?",
-   "rationaleAr": "العنوان الفعلي لا يتطابق مع النطاق المعروف للموارد البشرية، مما يجعل الرسالة مشبوهة. أفضل إجراء هو التحقق عبر قناة معروفة ثم الإبلاغ.",
-   "rationaleEn": "The actual address does not match the known domain for HR, making the message suspicious. The best action is to verify through a known channel and then report.",
+   "rationaleAr": "العنوان الفعلي لا يتطابق مع النطاق المعروف للموارد البشرية، مما يجعل الرسالة مشبوهة. أفضل إجراء هو ألا تنقر، وأن تبلّغ عن الرسالة عبر القناة الرسمية، كما في المثال المحلول.",
+   "rationaleEn": "The actual address does not match the known domain for HR, making the message suspicious. The best action is not to click, and to report the message through the official channel, as in the worked example.",
    "options": [
     {
      "textAr": "اتبع الرابط لتحديث معلومات حسابك.",
@@ -521,11 +521,11 @@
      "feedbackEn": "This is the action the attacker wants you to take. Clicking the link may lead to a fake site."
     },
     {
-     "textAr": "تحقق من الرسالة عبر الاتصال بالموارد البشرية على رقم هاتف معروف.",
-     "textEn": "Verify the message by contacting HR on a known phone number.",
+     "textAr": "لا تنقر على الرابط، وبلّغ عن الرسالة عبر القناة الرسمية.",
+     "textEn": "Do not click the link, and report the message through the official channel.",
      "isCorrect": true,
-     "feedbackAr": "هذا هو الإجراء الصحيح. التحقق عبر قناة معروفة يمنع المهاجم من تأكيد أن العنوان نشط.",
-     "feedbackEn": "This is the correct action. Verifying through a known channel prevents the attacker from confirming the address is active."
+     "feedbackAr": "هذا هو الإجراء الصحيح. العنوان الفعلي لا يطابق نطاق الموارد البشرية، فلا حاجة إلى الرد أو النقر، والإبلاغ يُعلم الفريق الأمني بالرسالة.",
+     "feedbackEn": "This is the correct action. The actual address does not match HR's domain, so there is no need to reply or click, and reporting tells the security team about the message."
     },
     {
      "textAr": "رد على الرسالة لتأكيد الطلب.",
@@ -549,8 +549,8 @@
    "type": "MULTI_SELECT",
    "bloom": "ANALYZE",
    "formative": true,
-   "stemAr": "أي من الإشارات التالية تدل على أن رسالة البريد الإلكتروني قد تكون محاولة تصيّد؟",
-   "stemEn": "Which of the following signals indicate that an email may be a phishing attempt?",
+   "stemAr": "أي من الإشارات التالية تدل على أن رسالة البريد الإلكتروني قد تكون محاولة تصيّد؟ (اختر كل ما ينطبق)",
+   "stemEn": "Which of the following signals indicate that an email may be a phishing attempt? (Select all that apply)",
    "rationaleAr": "الإشارات الصحيحة هي تلك التي تم تصميمها لخداع المتلقي أو تجاوز الإجراءات المعتادة.",
    "rationaleEn": "The correct signals are those designed to deceive the recipient or bypass normal procedures.",
    "options": [
@@ -558,35 +558,35 @@
      "textAr": "اسم العرض يطابق العنوان الفعلي.",
      "textEn": "The display name matches the actual address.",
      "isCorrect": false,
-     "feedbackAr": "هذا ليس إشارة تصيّد — الرسائل الشرعية غالبًا ما يكون فيها اسم العرض والعنوان متطابقين.",
+     "feedbackAr": "هذه ليست إشارة تصيّد — الرسائل الشرعية غالبًا ما يكون فيها اسم العرض والعنوان متطابقين.",
      "feedbackEn": "This is not a phishing signal — legitimate messages often have matching display names and addresses."
     },
     {
      "textAr": "النطاق معروف ومتسق مع المنظمة.",
      "textEn": "The domain is known and consistent with the organisation.",
      "isCorrect": false,
-     "feedbackAr": "هذا ليس إشارة تصيّد — الرسائل الشرعية تأتي من نطاقات معروفة.",
+     "feedbackAr": "هذه ليست إشارة تصيّد — الرسائل الشرعية تأتي من نطاقات معروفة.",
      "feedbackEn": "This is not a phishing signal — legitimate messages come from known domains."
     },
     {
      "textAr": "نص الرابط يبدو شرعيًا لكن الوجهة مختلفة.",
      "textEn": "The link text appears legitimate but the destination is different.",
      "isCorrect": true,
-     "feedbackAr": "هذا هو أحد الإشارات الرئيسية للتصيّد. المهاجمون يخفون الوجهات الحقيقية خلف نصوص تبدو شرعية.",
+     "feedbackAr": "هذه إحدى الإشارات الرئيسية للتصيّد. المهاجمون يخفون الوجهات الحقيقية خلف نصوص تبدو شرعية.",
      "feedbackEn": "This is a key phishing signal. Attackers hide real destinations behind text that appears legitimate."
     },
     {
-     "textAr": "الرسالة تطلب كلمة مرور أو رمز لمرة واحدة.",
+     "textAr": "الرسالة تطلب كلمة مرور أو رمز تحقق يُستخدم مرة واحدة.",
      "textEn": "The message asks for a password or one-time code.",
      "isCorrect": true,
-     "feedbackAr": "هذا طلب محظور — المنظمات الشرعية لا تطلب كلمات مرور أو رموز لمرة واحدة عبر البريد الإلكتروني.",
+     "feedbackAr": "هذا طلب محظور — المنظمات الشرعية لا تطلب كلمات مرور أو رموز التحقق التي تُستخدم مرة واحدة عبر البريد الإلكتروني.",
      "feedbackEn": "This is a forbidden request — legitimate organisations never ask for passwords or one-time codes via email."
     },
     {
      "textAr": "عنوان الرد يختلف عن عنوان الإرسال.",
      "textEn": "The reply-to address differs from the sending address.",
      "isCorrect": true,
-     "feedbackAr": "هذا إشارة قوية للتصيّد، خاصة إذا كانت الرسالة تطلب إجراءً غير معتاد.",
+     "feedbackAr": "هذه إشارة قوية للتصيّد، خاصة إذا كانت الرسالة تطلب إجراءً غير معتاد.",
      "feedbackEn": "This is a strong phishing signal, especially if the message asks for an unusual action."
     }
    ]

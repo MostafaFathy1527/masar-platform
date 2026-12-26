@@ -2,6 +2,21 @@
 
 Update this file at the end of every session. It is the first thing the next session reads.
 
+## 29 November 2026: the fonts are files in the repo
+
+- The four families are committed under `app/fonts/` (18 woff2 files, 408 KB, each with its
+  `OFL.txt`) and declared with `next/font/local` in `app/fonts/index.ts`. The build no
+  longer fetches anything from Google Fonts, which is what failed 2 of 4 CI builds on
+  24 November.
+- One face per script subset (latin, latin-ext, arabic) with Google's `unicode-range`, and
+  the fallback faces written by hand in `app/globals.css` with the previous values.
+- Same look, measured: screenshots of `/`, `/commission` and `/samples` in both languages
+  at 1280 and 390 px are byte-identical to the previous build; 10 font preloads before and
+  after; Lighthouse mobile on a local build, three runs each, LCP 4.69 s before and 4.62 s
+  after, CLS unchanged. The gain is a build that cannot fail on a font download.
+- The build retry in `ci.yml` and `lighthouse.yml` is left in place; it can go once CI has
+  been green for a week without it firing.
+
 ## 23 November 2026: auditing a course as a plain document
 
 - `pipeline/audit_course.py` (experiment, not a seat) reads a course as plain bilingual
