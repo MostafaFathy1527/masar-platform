@@ -391,9 +391,12 @@ def main(argv: list[str] | None = None) -> int:
             for model in models:
                 tag = tag_for(model, served)
                 if model not in have and not (d / f'verdict.{tag}.json').exists():
+                    # A hosted judge is measured with the reply budget its seat runs with.
+                    room = ([] if served or model not in panel.HOSTED_MAX_TOKENS
+                            else ['--max-tokens', str(panel.HOSTED_MAX_TOKENS[model])])
                     try:
                         judge_bedrock.main(['--lesson', str(d / 'lesson.json'), '--model', model,
-                                            '--tag', tag, *transport,
+                                            '--tag', tag, *transport, *room,
                                             '--log', str(qa_gate.CALIBRATION_LOG)])
                     except Exception as e:  # one refused model must not end the run for the rest
                         print(f'{model} on {d.name}: {type(e).__name__}: {str(e)[:160]}', file=sys.stderr)

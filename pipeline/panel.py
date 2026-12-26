@@ -94,8 +94,9 @@ PANEL_MODELS = (
 
 # Kimi K3 reasons before it answers, and its replies on the four samples ran to
 # 3,430-3,640 of the default 4,000 tokens: one longer lesson and the verdict would
-# be cut off mid-JSON. It gets 8,000; only the tokens used are billed.
-HOSTED_MAX_TOKENS = {'us.moonshotai.kimi-k3': 8000}
+# be cut off mid-JSON. It gets 8,000; only the tokens used are billed. K3.1 has no
+# seat: it is listed so that calibrate_judges.py measures it with the room K3's seat has.
+HOSTED_MAX_TOKENS = {'us.moonshotai.kimi-k3': 8000, 'us.moonshotai.kimi-k3.1': 8000}
 
 # The served seats: (model, tag, spec). The model is the exact file that passed
 # calibration, named as llama.cpp names it. The tag is the one the calibration

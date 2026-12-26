@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -60,6 +61,126 @@ Reply with JSON only:
   "quote": "<the exact words, at most 20>", "problem": "<one sentence>",
   "fix": "<one sentence: what to change>"}}]}}
 An empty list is a valid answer when the module has no real defect."""
+
+
+# For --report: a file in the sender's own layout. PROMPT above promises [p3]/[Q2] tags and
+# two languages; on a one-language wiki quiz the reader invented tags, and wrote the same
+# weak-distractor point 25 times in one run (29/11). PROMPT stays as measured on 23/11.
+REPORT_PROMPT = """You audit a training module written by another team. It is shown as plain text in
+the sender's own layout (it may be a quiz only, one language or two, with any markup for the
+answer key).
+
+Find real defects a learner or a client would be hurt by. Do not report style
+preferences, letter case, missing extras, or things that are merely different from how you
+would write. Check especially:
+- answer_key: the marked answer is wrong, or more than one option is correct;
+- negative_stem: a question asks "which is NOT / EXCEPT" (or ليس / عدا / باستثناء);
+- stem_cue: the question's own wording gives the answer away;
+- distractors: wrong options so absurd or off-topic that nobody would pick them;
+- feedback: feedback that only says right/wrong and explains nothing, or no feedback at all;
+- scenario: a consequence that does not follow from the option it sits under. Read every
+  option of every scenario against its own consequence and report each option that fails as
+  its own finding (three swapped consequences are three findings, never one);
+- language_mismatch: two language sides say different things, or one side is not translated;
+- accuracy: a factual error in the subject itself;
+- language: a spelling or grammar slip a learner would see.
+
+When the same problem repeats across many questions (not scenario options), report it ONCE, with "where" set to
+"throughout" and one example as the quote. For any other finding, "where" is the first five
+words of the question or paragraph, copied from the document.
+
+Document:
+{doc}
+
+Reply with JSON only:
+{{"findings": [{{"where": "<first five words, or throughout>", "category": "<one of: {cats}>",
+  "quote": "<the exact words, at most 20>", "problem": "<one sentence>",
+  "fix": "<one sentence: what to change>"}}]}}
+An empty list is a valid answer when the module has no real defect."""
+
+# Case-study pass (7 December): the report prompt read whole Arabic-only modules and missed
+# rotated consequences in 2 of 2 reads (1 December). scenario_probe v3 got better results by
+# making the reader join each option to its own consequence in one "because" sentence, so
+# --report now asks that in a second, separate call over the same text.
+CASE_PROMPT = """The document below is a training module in the sender's own layout. Find every
+case study or branching scenario in it: a situation, then options the learner can choose, each
+followed by the result or consequence shown for that option.
+
+For each option, answer three questions, in this order:
+1. option_right: reading only the situation and what the module teaches, is this option the
+   right thing to do? Decide this BEFORE you read the consequence under it.
+2. consequence_positive: does the consequence shown under it present the choice as right or
+   good (true), or describe a bad outcome or a mistake (false)?
+3. other_action: does the consequence talk about an action that is not this option (for
+   example another option's action)? Quote those words, or "" if none.
+
+Document:
+{doc}
+
+Reply with JSON only (an empty list when the module has no case study):
+{{"options": [{{"option": "<the first five words of the option, copied>",
+  "option_right": true or false, "consequence_positive": true or false,
+  "other_action": "<words, or empty>", "reason": "<one short sentence>"}}]}}"""
+
+
+def case_findings(options: list[dict]) -> list[dict]:
+    """One scenario finding per option whose consequence does not fit it: the consequence praises
+    a wrong option or faults the right one, or it describes another action. Decided here from
+    the reader's three answers, not by asking it for a verdict (it took the consequence's word
+    for whether an option was right, 7 December)."""
+    out = []
+    starts = [(o.get('option') or '')[:12] for o in options]
+    for o in options:
+        tone = o.get('option_right') is not None and o.get('option_right') != o.get('consequence_positive')
+        other = (o.get('other_action') or '').strip()
+        if any(x and x in other for x in starts):  # it quoted an option, not a consequence (7 Dec, real PRV-01)
+            other = ''
+        if tone or other:
+            why = 'its tone does not match whether the option is right' if tone else f'it describes another action ("{other}")'
+            out.append({'where': o.get('option', ''), 'category': 'scenario', 'quote': o.get('option', ''),
+                        'problem': f"The consequence shown under this option does not fit it: {why}. {o.get('reason', '')}".strip(),
+                        'fix': 'Put under this option the consequence of this option.'})
+    return out
+
+
+def drop_covered(first: list[dict], case: list[dict]) -> list[dict]:
+    """Drop a first-pass scenario point only when its quote overlaps an option the case pass
+    flagged; keep the others (an unrealistic situation is not a consequence mismatch;
+    Tarek's review, 7 December)."""
+    def norm(t):
+        return ' '.join((t or '').split())
+
+    flagged = [norm(c.get('quote'))[:40] for c in case if norm(c.get('quote'))]
+
+    def covered(f):
+        q = norm(f.get('quote'))
+        return bool(q) and any(x in q or q[:40] in x for x in flagged)
+
+    return [f for f in first if f.get('category') != 'scenario' or not covered(f)]
+
+
+REPORT_CATEGORIES = CATEGORIES[:-1] + ('stem_cue', 'language', 'other')
+PATTERN_AT = 5  # this many model findings in one category read as one pattern, not N points
+
+
+def merge_patterns(findings: list[dict]) -> list[dict]:
+    """A reader that writes 'weak options' under 25 questions has found one thing. Keep the
+    first as the example and list the places, so the second reviewer checks one point."""
+    by_cat: dict[str, list[dict]] = {}
+    for f in findings:
+        by_cat.setdefault(f.get('category'), []).append(f)
+    out, done = [], set()
+    for f in findings:
+        cat = f.get('category')
+        group = by_cat[cat]
+        if len(group) < PATTERN_AT or cat in ('answer_key', 'accuracy'):
+            out.append(f)
+        elif cat not in done:
+            done.add(cat)
+            places = '; '.join(str(g.get('where', '?')) for g in group)
+            out.append(dict(f, where=f'pattern, {len(group)} places',
+                            problem=f"{f.get('problem', '')} Same point raised at: {places}."))
+    return out
 
 
 def _md(p: dict, key: str) -> str:
@@ -154,7 +275,25 @@ DEFECTS = {
 NAMES = {'answer_key': 'Answer key', 'negative_stem': 'Negative question stem',
          'distractors': 'Weak wrong options', 'feedback': 'Feedback explains nothing',
          'scenario': 'Scenario consequence does not follow', 'language_mismatch':
-         'Arabic and English differ', 'accuracy': 'Factual error', 'other': 'Other'}
+         'Arabic and English differ', 'accuracy': 'Factual error', 'other': 'Other',
+         'stem_cue': 'The question gives the answer away', 'language': 'Spelling or grammar'}
+
+
+# The words a layout puts before an option's feedback. A label outside this list is not feedback,
+# whatever follows the colon.
+FEEDBACK_LABEL = re.compile(
+    r"\b(?:feedback|explanations?|rationales?|reasons?|reasoning|why|justifications?)\b"
+    r"|(?:التعليل|تعليل|الشرح|شرح|التغذية الراجعة|تغذية راجعة|السبب|التفسير|تفسير|التوضيح|توضيح|لماذا)",
+    re.I)
+_AR_MARKS = re.compile("[\u064B-\u0652\u0640]")  # harakat and tatweel
+ASKS_ANYWAY = re.compile(r"(?:which\b|أي(?:ّ|ها)?(?![\u0621-\u064A]))", re.I)
+
+
+# A heading that names both sides ("What counts as X and what does not", «ما يُعدّ اعترافًا وما لا
+# يُعدّ») is not a negative question. Found 25/12 on a comparison table's title in our own course,
+# reported in every read. With a question mark it asks, and stays a finding.
+_BOTH_SIDES = re.compile(r"^(?:what|who|which)\b[^.?!:]*\band (?:what|who|which)\b[^.?!:]*?(?:\bnot\b|n't\b)[^.?!:]*$"
+                         r'|^ما\s[^.?!؟:]*\sوما\s+(?:لا|ليس)(?:\s[^.?!؟:]*)?$', re.I)
 
 
 def string_checks(text: str) -> list[dict]:
@@ -162,14 +301,27 @@ def string_checks(text: str) -> list[dict]:
     generic feedback). Line-based, so they also run on a client's own layout."""
     found = []
     for n, line in enumerate(text.splitlines(), 1):
-        neg = validate.negative_stem(line, line)
+        # Only a sentence that asks: on 1 December an Arabic explanation line ("لا. ما تجده
+        # أنت ليس ...") was reported as a negative stem. A line with no end mark is kept whole.
+        # A sentence that opens with which / أيّ still asks when its author closed it with a full
+        # stop ("Which of the following is NOT a risk."). Only those two: "What you find is not
+        # ..." and "ما تجده ليس ..." open explanations as well.
+        asks = [s for s in re.split(r'(?<=[.!?؟:])\s+', line.strip())
+                if s.endswith(('?', '؟', ':')) or not s.endswith(('.', '!')) or ASKS_ANYWAY.match(s)]
+        asks = [s for s in asks if not _BOTH_SIDES.match(_AR_MARKS.sub('', s))]
+        neg = next((m for m in (validate.negative_stem(s, s) for s in asks) if m), None)
         if neg:
             found.append({'where': f'line {n}', 'category': 'negative_stem', 'quote': line.strip()[:160],
                           'problem': 'A "which is NOT" question invites two defensible answers.',
                           'fix': 'Ask for the right answer instead.', 'by': 'string check'})
-        if line.strip().lower().startswith('feedback:'):
+        # Only a label that names feedback ('feedback:', 'Explanation (a):', 'التعليل (ب):').
+        # Until 3 December any short label counted, so 'Duration: 20 minutes', 'Level: Beginner'
+        # and 'Answer: True' on a cover page or an answer key were reported as empty feedback.
+        label = line.split(':', 1)[0]
+        if ':' in line and len(label.split()) <= 4 and FEEDBACK_LABEL.search(_AR_MARKS.sub('', label)):
             for part in line.split(':', 1)[1].split(' / '):
-                if part.strip() and run_lesson.verdict_only(part):
+                if (part.strip() and not re.fullmatch(r'[A-Ga-g\d](\s*,\s*[A-Ga-g\d])*', part.strip())
+                        and run_lesson.verdict_only(part)):  # 'Answer key: B' is not feedback
                     found.append({'where': f'line {n}', 'category': 'feedback', 'quote': part.strip(),
                                   'problem': 'The feedback says right or wrong and not why.',
                                   'fix': 'Name the misconception this option represents.',
@@ -186,7 +338,73 @@ def string_checks(text: str) -> list[dict]:
     for f in merged.values():
         if ',' in f['where']:
             f['where'] = f['where'].replace('line ', 'lines ', 1)
-    return list(merged.values())
+    out = list(merged.values())
+    cue = answer_length_check(text)
+    if cue:
+        out.append(cue)
+    return out
+
+
+# A client's own layout: lettered options ("a<tab>text", "(b) text", "c. text", "أ) ...") and a key
+# line ("Answer key: b", «مفتاح الإجابة: ب»). Found 22/12 on dry run 02: in both questions the key
+# was the longest option, which the reader and the second reviewer's eye both missed at first.
+_AR_LETTERS = dict(zip('أبجدهو', 'abcdef'))
+_OPTION = re.compile(r'^\s*\(?([a-fA-Fأبجدهو])(?:[).:]|\t)\s*(\S.*)$')
+_KEY = re.compile(r'(?:answer\s*key|correct\s*answer|مفتاح الإجابة|الإجابة الصحيحة)\s*:\s*\(?([a-fA-Fأبجدهو])\)?\s*$',
+                  re.I)
+
+
+def _letter(c: str) -> str:
+    return _AR_LETTERS.get(c, c.lower())
+
+
+def _option_text(t: str) -> str:
+    """The option as the learner sees it before answering: cut its feedback off."""
+    s = _AR_MARKS.sub('', t)  # harakat are not length a learner reads
+    for lab in FEEDBACK_LABEL.finditer(s):
+        if s[lab.end():].lstrip().startswith(':'):
+            return s[:lab.start()].strip()
+    return s.strip()
+
+
+def answer_length_check(text: str) -> dict | None:
+    """One point when the keyed option is the longest in more than
+    run_lesson.LONGEST_WARN_SHARE of the single-answer questions and in at least
+    run_lesson.LONGEST_WARN_MIN of them (the same thresholds as the generator's advisory)."""
+    opts: dict[str, str] = {}
+    last: dict[str, str] = {}  # the list before a lone "A. Note: ..." line opened a new one
+    hits, total, where = 0, 0, []
+    for n, line in enumerate(text.splitlines(), 1):
+        k = _KEY.search(line.strip())
+        if k:
+            key = _letter(k.group(1))
+            if len(opts) < 2:
+                opts = last
+            if key in opts and len(opts) >= 2:
+                right = len(opts[key])
+                total += 1
+                if right > max(len(v) for c, v in opts.items() if c != key):
+                    hits += 1
+                    where.append(str(n))
+            opts, last = {}, {}
+            continue
+        m = _OPTION.match(line)
+        if m:
+            c = _letter(m.group(1))
+            if c == 'a':  # a new list starts
+                if len(opts) >= 2:
+                    last = opts
+                opts = {}
+            # Options come in order; any other lettered line ("c. Note: ...") is prose.
+            if c == 'abcdef'[len(opts):len(opts) + 1]:
+                opts[c] = _option_text(m.group(2))
+    if hits >= run_lesson.LONGEST_WARN_MIN and hits / total > run_lesson.LONGEST_WARN_SHARE:
+        return {'where': f'key lines {", ".join(where)}', 'category': 'stem_cue',
+                'quote': f'the keyed option is the longest in {hits} of {total} questions',
+                'problem': 'A learner who picks the longest option scores without knowing the content.',
+                'fix': 'Shorten the right option or lengthen the wrong ones so length gives nothing away.',
+                'by': 'string check'}
+    return None
 
 
 def report_markdown(name: str, findings: list[dict], model: str, usage: dict) -> str:
@@ -202,16 +420,26 @@ def report_markdown(name: str, findings: list[dict], model: str, usage: dict) ->
                   f'- Suggested fix: {f.get("fix", "")}',
                   f'- Found by: {f.get("by", "model")}',
                   '- Second reviewer: [ ] keep  [ ] drop  note:', '']
-    lines += ['---', f'Tokens: {usage.get("inputTokens", 0)} in, {usage.get("outputTokens", 0)} out.', '']
+    lines += ['---', 'The reader misses gaps that run through a whole module. Check by eye: is there '
+              'feedback at all, are wrong options borrowed from other questions, does a stem '
+              'contain its own answer.', '']
+    lines += [f'Tokens: {usage.get("inputTokens", 0)} in, {usage.get("outputTokens", 0)} out.', '']
     return '\n'.join(lines)
 
 
-def review(path: Path, model: str, region: str) -> tuple[list[dict], dict]:
+def review(path: Path, model: str, region: str, cases: bool = True) -> tuple[list[dict], dict]:
     text = path.read_text(encoding='utf-8')
     found = string_checks(text)
-    prompt = PROMPT.format(doc=text, cats=', '.join(CATEGORIES))
+    prompt = REPORT_PROMPT.format(doc=text, cats=', '.join(REPORT_CATEGORIES))
     raw, usage = judge_bedrock.call_bedrock(prompt, model, region, max_tokens=3000)
-    model_found = judge_bedrock.extract_json(raw).get('findings', [])
+    model_found = merge_patterns(judge_bedrock.extract_json(raw).get('findings', []))
+    if cases:
+        raw2, usage2 = judge_bedrock.call_bedrock(CASE_PROMPT.format(doc=text), model, region,
+                                                  max_tokens=3000)
+        usage = {k: usage.get(k, 0) + usage2.get(k, 0) for k in set(usage) | set(usage2)}
+        case = case_findings(judge_bedrock.extract_json(raw2).get('options', []))
+        if case:  # the case pass reads each option on its own; it replaces only the points it covers
+            model_found = drop_covered(model_found, case) + case
     seen = {(f['category'], f['quote']) for f in found}
     for f in model_found:
         if (f.get('category'), f.get('quote')) not in seen:
@@ -228,10 +456,12 @@ def main(argv=None) -> int:
     ap.add_argument('--samples', default=','.join(cj.SAMPLES))
     ap.add_argument('--build-only', action='store_true')
     ap.add_argument('--report', type=Path, help='review this one plain-text document')
+    ap.add_argument('--no-case-pass', action='store_true',
+                    help='--report without the second, per-option case-study call')
     args = ap.parse_args(argv)
     if args.report:
         model = args.models.split(',')[0]
-        found, usage = review(args.report, model, args.region)
+        found, usage = review(args.report, model, args.region, cases=not args.no_case_pass)
         Path(args.out).write_text(report_markdown(args.report.name, found, model, usage), encoding='utf-8')
         print(f'{len(found)} finding(s) -> {args.out}; usage {usage}')
         return 0

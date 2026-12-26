@@ -451,6 +451,29 @@ def test_calibration_logs_to_the_calibration_log():
     check(run_log_lines() == before, 'nothing appended to the run log')
 
 
+def test_calibration_gives_a_hosted_judge_its_seat_budget():
+    print('calibrate_judges measures a hosted judge with the reply budget its seat runs with')
+    import calibrate_judges
+    import panel
+    seen: list[list[str]] = []
+    real_main, real_root = judge_bedrock.main, calibrate_judges.CALIBRATION_ROOT
+    judge_bedrock.main = lambda argv: seen.append(list(argv)) or 2
+    models = ['us.moonshotai.kimi-k3', 'us.moonshotai.kimi-k3.1', 'zai.glm-5']
+    with tempfile.TemporaryDirectory() as d:
+        calibrate_judges.CALIBRATION_ROOT = Path(d)
+        try:
+            calibrate_judges.main(['--models', ','.join(models), '--defects', 'generic-feedback',
+                                   '--date', 'test'])
+        finally:
+            judge_bedrock.main, calibrate_judges.CALIBRATION_ROOT = real_main, real_root
+    budget = {m: {a[a.index('--max-tokens') + 1] if '--max-tokens' in a else None
+                  for a in seen if a[a.index('--model') + 1] == m} for m in models}
+    check(budget['us.moonshotai.kimi-k3'] == {str(panel.HOSTED_MAX_TOKENS['us.moonshotai.kimi-k3'])},
+          "K3 is calibrated with its seat's budget")
+    check(budget['us.moonshotai.kimi-k3.1'] == budget['us.moonshotai.kimi-k3'], 'K3.1 gets the same room')
+    check(budget['zai.glm-5'] == {None}, 'a judge without its own budget keeps the default')
+
+
 def test_report_only_reads_the_model_from_the_verdict():
     print('--report-only finds verdicts saved under an older tag rule')
     import calibrate_judges
@@ -612,6 +635,7 @@ if __name__ == '__main__':
         test_the_whole_reply_is_kept_on_request(Path(d))
     test_log_option_keeps_a_judgement_out_of_the_run_log()
     test_calibration_logs_to_the_calibration_log()
+    test_calibration_gives_a_hosted_judge_its_seat_budget()
     test_report_only_reads_the_model_from_the_verdict()
     test_mismatched_numbers_moves_only_the_arabic()
     test_calibration_skips_a_defect_with_nothing_to_break()
