@@ -62,7 +62,7 @@
      "type": "definition_card",
      "objectiveId": "JOB-04",
      "payload": {
-      "termAr": "من تسأل ومتى",
+      "termAr": "لمن تتوجّه بكل سؤال",
       "termEn": "Who to ask for what",
       "defAr": "تحديد الأشخاص المناسبين لكل نوع من الأسئلة أو المساعدة في مكان العمل.",
       "defEn": "Identifying the right people for each type of question or help in the workplace.",
@@ -145,7 +145,7 @@
          "textEn": "Saves the other person's time and shows effort"
         },
         {
-         "textAr": "يبدو وكأنك لم تحاول",
+         "textAr": "يبدو كأنك لم تحاول",
          "textEn": "Appears like you didn't try"
         }
        ]
@@ -202,7 +202,7 @@
      "type": "job_tip",
      "objectiveId": "JOB-04",
      "payload": {
-      "mdAr": "**الخطأ الأكثر شيوعًا هو الصمت.** البقاء صامتًا لتظهر كفاءة غالبًا ما يؤدي إلى اكتشاف بعد أسابيع أنك كنت تقوم بمهمة بشكل خاطئ طوال الوقت. اسأل مبكرًا لتجنب إعادة العمل لاحقًا.",
+      "mdAr": "**الخطأ الأكثر شيوعًا هو الصمت.** البقاء صامتًا لتبدو كفئًا غالبًا ما يؤدي إلى اكتشاف بعد أسابيع أنك كنت تقوم بمهمة بشكل خاطئ طوال الوقت. اسأل مبكرًا لتجنب إعادة العمل لاحقًا.",
       "mdEn": "**The most common mistake is silence.** Staying silent to appear competent often leads to discovering weeks later that you've been doing a task wrong the whole time. Ask early to avoid rework later."
      }
     },
@@ -259,20 +259,20 @@
         "whyEn": "Written procedures and actual practice often differ. Observing actual use shows you how work really gets done here."
        },
        {
-        "showAr": "دوّن المسار الصحيح في دفتر ملاحظاتك.",
-        "showEn": "Write down the correct path in your notebook.",
-        "whyAr": "التوثيق الشخصي يضمن أنك لن تنسى أو تضطر لطرح السؤال مرة أخرى.",
-        "whyEn": "Personal documentation ensures you won't forget or need to ask the question again."
-       },
-       {
         "showAr": "اسأل زميلًا موثوقًا في وقت مناسب: «لاحظت أن الناس يستخدمون مجلد X بدلاً من Y - هل هذا هو المسار الصحيح؟»",
         "showEn": "Ask a trusted colleague at a good time: \"I noticed people using folder X instead of Y - is this the correct path?\"",
         "whyAr": "السؤال في الوقت المناسب مع ملاحظة ما رأيته يظهر أنك منتبه ويقلل من مقاطعة عملهم.",
         "whyEn": "Asking at a good time with your observation shows you're attentive and minimizes interrupting their work."
+       },
+       {
+        "showAr": "دوّن المسار الذي تأكدت منه في دفتر ملاحظاتك.",
+        "showEn": "Write down the path you confirmed in your notebook.",
+        "whyAr": "التوثيق الشخصي يضمن أنك لن تنسى أو تضطر لطرح السؤال مرة أخرى.",
+        "whyEn": "Personal documentation ensures you won't forget or need to ask the question again."
        }
       ],
-      "answerAr": "راقب الاستخدام الفعلي، دوّن المسار الصحيح، ثم اسأل زميلًا موثوقًا في وقت مناسب لتأكيد ما لاحظته.",
-      "answerEn": "Observe actual use, document the correct path, then ask a trusted colleague at a good time to confirm what you observed."
+      "answerAr": "راقب الاستخدام الفعلي، ثم اسأل زميلًا موثوقًا في وقت مناسب لتأكيد ما لاحظته، ثم دوّن المسار الصحيح.",
+      "answerEn": "Observe actual use, ask a trusted colleague at a good time to confirm what you observed, then write down the correct path."
      }
     },
     {
@@ -285,18 +285,18 @@
       "decisions": [
        {
         "id": "d1",
-        "optionAr": "انتظر حتى ينتهي الاجتماع واطرح الأسئلة الثلاثة معًا.",
-        "optionEn": "Wait until the meeting ends and ask all three questions together.",
-        "consequenceAr": "مديرك يقدر أنك احترمت وقته ويجيب على الأسئلة الثلاثة في وقت واحد. تتعلم الإجابات وتوفر عليك مقاطعة أخرى لاحقًا.",
-        "consequenceEn": "Your manager appreciates that you respected their time and answers all three questions at once. You learn the answers and save another interruption later.",
+        "optionAr": "ابحث أولًا في المجلد المشترك والدليل، ثم اسأل زميلًا يعرف الأنظمة دفعةً واحدة عن كل ما لم تجده.",
+        "optionEn": "Look first in the shared folder and the guide, then ask a colleague who knows the systems about everything you could not find, all at once.",
+        "consequenceAr": "قد تجد بعض الإجابات بنفسك، ويجيبك زميلك عن الباقي مرة واحدة. ويبقى وقت مديرك للأسئلة التي تخصه.",
+        "consequenceEn": "You may find some answers yourself, and your colleague answers the rest in one go. Your manager's time is kept for the questions only they can answer.",
         "isBest": true
        },
        {
         "id": "d2",
-        "optionAr": "اطرح الأسئلة الثلاثة عبر رسالة بريد إلكتروني.",
-        "optionEn": "Send the three questions in an email.",
-        "consequenceAr": "قد يستغرق الأمر وقتًا أطول للحصول على إجابات، وقد لا تكون واضحة كما لو طُرحت شخصيًا. لكنك تحترم وقت مديرك.",
-        "consequenceEn": "It may take longer to get answers, and they might not be as clear as if asked in person. But you respect your manager's time.",
+        "optionAr": "انتظر حتى ينتهي الاجتماع، ثم اطرح الأسئلة الثلاثة على مديرك معًا دون أن تبحث أولًا.",
+        "optionEn": "Wait until the meeting ends, then ask your manager all three together without looking first.",
+        "consequenceAr": "تجميع الأسئلة جيد، لكنك تأخذ وقت مديرك في أمور كان يمكنك أن تجدها بنفسك أو تسأل عنها زميلًا.",
+        "consequenceEn": "Grouping the questions is good, but you use your manager's time on things you could have found yourself or asked a colleague.",
         "isBest": false
        },
        {
@@ -309,7 +309,7 @@
        },
        {
         "id": "d4",
-        "optionAr": "تخمين الإجابات بنفسك.",
+        "optionAr": "خمّن الإجابات بنفسك.",
         "optionEn": "Guess the answers yourself.",
         "consequenceAr": "قد ترتكب أخطاء تؤدي إلى إعادة العمل لاحقًا. من الأفضل دائمًا التأكد من الإجابات الصحيحة مبكرًا.",
         "consequenceEn": "You might make mistakes that lead to rework later. It's always better to confirm correct answers early.",
@@ -351,11 +351,11 @@
        },
        {
         "id": "c2",
-        "textAr": "أين تُحفظ النماذج؟",
-        "textEn": "Where are the forms kept?",
+        "textAr": "أخبرتك سارة أن النماذج محفوظة في المجلد المشترك.",
+        "textEn": "Sarah has told you that the forms are kept in the shared folder.",
         "bucketId": "write_down",
-        "whyAr": "هذه معلومة ستحتاجها كثيرًا. دوّن الإجابة لتجنب تكرار السؤال.",
-        "whyEn": "This is information you'll need often. Write down the answer to avoid asking repeatedly."
+        "whyAr": "لديك الإجابة الآن، وستحتاجها كثيرًا. دوّنها حتى لا تكرر السؤال.",
+        "whyEn": "You have the answer now, and you'll need it often. Write it down so you don't ask again."
        },
        {
         "id": "c3",
@@ -404,8 +404,8 @@
    "formative": true,
    "stemAr": "في يومك الأول، تريد معرفة ما يعتبر نجاحًا في هذه الوظيفة. ما هو أفضل سؤال تطرحه على مديرك؟",
    "stemEn": "On your first day, you want to know what success looks like in this role. What's the best question to ask your manager?",
-   "rationaleAr": "السؤال المباشر عن التوقعات المحددة يوضح لك بالضبط ما يُتوقع منك، وهو ما يهدف إليه الهدف JOB-04.",
-   "rationaleEn": "The direct question about specific expectations gives you exactly what you need to know, which is what objective JOB-04 aims for.",
+   "rationaleAr": "السؤال المباشر عن التوقعات المحددة يوضح لك بالضبط ما يُتوقع منك.",
+   "rationaleEn": "The direct question about specific expectations tells you exactly what is expected of you.",
    "options": [
     {
      "textAr": "«كيف يمكنني أن أكون ناجحًا هنا؟»",
@@ -445,25 +445,25 @@
    "formative": true,
    "stemAr": "أي من هذه الإجراءات تساعدك على تعلم الوظيفة بشكل فعال في الأسبوع الأول؟ (اختر جميع ما ينطبق)",
    "stemEn": "Which of these actions help you learn the job effectively in your first week? (Select all that apply)",
-   "rationaleAr": "هذه الإجراءات كلها جزء من تعلم الوظيفة عمدًا كما هو موضح في الهدف JOB-04.",
-   "rationaleEn": "These actions are all part of learning the job deliberately as described in objective JOB-04.",
+   "rationaleAr": "كل خيار صحيح هنا يساعدك على أن تتعلم الوظيفة عن قصد.",
+   "rationaleEn": "Each correct option here helps you learn the job on purpose.",
    "options": [
     {
      "textAr": "تحديد الأشخاص الرئيسيين لكل نوع من المساعدة",
      "textEn": "Identifying key people for each type of help",
      "isCorrect": true,
-     "feedbackAr": "هذا إجراء أساسي لتعلم من تسأل ومتى، وهو جزء رئيسي من الهدف JOB-04.",
-     "feedbackEn": "This is fundamental to learning who to ask for what, a key part of objective JOB-04."
+     "feedbackAr": "هكذا تعرف لمن تتوجّه بكل سؤال.",
+     "feedbackEn": "This is how you learn who to ask for what."
     },
     {
-     "textAr": "البقاء صامتًا لتظهر كفاءة",
+     "textAr": "البقاء صامتًا لتبدو كفئًا",
      "textEn": "Staying silent to appear competent",
      "isCorrect": false,
      "feedbackAr": "هذا هو الخطأ الأكثر شيوعًا الذي يؤدي إلى اكتشاف الأخطاء لاحقًا.",
      "feedbackEn": "This is the most common mistake that leads to discovering errors later."
     },
     {
-     "textAr": "دوّن المعلومات المهمة في دفتر ملاحظات شخصي",
+     "textAr": "تدوين المعلومات المهمة في دفتر ملاحظات شخصي",
      "textEn": "Writing down important information in a personal notebook",
      "isCorrect": true,
      "feedbackAr": "هذا يساعدك على تذكر كيفية إنجاز المهام وتجنب تكرار الأسئلة.",
@@ -477,7 +477,7 @@
      "feedbackEn": "It's better to understand why things are done this way before suggesting changes."
     },
     {
-     "textAr": "اتفق على متابعة منتظمة مع مديرك",
+     "textAr": "الاتفاق على متابعة منتظمة مع مديرك",
      "textEn": "Agreeing on regular check-ins with your manager",
      "isCorrect": true,
      "feedbackAr": "هذا يساعد على اكتشاف سوء الفهم مبكرًا قبل أن يصبح مشكلة كبيرة.",
