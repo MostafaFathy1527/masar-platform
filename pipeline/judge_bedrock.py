@@ -324,6 +324,14 @@ def call_cohere(prompt: str, model: str, max_tokens: int | None = None,
     return text, usage
 
 
+# What a verdict keeps of the provider's token count. Some Kimi K3 and K3.1 verdicts
+# carry 7 input tokens for a prompt of about 7,000, so inputTokens and outputTokens alone
+# do not give the cost of a call. The total and the cache counts are kept when the
+# provider sends them, so the next verdict shows where the rest of the prompt was counted.
+USAGE_KEYS = ('inputTokens', 'outputTokens', 'totalTokens',
+              'cacheReadInputTokens', 'cacheWriteInputTokens')
+
+
 def make_verdict(raw: dict, lesson: dict, model_id: str, usage: dict,
                  provider: str = 'amazon-bedrock') -> dict:
     """Attach the provenance the gate and the report expect. The caveat is
@@ -340,7 +348,7 @@ def make_verdict(raw: dict, lesson: dict, model_id: str, usage: dict,
             'authored_lesson': False,
             'temperature': usage.get('temperature', 0),
             'scored_at': datetime.now(timezone.utc).isoformat(),
-            'usage': {k: usage.get(k) for k in ('inputTokens', 'outputTokens') if k in usage},
+            'usage': {k: usage.get(k) for k in USAGE_KEYS if k in usage},
             'independence_caveat': (
                 'This judge is a different model family and a fresh context: it saw only the '
                 'judge prompt, the rubric and the lesson. It did not direct the project and '

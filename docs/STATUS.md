@@ -2,6 +2,15 @@
 
 Update this file at the end of every session. It is the first thing the next session reads.
 
+## 27 December 2026: a verdict keeps the whole token count
+
+- `judge_bedrock.py` now keeps `totalTokens` and the two cache counts in a verdict when the
+  provider sends them. Several Kimi K3 verdicts record 7 input tokens for a prompt of about
+  7,000, so the size of a call could not be read back from the verdict.
+- Kimi K3.1 has been called once, on SEC-01, as a first reading before its calibration: PASS,
+  mean 4.5, and a reply of 6,353 tokens where K3 used 3,447 on the same lesson. One reading
+  says nothing about the judge yet; it has no seat.
+
 ## 25 December 2026: calibration gives a hosted judge its seat's reply budget
 
 - `calibrate_judges.py` now passes `panel.HOSTED_MAX_TOKENS`, as the panel does. Before this, Kimi

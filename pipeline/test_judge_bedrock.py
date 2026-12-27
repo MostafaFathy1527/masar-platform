@@ -94,6 +94,14 @@ def test_verdict_shape_passes_the_gate(tmp: Path):
     verdict = judge_bedrock.make_verdict(raw, LESSON_L1, 'test-model', {'inputTokens': 1, 'outputTokens': 2})
     check(verdict['judge']['provider'] == 'amazon-bedrock' and verdict['judge']['saw_generation_prompt'] is False,
           'provenance attached')
+    cached = judge_bedrock.make_verdict(raw, LESSON_L1, 'test-model', {
+        'inputTokens': 7, 'outputTokens': 6353, 'totalTokens': 13800,
+        'cacheReadInputTokens': 7440, 'cacheWriteInputTokens': 0, 'latencyMs': 30000, 'temperature': None})
+    check(cached['judge']['usage'] == {'inputTokens': 7, 'outputTokens': 6353, 'totalTokens': 13800,
+                                       'cacheReadInputTokens': 7440, 'cacheWriteInputTokens': 0},
+          'a cached prompt keeps its total and cache token counts, and nothing else')
+    check(verdict['judge']['usage'] == {'inputTokens': 1, 'outputTokens': 2},
+          'a count the provider did not give is not invented')
     path = tmp / 'verdict.test.json'
     path.write_text(json.dumps(verdict), encoding='utf-8')
     loaded = qa_gate.load_verdict(path, {'L1'})
