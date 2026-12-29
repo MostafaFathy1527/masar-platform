@@ -82,6 +82,33 @@ def traded_feedback_on_two_options_stays_as_a_weak_point():
                                        {'id': 'Q1C', 'says': 'right'}]) == []
 
 
+def the_reader_of_an_explanation_never_sees_the_key_or_the_feedback():
+    bank = {'K1': {**BANK['K1'], 'rationaleEn': 'One and three hold.'}}
+    [(i, text, key)] = kc.explanations(LESSON, bank, 'En')
+    assert (i, key) == ('Q1', ['A', 'C']) and 'One and three hold.' in text and 'select ALL' in text
+    assert 'SECRET' not in text and 'isCorrect' not in text
+    assert kc.explanations(LESSON, BANK, 'En') == []
+
+
+def an_explanation_that_argues_for_a_wrong_option_is_a_point():
+    key = {'Q1': ['A', 'C'], 'Q2': ['B'], 'Q3': ['A'], 'Q4': ['A']}
+    got = kc.compare_rationale(key, [{'id': '[Q1]', 'answer': ['A']}, {'id': 'Q2', 'answer': ['C']},
+                                     {'id': 'Q3', 'answer': ['A', 'B']}])
+    assert [(g['kind'], g['id']) for g in got] == [('rationale', 'Q2'), ('rationale-weak', 'Q3'), ('unanswered', 'Q4')], got
+    assert kc.compare_rationale({'Q1': ['A']}, [{'id': 'Q1', 'answer': []}]) == []
+
+
+def an_explanation_about_the_incorrect_options_as_a_group_is_listed():
+    def said(why):
+        return [g['id'] for g in kc.group_wording([('Q1', '[Q1] Question: incorrect option\n  Explanation: ' + why, [])])]
+    for why in ('Each incorrect option represents a common mistake.', 'كل خيار غير صحيح يمثل خطأً شائعًا.',
+                'الإشارات غير الصحيحة هي تلك المصممة للخداع.'):
+        assert said(why) == ['Q1'], why
+    for why in ('Each correct option here is a common mistake to avoid.', 'كل خيار صحيح هنا يمثل خطأً شائعًا يجب تجنبه.',
+                'A wrong address is the first signal.'):
+        assert said(why) == [], why
+
+
 if __name__ == '__main__':
     tests = [v for v in list(globals().values()) if callable(v) and getattr(v, '__module__', '') == '__main__']
     bad = 0

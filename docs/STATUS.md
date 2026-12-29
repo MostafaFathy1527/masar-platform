@@ -2,6 +2,30 @@
 
 Update this file at the end of every session. It is the first thing the next session reads.
 
+## 29 December 2026: the explanation under a question is compared with its key
+
+- `pipeline/key_check.py` asks a third question: which options does the explanation make correct?
+  The reader never sees the key. It caught an inverted explanation that had been published in both
+  languages on every read, with no strong false point on 28 untouched items, but missed the bar set
+  before the run (6 or 7 of 10 planted, bar 8). It does not see one-word slips, so those are listed by
+  a string check. Still an experiment, not a gate:
+  `pipeline/out/calibration/2026-12-29-rationale-check/README.md`.
+- The 7 input tokens recorded for Kimi K3 are explained: Bedrock caches the prompt by itself for
+  this model, and `inputTokens` is only the part outside the cache. The same SEC-01 prompt sent twice
+  gave 7 input and 6,521 cache-write tokens, then 7 input and 6,521 cache-read tokens (total 6,560
+  both times, with a 32-token reply). GLM-5 and DeepSeek report no cache counts. Verdicts written
+  before 27 December did not keep these counts.
+- SEC-01 KC-02: the Arabic stem was a broken sentence and was corrected after the judges scored it.
+
+## 27 December 2026: a verdict keeps the whole token count
+
+- `judge_bedrock.py` now keeps `totalTokens` and the two cache counts in a verdict when the
+  provider sends them. Several Kimi K3 verdicts record 7 input tokens for a prompt of about
+  7,000, so the size of a call could not be read back from the verdict.
+- Kimi K3.1 has been called once, on SEC-01, as a first reading before its calibration: PASS,
+  mean 4.5, and a reply of 6,353 tokens where K3 used 3,447 on the same lesson. One reading
+  says nothing about the judge yet; it has no seat.
+
 ## 25 December 2026: calibration gives a hosted judge its seat's reply budget
 
 - `calibrate_judges.py` now passes `panel.HOSTED_MAX_TOKENS`, as the panel does. Before this, Kimi

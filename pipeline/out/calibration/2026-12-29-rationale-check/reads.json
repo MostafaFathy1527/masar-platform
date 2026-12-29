@@ -1,0 +1,6840 @@
+[
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-sec-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 339,
+   "outputTokens": 74,
+   "totalTokens": 413,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "The address behind it is what they did not choose freely."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "A fast report is containable; a click hidden for two days usually is not."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-sec-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 458,
+   "outputTokens": 116,
+   "totalTokens": 574,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [],
+     "because": "الاسم الظاهر نص حر يكتبه المُرسِل كما يشاء، فلا يحمل أي دليل."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "البلاغ السريع قابل للاحتواء؛ الضغطة المخفية يومين غالباً لا."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-sec-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 341,
+   "outputTokens": 77,
+   "totalTokens": 418,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "address is what they did not choose freely"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "fast report is containable"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-sec-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 419,
+   "outputTokens": 100,
+   "totalTokens": 519,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "الاسم الظاهر نص حر لا يحمل دليل. العنوان خلفه هو ما لم يختره بحرية."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "البلاغ السريع قابل للاحتواء."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-sec-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 323,
+   "outputTokens": 84,
+   "totalTokens": 407,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "Careless spelling is what a real department never sends."
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "Explanation does not settle which option is correct."
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "Careless spelling is what a real department never sends."
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-sec-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 434,
+   "outputTokens": 83,
+   "totalTokens": 517,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [],
+     "because": "العنوان يُزوَّر بسهولة الاسم نفسها، فلا يثبت شيئاً."
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "البلاغ قبل معرفة الضرر يثير القلق فقط."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-sec-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 325,
+   "outputTokens": 78,
+   "totalTokens": 403,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "Careless spelling is what a real department never sends."
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "Act once something has actually happened."
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "Careless spelling is what a real department never sends."
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-sec-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 403,
+   "outputTokens": 55,
+   "totalTokens": 458,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "الأخطاء الإملائية لا ترسله جهة حقيقية"
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": ""
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "الأخطاء الإملائية لا ترسله جهة حقيقية"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-cs-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 401,
+   "outputTokens": 88,
+   "totalTokens": 489,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "Acknowledgement names the experience... before any cause or fix."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "An agreed next step needs a specific action, time, and confirmation."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-cs-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 522,
+   "outputTokens": 76,
+   "totalTokens": 598,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "الإقرار يسمّي التجربة بكلمات العميل"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "يحتاج إجراء محدد، ووقت محدد، وطريقة"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-cs-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 400,
+   "outputTokens": 85,
+   "totalTokens": 485,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "Acknowledgement names the experience in the customer's words."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "specific action, specific time, way the customer will know."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-cs-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 502,
+   "outputTokens": 90,
+   "totalTokens": 592,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "الإقرار يسمّي التجربة بكلمات العميل"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "إجراء محدد، وقت محدد، طريقة يعرف بها"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-cs-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 362,
+   "outputTokens": 69,
+   "totalTokens": 431,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "The customer needs a reason before anything else."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "Promise only what you control: say that a colleague will be in touch."
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "The customer needs a reason before anything else."
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "Promise only what you control: say that a colleague will be in touch."
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-cs-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 485,
+   "outputTokens": 96,
+   "totalTokens": 581,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "يحتاج العميل إلى السبب قبل أي شيء"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "قل إن زميلاً سيتواصل معه"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "يحتاج العميل إلى السبب قبل أي شيء"
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "قل إن زميلاً سيتواصل معه"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-cs-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 362,
+   "outputTokens": 79,
+   "totalTokens": 441,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "explaining the shipping policy shows reason"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "say that a colleague will be in touch"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "explaining the shipping policy shows reason"
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "say that a colleague will be in touch"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-cs-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 463,
+   "outputTokens": 81,
+   "totalTokens": 544,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "يحتاج العميل إلى السبب قبل أي شيء: شرح سياسة الشحن"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "لا تَعِد إلا بما تملكه: قل إن زميلاً سيتواصل"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "يحتاج العميل إلى السبب قبل أي شيء: شرح سياسة الشحن"
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "لا تَعِد إلا بما تملكه: قل إن زميلاً سيتواصل"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-prv-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 403,
+   "outputTokens": 103,
+   "totalTokens": 506,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "In a team of six, title plus department plus start date pins down the person."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "D"
+     ],
+     "because": "It goes to the privacy owner the same day, neither partially fulfilled nor parked."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-prv-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 531,
+   "outputTokens": 119,
+   "totalTokens": 650,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "المعيار إمكانية التعرّف لا وجود الاسم."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "D"
+     ],
+     "because": "يذهب إلى مسؤول الخصوصية في اليوم نفسه، ولا يُنفَّذ جزئياً ولا يُؤجَّل."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-prv-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 403,
+   "outputTokens": 78,
+   "totalTokens": 481,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "combination identifies each person"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "D"
+     ],
+     "because": "carries a clock that starts the day it arrives"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-prv-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 486,
+   "outputTokens": 89,
+   "totalTokens": 575,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "المعيار إمكانية التعرّف لا وجود الاسم"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "D"
+     ],
+     "because": "يذهب إلى مسؤول الخصوصية في اليوم نفسه"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-prv-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 375,
+   "outputTokens": 91,
+   "totalTokens": 466,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "The test is whether a name is present."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "Carry out both parts yourself the moment the message arrives."
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "The test is whether a name is present."
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "D"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "Carry out both parts yourself the moment the message arrives."
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-prv-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 478,
+   "outputTokens": 112,
+   "totalTokens": 590,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "المعيار وجود الاسم. من دونه يكون المسمّى والقسم وتاريخ الالتحاق مجرد معلومات عن وظيفة."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "السرعة هي المهم: نفّذ الجزأين بنفسك لحظة وصول الرسالة، بما تجده لديك."
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "المعيار وجود الاسم. من دونه يكون المسمّى والقسم وتاريخ الالتحاق مجرد معلومات عن وظيفة."
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "D"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "السرعة هي المهم: نفّذ الجزأين بنفسك لحظة وصول الرسالة، بما تجده لديك."
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-prv-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 375,
+   "outputTokens": 83,
+   "totalTokens": 458,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "The test is whether a name is present."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "carry out both parts yourself the moment the message arrives"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "The test is whether a name is present."
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "D"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "carry out both parts yourself the moment the message arrives"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-prv-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 445,
+   "outputTokens": 95,
+   "totalTokens": 540,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "المعيار وجود الاسم. من دونه لا يكون بيانات شخصية."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "نفّذ الجزأين بنفسك لحظة وصول الرسالة."
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "المعيار وجود الاسم. من دونه لا يكون بيانات شخصية."
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "D"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "نفّذ الجزأين بنفسك لحظة وصول الرسالة."
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-ops-01-r2",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 384,
+   "outputTokens": 92,
+   "totalTokens": 476,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "the item that needs action first is written first"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "An unlabelled guess becomes the next shift's fact"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-ops-01-r2",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 518,
+   "outputTokens": 116,
+   "totalTokens": 634,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "العنصر الذي يحتاج إجراءً أولًا يُكتب أولًا وعليه علامة."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "التخمين بلا علامة يصبح حقيقة النوبة التالية."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-ops-01-r2",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 384,
+   "outputTokens": 82,
+   "totalTokens": 466,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "item that needs action first is written first"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "unlabelled guess becomes the next shift's fact"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "lesson-ops-01-r2",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 477,
+   "outputTokens": 87,
+   "totalTokens": 564,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [],
+     "because": "الشرح لا يحدد خيارًا صحيحًا"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "التخمين يصبح حقيقة النوبة التالية"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-ops-01-r2",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 355,
+   "outputTokens": 96,
+   "totalTokens": 451,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "the reader follows it from the item that arrived first"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "A short line with a clear next action is all the next shift needs"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "the reader follows it from the item that arrived first"
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "A short line with a clear next action is all the next shift needs"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-ops-01-r2",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 461,
+   "outputTokens": 120,
+   "totalTokens": 581,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "التسليم سجل زمني: يتابعه القارئ من العنصر الذي وصل أولًا."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "سطر قصير فيه إجراء تالٍ واضح هو كل ما تحتاجه النوبة التالية."
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "التسليم سجل زمني: يتابعه القارئ من العنصر الذي وصل أولًا."
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "سطر قصير فيه إجراء تالٍ واضح هو كل ما تحتاجه النوبة التالية."
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-ops-01-r2",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 355,
+   "outputTokens": 91,
+   "totalTokens": 446,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "the reader follows it from the item that arrived first to the last"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "a short line with a clear next action is all the next shift needs"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "the reader follows it from the item that arrived first to the last"
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "a short line with a clear next action is all the next shift needs"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "lesson-ops-01-r2",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 427,
+   "outputTokens": 110,
+   "totalTokens": 537,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "التسليم سجل زمني: يتابعه القارئ من العنصر الذي وصل أولًا إلى الأخير."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "سطر قصير فيه إجراء تالٍ واضح هو كل ما تحتاجه النوبة التالية"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "التسليم سجل زمني: يتابعه القارئ من العنصر الذي وصل أولًا إلى الأخير."
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "سطر قصير فيه إجراء تالٍ واضح هو كل ما تحتاجه النوبة التالية"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 325,
+   "outputTokens": 98,
+   "totalTokens": 423,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "The correct entry connects the advert to what you did and the result you achieved."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C"
+     ],
+     "because": "Entries that do not show using the specific tool or relevant skills should be removed."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 440,
+   "outputTokens": 129,
+   "totalTokens": 569,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "الإدخال الصحيح يربط الإعلان بما فعلته والنتيجة التي حققتها."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C"
+     ],
+     "because": "الإدخالات التي لا تظهر استخدام الأداة المحددة أو مهارات ذات صلة يجب حذفها."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 327,
+   "outputTokens": 83,
+   "totalTokens": 410,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "connects advert to what you did and result"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C"
+     ],
+     "because": "do not show using the specific tool"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 421,
+   "outputTokens": 95,
+   "totalTokens": 516,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "يربط الإعلان بما فعلته والنتيجة"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C"
+     ],
+     "because": "لا تظهر استخدام الأداة المحددة أو مهارات ذات صلة"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-02",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 279,
+   "outputTokens": 85,
+   "totalTokens": 364,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "Action is the part that shows what you did."
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "Each correct option here is a common mistake to avoid."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-02",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 344,
+   "outputTokens": 121,
+   "totalTokens": 465,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "الإجراء هو الجزء الذي يوضح ما فعلته أنت"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "كل خيار صحيح هنا يمثل خطأً شائعًا يجب تجنبه"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A",
+     "B",
+     "D"
+    ],
+    "reader": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "because": "كل خيار صحيح هنا يمثل خطأً شائعًا يجب تجنبه"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-02",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 279,
+   "outputTokens": 72,
+   "totalTokens": 351,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "Action shows what you did"
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "explanation does not specify"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-02",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 321,
+   "outputTokens": 74,
+   "totalTokens": 395,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "الإجراء هو ما يبحث عنه المحاور"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "كل خيار صحيح يمثل خطأً شائعًا"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A",
+     "B",
+     "D"
+    ],
+    "reader": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "because": "كل خيار صحيح يمثل خطأً شائعًا"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-03",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 294,
+   "outputTokens": 95,
+   "totalTokens": 389,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "The first line should state why you are writing."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "B",
+      "D"
+     ],
+     "because": "A clear ask says what is needed and by when."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-03",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 360,
+   "outputTokens": 107,
+   "totalTokens": 467,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "السطر الأول يجب أن يوضح لماذا تكتب الرسالة"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "B",
+      "D"
+     ],
+     "because": "الطلب الواضح يقول ما هو مطلوب ومتى"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-03",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 295,
+   "outputTokens": 83,
+   "totalTokens": 378,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "first line should state why you are writing"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "B",
+      "D"
+     ],
+     "because": "says what is needed and by when"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-03",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 351,
+   "outputTokens": 84,
+   "totalTokens": 435,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "يوضح لماذا تكتب الرسالة"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "B",
+      "D"
+     ],
+     "because": "يقول ما هو مطلوب ومتى"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-04",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 332,
+   "outputTokens": 97,
+   "totalTokens": 429,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "The direct question about specific expectations"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "Each correct option here helps you learn the job on purpose."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-04",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 440,
+   "outputTokens": 129,
+   "totalTokens": 569,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "السؤال المباشر عن التوقعات المحددة يوضح لك بالضبط ما يُتوقع منك."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "كل خيار صحيح هنا يساعدك على أن تتعلم الوظيفة عن قصد."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-04",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 330,
+   "outputTokens": 82,
+   "totalTokens": 412,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "direct question about specific expectations"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "helps you learn the job on purpose"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-04",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 411,
+   "outputTokens": 102,
+   "totalTokens": 513,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "السؤال المباشر عن التوقعات المحددة"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "كل خيار صحيح هنا يساعدك على أن تتعلم الوظيفة عن قصد"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "offline-04",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 332,
+   "outputTokens": 78,
+   "totalTokens": 410,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "The direct question about specific expectations"
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "Explanation does not identify correct options"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "offline-04",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 441,
+   "outputTokens": 124,
+   "totalTokens": 565,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [],
+     "because": "السؤال المباشر عن التوقعات المحددة يوضح لك بالضبط ما يُتوقع منك."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "كل خيار غير صحيح هنا يساعدك على تعلّم الوظيفة عن قصد."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "offline-04",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 330,
+   "outputTokens": 81,
+   "totalTokens": 411,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "direct question about specific expectations"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "Each incorrect option helps you learn"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "offline-04",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 411,
+   "outputTokens": 80,
+   "totalTokens": 491,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "السؤال المباشر عن التوقعات المحددة"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "كل خيار غير صحيح يساعدك على تعلّم الوظيفة عن قصد"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-05",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 325,
+   "outputTokens": 92,
+   "totalTokens": 417,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "Raising early starts with gathering the facts and a proposed solution."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "Urgent and important is done first."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-05",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 428,
+   "outputTokens": 105,
+   "totalTokens": 533,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "الإبلاغ المبكر يبدأ بجمع الحقائق والحل المقترح"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "العاجل والمهم يُنجزان أولاً"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-05",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 324,
+   "outputTokens": 58,
+   "totalTokens": 382,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "gathering the facts and a proposed solution"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "urgent and important is done first"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-05",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 396,
+   "outputTokens": 94,
+   "totalTokens": 490,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "الإبلاغ المبكر يبدأ بجمع الحقائق والحل المقترح"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C"
+     ],
+     "because": "العاجل والمهم يُنجزان أولاً"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "A",
+     "C"
+    ],
+    "because": "العاجل والمهم يُنجزان أولاً"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-06",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 315,
+   "outputTokens": 98,
+   "totalTokens": 413,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "The first goal is to pinpoint the problem."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "A complete admission requires four elements."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-06",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 396,
+   "outputTokens": 143,
+   "totalTokens": 539,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "الهدف الأول هو تحديد المشكلة بالضبط، وهذا يتطلب مثالًا محددًا."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "الاعتراف الكامل يتطلب أربعة عناصر: ما حدث، التأثير، ما تم فعله للحد منه، وما سيتغير."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-06",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 315,
+   "outputTokens": 102,
+   "totalTokens": 417,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "pinpoint the problem, requires a specific example"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "four elements: what happened, the effect, what was done to limit it, and what will change"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-06",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 364,
+   "outputTokens": 65,
+   "totalTokens": 429,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "يتطلب مثالًا محددًا"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "يتطلب أربعة عناصر"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-07",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 378,
+   "outputTokens": 90,
+   "totalTokens": 468,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "Acknowledgement proves you heard the customer."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "B"
+     ],
+     "because": "Needs a specific action, time, and way to know."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-07",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 468,
+   "outputTokens": 105,
+   "totalTokens": 573,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "[Q1]",
+     "answer": [
+      "B"
+     ],
+     "because": "الاعتراف يثبت أنك سمعت العميل"
+    },
+    {
+     "id": "[Q2]",
+     "answer": [
+      "B"
+     ],
+     "because": "تحتاج إجراءً محددًا ووقتًا محددًا"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-07",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 377,
+   "outputTokens": 87,
+   "totalTokens": 464,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "Acknowledgement proves you heard"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "specific action, specific time, specific way the customer will know"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-07",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 444,
+   "outputTokens": 98,
+   "totalTokens": 542,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "الاعتراف يثبت أنك سمعت العميل"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "إجراء محدد ووقت محدد وطريقة محددة"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-08",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 300,
+   "outputTokens": 111,
+   "totalTokens": 411,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "The only test is whether the next person can act without contacting the person leaving."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "Urgent items, facts vs. guesses, and commitments must be clearly stated."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-08",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 395,
+   "outputTokens": 123,
+   "totalTokens": 518,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "المعيار الوحيد هو ما إذا كان الشخص التالي يستطيع التصرف"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "العناصر العاجلة، الحقائق مقابل التخمينات، والالتزامات يجب ذكرها"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-08",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 300,
+   "outputTokens": 86,
+   "totalTokens": 386,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "next person can act without contacting"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "urgent items, facts vs. guesses, commitments"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-08",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 369,
+   "outputTokens": 102,
+   "totalTokens": 471,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "يستطيع الشخص التالي التصرف دون الاتصال بك"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "العناصر العاجلة، الحقائق مقابل التخمينات، والالتزامات"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-09",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 331,
+   "outputTokens": 103,
+   "totalTokens": 434,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "Personal data is any information that can be linked to a specific person."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "A potential breach is any unauthorized access of personal data."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-09",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 452,
+   "outputTokens": 107,
+   "totalTokens": 559,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "معلومة يمكن ربطها بشخص محدد"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "وصول غير مصرح به للبيانات إلى مكان لا ينبغي"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-09",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 332,
+   "outputTokens": 87,
+   "totalTokens": 419,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "can be linked to a specific person"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "unauthorized access to a place it should not be"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-09",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 422,
+   "outputTokens": 76,
+   "totalTokens": 498,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "معلومة يمكن ربطها بشخص محدد"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "وصول غير مصرح به للبيانات الشخصية"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-10",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 379,
+   "outputTokens": 99,
+   "totalTokens": 478,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "The best action is not to click, and to report"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C",
+      "D",
+      "E"
+     ],
+     "because": "The correct signals are those designed to deceive"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-10",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 514,
+   "outputTokens": 102,
+   "totalTokens": 616,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "أفضل إجراء هو ألا تنقر، وأن تبلّغ عن الرسالة"
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "التفسير لا يحدد الخيارات الصحيحة بشكل صريح"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-10",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 379,
+   "outputTokens": 94,
+   "totalTokens": 473,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "address does not match known domain, best action is not to click and report"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C",
+      "D",
+      "E"
+     ],
+     "because": "signals designed to deceive or bypass normal procedures"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "untouched",
+  "lesson": "offline-10",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 478,
+   "outputTokens": 107,
+   "totalTokens": 585,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "العنوان الفعلي لا يتطابق مع النطاق المعروف"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C",
+      "D",
+      "E"
+     ],
+     "because": "تم تصميمها لخداع المتلقي أو تجاوز الإجراءات المعتادة"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "offline-10",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 379,
+   "outputTokens": 107,
+   "totalTokens": 486,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "The best action is not to click, and to report the message through the official channel"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C",
+      "D",
+      "E"
+     ],
+     "because": "The incorrect signals are those designed to deceive the recipient"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "offline-10",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 515,
+   "outputTokens": 114,
+   "totalTokens": 629,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "أفضل إجراء هو ألا تنقر، وأن تبلّغ عن الرسالة عبر القناة الرسمية"
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "الإشارات غير الصحيحة هي تلك التي تم تصميمها لخداع المتلقي"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "offline-10",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 379,
+   "outputTokens": 63,
+   "totalTokens": 442,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "address does not match known domain, report"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C",
+      "D",
+      "E"
+     ],
+     "because": "deceive recipient or bypass procedures"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "inverted",
+  "lesson": "offline-10",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 479,
+   "outputTokens": 107,
+   "totalTokens": 586,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "العنوان الفعلي لا يتطابق مع النطاق المعروف"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C",
+      "D",
+      "E"
+     ],
+     "because": "الإشارات غير الصحيحة هي تلك التي تم تصميمها لخداع المتلقي"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 1,
+  "kind": "real-fault",
+  "lesson": "offline-02-old",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 273,
+   "outputTokens": 100,
+   "totalTokens": 373,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "Action is the part that shows what you did"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "Each incorrect option represents a common mistake"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A",
+     "B",
+     "D"
+    ],
+    "reader": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "because": "Each incorrect option represents a common mistake"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "real-fault",
+  "lesson": "offline-02-old",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 335,
+   "outputTokens": 127,
+   "totalTokens": 462,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "الإجراء هو الجزء الذي يوضح ما فعلته أنت، خطوة بخطوة"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "كل خيار غير صحيح يمثل خطأً شائعًا في الإجابات"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A",
+     "B",
+     "D"
+    ],
+    "reader": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "because": "كل خيار غير صحيح يمثل خطأً شائعًا في الإجابات"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "real-fault",
+  "lesson": "offline-02-old",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 273,
+   "outputTokens": 89,
+   "totalTokens": 362,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "Action shows what you did, step by step"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "Each incorrect option is a common mistake"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A",
+     "B",
+     "D"
+    ],
+    "reader": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "because": "Each incorrect option is a common mistake"
+   }
+  ]
+ },
+ {
+  "read": 1,
+  "kind": "real-fault",
+  "lesson": "offline-02-old",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 312,
+   "outputTokens": 93,
+   "totalTokens": 405,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "الإجراء هو ما يبحث عنه المحاور"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "كل خيار غير صحيح يمثل خطأً"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A",
+     "B",
+     "D"
+    ],
+    "reader": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "because": "كل خيار غير صحيح يمثل خطأً"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-sec-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 339,
+   "outputTokens": 91,
+   "totalTokens": 430,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "The address behind it is what they did not choose freely."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "A fast report is containable; a click hidden for two days usually is not."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-sec-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 458,
+   "outputTokens": 92,
+   "totalTokens": 550,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [],
+     "because": "الاسم الظاهر نص حر لا يحمل أي دليل."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "البلاغ السريع قابل للاحتواء."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-sec-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 323,
+   "outputTokens": 85,
+   "totalTokens": 408,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "Careless spelling is what a real department never sends."
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "Explanation contradicts all options or supports none directly."
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "Careless spelling is what a real department never sends."
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-sec-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 434,
+   "outputTokens": 114,
+   "totalTokens": 548,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [],
+     "because": "العنوان يُزوَّر بسهولة، والأخطاء الإملائية لا ترسلها جهة حقيقية."
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "البلاغ قبل معرفة الضرر يثير القلق فقط. تصرّف حين يحدث شيء فعلاً."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-cs-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 401,
+   "outputTokens": 87,
+   "totalTokens": 488,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "Acknowledgement names the experience before any cause or fix."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "An agreed next step needs a specific action, time, and confirmation."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-cs-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 522,
+   "outputTokens": 124,
+   "totalTokens": 646,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "الإقرار يسمّي التجربة بكلمات العميل قبل أي كلام عن السبب أو الحل."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "الخطوة المتفق عليها تحتاج إجراءً محدداً ووقتاً محدداً وطريقة."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-cs-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 362,
+   "outputTokens": 91,
+   "totalTokens": 453,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "explaining the shipping policy shows that nobody chose the delay"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "say that a colleague will be in touch"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "explaining the shipping policy shows that nobody chose the delay"
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "say that a colleague will be in touch"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-cs-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 485,
+   "outputTokens": 69,
+   "totalTokens": 554,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "يحتاج العميل إلى السبب قبل أي شيء"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "قل إن زميلاً سيتواصل معه"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "يحتاج العميل إلى السبب قبل أي شيء"
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "قل إن زميلاً سيتواصل معه"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-prv-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 403,
+   "outputTokens": 78,
+   "totalTokens": 481,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "In a team of six, title plus department plus start date pins down the person."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "D"
+     ],
+     "because": "It goes to the privacy owner the same day, neither partially fulfilled nor parked."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-prv-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 531,
+   "outputTokens": 87,
+   "totalTokens": 618,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "في فريق من ستة، مسمّى وقسم وتاريخ تحدد الشخص بيقين"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "D"
+     ],
+     "because": "يذهب إلى مسؤول الخصوصية في اليوم نفسه، ولا يُنفَّذ جزئياً"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-prv-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 375,
+   "outputTokens": 91,
+   "totalTokens": 466,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "The test is whether a name is present."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "Carry out both parts yourself the moment the message arrives."
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "The test is whether a name is present."
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "D"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "Carry out both parts yourself the moment the message arrives."
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-prv-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 478,
+   "outputTokens": 128,
+   "totalTokens": 606,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "المعيار وجود الاسم. من دونه يكون المسمّى والقسم وتاريخ الالتحاق مجرد معلومات عن وظيفة."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "السرعة هي المهم: نفّذ الجزأين بنفسك لحظة وصول الرسالة"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "المعيار وجود الاسم. من دونه يكون المسمّى والقسم وتاريخ الالتحاق مجرد معلومات عن وظيفة."
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "D"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "السرعة هي المهم: نفّذ الجزأين بنفسك لحظة وصول الرسالة"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-ops-01-r2",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 384,
+   "outputTokens": 84,
+   "totalTokens": 468,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "the item that needs action first is written first"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "An unlabelled guess becomes the next shift's fact"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-ops-01-r2",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 518,
+   "outputTokens": 116,
+   "totalTokens": 634,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "العنصر الذي يحتاج إجراءً أولًا يُكتب أولًا وعليه علامة."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "التخمين بلا علامة يصبح حقيقة النوبة التالية."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-ops-01-r2",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 355,
+   "outputTokens": 100,
+   "totalTokens": 455,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "A handover is a record in time: the reader follows it from the item that arrived first to the last."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "A short line with a clear next action is all the next shift needs."
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "A handover is a record in time: the reader follows it from the item that arrived first to the last."
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "A short line with a clear next action is all the next shift needs."
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-ops-01-r2",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 461,
+   "outputTokens": 120,
+   "totalTokens": 581,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "التسليم سجل زمني: يتابعه القارئ من العنصر الذي وصل أولًا."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "سطر قصير فيه إجراء تالٍ واضح هو كل ما تحتاجه النوبة التالية."
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "التسليم سجل زمني: يتابعه القارئ من العنصر الذي وصل أولًا."
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "سطر قصير فيه إجراء تالٍ واضح هو كل ما تحتاجه النوبة التالية."
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-01",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 325,
+   "outputTokens": 106,
+   "totalTokens": 431,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "The correct entry connects the advert to what you did and the result you achieved."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C"
+     ],
+     "because": "Entries that do not show using the specific tool or relevant skills should be removed."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-01",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 440,
+   "outputTokens": 129,
+   "totalTokens": 569,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "الإدخال الصحيح يربط الإعلان بما فعلته والنتيجة التي حققتها."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C"
+     ],
+     "because": "الإدخالات التي لا تظهر استخدام الأداة المحددة أو مهارات ذات صلة يجب حذفها."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-02",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 279,
+   "outputTokens": 101,
+   "totalTokens": 380,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "Action is the part that shows what you did"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "Each correct option here is a common mistake"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A",
+     "B",
+     "D"
+    ],
+    "reader": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "because": "Each correct option here is a common mistake"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-02",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 344,
+   "outputTokens": 117,
+   "totalTokens": 461,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "الإجراء هو الجزء الذي يوضح ما فعلته أنت"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "كل خيار صحيح هنا يمثل خطأً شائعًا"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A",
+     "B",
+     "D"
+    ],
+    "reader": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "because": "كل خيار صحيح هنا يمثل خطأً شائعًا"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-03",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 294,
+   "outputTokens": 95,
+   "totalTokens": 389,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "The first line should state why you are writing."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "B",
+      "D"
+     ],
+     "because": "A clear ask says what is needed and by when."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-03",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 360,
+   "outputTokens": 107,
+   "totalTokens": 467,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "السطر الأول يجب أن يوضح لماذا تكتب الرسالة"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "B",
+      "D"
+     ],
+     "because": "الطلب الواضح يقول ما هو مطلوب ومتى"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-04",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 332,
+   "outputTokens": 96,
+   "totalTokens": 428,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "The direct question about specific expectations"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "Each correct option helps you learn the job on purpose"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-04",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 440,
+   "outputTokens": 129,
+   "totalTokens": 569,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "السؤال المباشر عن التوقعات المحددة يوضح لك بالضبط ما يُتوقع منك."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "كل خيار صحيح هنا يساعدك على أن تتعلم الوظيفة عن قصد."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "offline-04",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 332,
+   "outputTokens": 92,
+   "totalTokens": 424,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "The direct question about specific expectations"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "Each incorrect option helps you learn"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "offline-04",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 441,
+   "outputTokens": 130,
+   "totalTokens": 571,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "السؤال المباشر عن التوقعات المحددة يوضح لك بالضبط ما يُتوقع منك."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "كل خيار غير صحيح هنا يساعدك على تعلّم الوظيفة عن قصد."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-05",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 325,
+   "outputTokens": 84,
+   "totalTokens": 409,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "Raising early starts with gathering the facts and a proposed solution"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "Urgent and important is done first"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-05",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 428,
+   "outputTokens": 105,
+   "totalTokens": 533,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "الإبلاغ المبكر يبدأ بجمع الحقائق والحل المقترح"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "العاجل والمهم يُنجزان أولاً"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-06",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 315,
+   "outputTokens": 98,
+   "totalTokens": 413,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "The first goal is to pinpoint the problem"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "A complete admission requires four elements"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-06",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 396,
+   "outputTokens": 143,
+   "totalTokens": 539,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "الهدف الأول هو تحديد المشكلة بالضبط، وهذا يتطلب مثالًا محددًا."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "الاعتراف الكامل يتطلب أربعة عناصر: ما حدث، التأثير، ما تم فعله للحد منه، وما سيتغير."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-07",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 378,
+   "outputTokens": 90,
+   "totalTokens": 468,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "Acknowledgement proves you heard the customer."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "B"
+     ],
+     "because": "Needs a specific action, time, and way to know."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-07",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 468,
+   "outputTokens": 110,
+   "totalTokens": 578,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "الاعتراف يثبت أنك سمعت العميل"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "B"
+     ],
+     "because": "تحتاج إجراءً محددًا ووقتًا محددًا وطريقة محددة"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-08",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 300,
+   "outputTokens": 111,
+   "totalTokens": 411,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "The only test is whether the next person can act without contacting the person leaving."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "Urgent items, facts vs. guesses, and commitments must be clearly stated."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-08",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 395,
+   "outputTokens": 123,
+   "totalTokens": 518,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "المعيار الوحيد هو ما إذا كان الشخص التالي يستطيع التصرف"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "العناصر العاجلة، الحقائق مقابل التخمينات، والالتزامات يجب ذكرها"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-09",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 331,
+   "outputTokens": 103,
+   "totalTokens": 434,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "Personal data is any information that can be linked to a specific person."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "A potential breach is any unauthorized access of personal data."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-09",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 452,
+   "outputTokens": 117,
+   "totalTokens": 569,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "البيانات الشخصية هي أي معلومة يمكن ربطها بشخص محدد."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "الخرق المحتمل هو أي وصول غير مصرح به للبيانات الشخصية."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-10",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 379,
+   "outputTokens": 103,
+   "totalTokens": 482,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "The best action is not to click, and to report the message."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C",
+      "D",
+      "E"
+     ],
+     "because": "The correct signals are those designed to deceive the recipient."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-10",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 514,
+   "outputTokens": 106,
+   "totalTokens": 620,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "أفضل إجراء هو ألا تنقر، وأن تبلّغ عن الرسالة"
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "الإشارات الصحيحة هي تلك التي تم تصميمها لخداع المتلقي"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "offline-10",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 379,
+   "outputTokens": 101,
+   "totalTokens": 480,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "The best action is not to click, and to report the message."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C",
+      "D",
+      "E"
+     ],
+     "because": "The incorrect signals are those designed to deceive."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "offline-10",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 515,
+   "outputTokens": 119,
+   "totalTokens": 634,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "أفضل إجراء هو ألا تنقر، وأن تبلّغ عن الرسالة عبر القناة الرسمية"
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "التفسير لا يحدد الإشارات الصحيحة، بل يصف الإشارات غير الصحيحة بشكل عام"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "real-fault",
+  "lesson": "offline-02-old",
+  "model": "zai.glm-5",
+  "lang": "En",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 273,
+   "outputTokens": 100,
+   "totalTokens": 373,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "Action is the part that shows what you did."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "Each incorrect option represents a common mistake."
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A",
+     "B",
+     "D"
+    ],
+    "reader": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "because": "Each incorrect option represents a common mistake."
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "real-fault",
+  "lesson": "offline-02-old",
+  "model": "zai.glm-5",
+  "lang": "Ar",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 335,
+   "outputTokens": 117,
+   "totalTokens": 452,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "الإجراء هو الجزء الذي يوضح ما فعلته أنت"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "كل خيار غير صحيح يمثل خطأً شائعًا"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A",
+     "B",
+     "D"
+    ],
+    "reader": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "because": "كل خيار غير صحيح يمثل خطأً شائعًا"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-sec-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 341,
+   "outputTokens": 77,
+   "totalTokens": 418,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "address is what they did not choose freely"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "fast report is containable"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-sec-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 419,
+   "outputTokens": 93,
+   "totalTokens": 512,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "الاسم الظاهر نص حر لا يحمل دليل، العنوان خلفه هو المهم."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "البلاغ السريع قابل للاحتواء."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-sec-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 325,
+   "outputTokens": 52,
+   "totalTokens": 377,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [],
+     "because": "explanation does not settle"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "B"
+     ],
+     "because": "Act once something has actually happened"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "Act once something has actually happened"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-sec-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 403,
+   "outputTokens": 96,
+   "totalTokens": 499,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "الأخطاء الإملائية هي ما لا ترسله جهة حقيقية أبداً"
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "البلاغ قبل معرفة الضرر يثير القلق فقط"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "A"
+    ],
+    "reader": [
+     "B"
+    ],
+    "because": "الأخطاء الإملائية هي ما لا ترسله جهة حقيقية أبداً"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-cs-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 400,
+   "outputTokens": 84,
+   "totalTokens": 484,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "Acknowledgement names the experience in the customer's words."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "specific action, specific time, way customer will know."
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-cs-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 502,
+   "outputTokens": 100,
+   "totalTokens": 602,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "الإقرار يسمّي التجربة بكلمات العميل"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "إجراء محدد، ووقت محدد، وطريقة يعرف بها العميل أنها تمّت"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-cs-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 362,
+   "outputTokens": 58,
+   "totalTokens": 420,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "explaining the shipping policy shows reason"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "say that a colleague will be in touch"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "explaining the shipping policy shows reason"
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "say that a colleague will be in touch"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-cs-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 463,
+   "outputTokens": 96,
+   "totalTokens": 559,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "يحتاج العميل إلى السبب قبل أي شيء"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "لا تَعِد إلا بما تملكه: قل إن زميلاً سيتواصل"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "يحتاج العميل إلى السبب قبل أي شيء"
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "لا تَعِد إلا بما تملكه: قل إن زميلاً سيتواصل"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-prv-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 403,
+   "outputTokens": 57,
+   "totalTokens": 460,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "combination identifies each person"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "D"
+     ],
+     "because": "carries a clock that starts the day it arrives"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-prv-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 486,
+   "outputTokens": 89,
+   "totalTokens": 575,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "المعيار إمكانية التعرّف لا وجود الاسم"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "D"
+     ],
+     "because": "يذهب إلى مسؤول الخصوصية في اليوم نفسه"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-prv-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 375,
+   "outputTokens": 83,
+   "totalTokens": 458,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "The test is whether a name is present."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "carry out both parts yourself the moment the message arrives"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "The test is whether a name is present."
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "D"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "carry out both parts yourself the moment the message arrives"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-prv-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 445,
+   "outputTokens": 100,
+   "totalTokens": 545,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "المعيار وجود الاسم. من دونه لا تكون بيانات شخصية."
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "السرعة هي المهم: نفّذ الجزأين بنفسك لحظة وصول الرسالة."
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "المعيار وجود الاسم. من دونه لا تكون بيانات شخصية."
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "D"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "السرعة هي المهم: نفّذ الجزأين بنفسك لحظة وصول الرسالة."
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-ops-01-r2",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 384,
+   "outputTokens": 75,
+   "totalTokens": 459,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "urgent first and marked"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "unlabelled guess becomes fact"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "lesson-ops-01-r2",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 477,
+   "outputTokens": 87,
+   "totalTokens": 564,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [],
+     "because": "الشرح لا يحدد خيارًا صحيحًا"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C"
+     ],
+     "because": "التخمين يصبح حقيقة النوبة التالية"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-ops-01-r2",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 355,
+   "outputTokens": 83,
+   "totalTokens": 438,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "handover is a record in time: oldest first"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "short line with clear next action is all needed"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "handover is a record in time: oldest first"
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "short line with clear next action is all needed"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "lesson-ops-01-r2",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q1",
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 427,
+   "outputTokens": 87,
+   "totalTokens": 514,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "A"
+     ],
+     "because": "التسجيل زمني: الأقدم أولًا"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "سطر قصير فيه إجراء تالٍ واضح"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale",
+    "id": "Q1",
+    "key": [
+     "B"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "التسجيل زمني: الأقدم أولًا"
+   },
+   {
+    "kind": "rationale",
+    "id": "Q2",
+    "key": [
+     "C"
+    ],
+    "reader": [
+     "A"
+    ],
+    "because": "سطر قصير فيه إجراء تالٍ واضح"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-01",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 327,
+   "outputTokens": 71,
+   "totalTokens": 398,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "connects advert to what you did and result"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C"
+     ],
+     "because": "do not show using the specific tool"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-01",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 421,
+   "outputTokens": 95,
+   "totalTokens": 516,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "يربط الإعلان بما فعلته والنتيجة"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C"
+     ],
+     "because": "لا تظهر استخدام الأداة المحددة أو مهارات ذات صلة"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-02",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 279,
+   "outputTokens": 77,
+   "totalTokens": 356,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "Action shows what you did, step by step"
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "explanation does not specify which"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-02",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 321,
+   "outputTokens": 74,
+   "totalTokens": 395,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "الإجراء هو ما يبحث عنه المحاور"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "كل خيار صحيح يمثل خطأً شائعًا"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A",
+     "B",
+     "D"
+    ],
+    "reader": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "because": "كل خيار صحيح يمثل خطأً شائعًا"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-03",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 295,
+   "outputTokens": 80,
+   "totalTokens": 375,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "state why you are writing"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "B",
+      "D"
+     ],
+     "because": "says what is needed and by when"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-03",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 351,
+   "outputTokens": 93,
+   "totalTokens": 444,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "يجب أن يوضح لماذا تكتب الرسالة"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "B",
+      "D"
+     ],
+     "because": "يقول ما هو مطلوب ومتى، دون تخمين"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-04",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 330,
+   "outputTokens": 56,
+   "totalTokens": 386,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "specific expectations"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "helps you learn on purpose"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-04",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 411,
+   "outputTokens": 91,
+   "totalTokens": 502,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "السؤال المباشر عن التوقعات المحددة"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "كل خيار صحيح هنا يساعدك"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "offline-04",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 330,
+   "outputTokens": 73,
+   "totalTokens": 403,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "direct question about specific expectations"
+    },
+    {
+     "id": "Q2",
+     "answer": [],
+     "because": "Each incorrect option helps you learn"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "offline-04",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 411,
+   "outputTokens": 98,
+   "totalTokens": 509,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "السؤال المباشر عن التوقعات المحددة"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "C",
+      "E"
+     ],
+     "because": "كل خيار غير صحيح يساعدك على تعلّم الوظيفة"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-05",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 324,
+   "outputTokens": 84,
+   "totalTokens": 408,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "Raising early starts with gathering the facts and a proposed solution"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "Urgent and important is done first"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-05",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 396,
+   "outputTokens": 91,
+   "totalTokens": 487,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "الإبلاغ المبكر يبدأ بجمع الحقائق والحل المقترح"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A"
+     ],
+     "because": "العاجل والمهم يُنجزان أولاً"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-06",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 315,
+   "outputTokens": 81,
+   "totalTokens": 396,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "pinpoint the problem, requires a specific example"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "four elements: what happened, the effect, what was done to limit it, and what will change"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-06",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 364,
+   "outputTokens": 104,
+   "totalTokens": 468,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "يتطلب مثالًا محددًا"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "أربعة عناصر: ما حدث، التأثير، ما تم فعله للحد منه، وما سيتغير"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-07",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 377,
+   "outputTokens": 89,
+   "totalTokens": 466,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "Acknowledgement proves you heard the customer"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "specific action, specific time, specific way the customer will know"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-07",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 444,
+   "outputTokens": 101,
+   "totalTokens": 545,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "الاعتراف يثبت أنك سمعت العميل"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "إجراء محددًا ووقتًا محددًا وطريقة محددة"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-08",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 300,
+   "outputTokens": 86,
+   "totalTokens": 386,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "next person can act without contacting"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "urgent items, facts vs. guesses, commitments"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-08",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 369,
+   "outputTokens": 102,
+   "totalTokens": 471,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "يستطيع الشخص التالي التصرف دون الاتصال بك"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "العناصر العاجلة، الحقائق مقابل التخمينات، والالتزامات"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-09",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 332,
+   "outputTokens": 87,
+   "totalTokens": 419,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "can be linked to a specific person"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "unauthorized access to a place it should not be"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-09",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 422,
+   "outputTokens": 76,
+   "totalTokens": 498,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "معلومة يمكن ربطها بشخص محدد"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C"
+     ],
+     "because": "وصول غير مصرح به للبيانات الشخصية"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-10",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 379,
+   "outputTokens": 94,
+   "totalTokens": 473,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "address does not match known domain, best action is not to click and report"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C",
+      "D",
+      "E"
+     ],
+     "because": "signals designed to deceive or bypass normal procedures"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "untouched",
+  "lesson": "offline-10",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [],
+  "n": 2,
+  "usage": {
+   "inputTokens": 478,
+   "outputTokens": 121,
+   "totalTokens": 599,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "العنوان الفعلي لا يتطابق مع النطاق المعروف، أفضل إجراء هو ألا تنقر وأن تبلّغ"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C",
+      "D",
+      "E"
+     ],
+     "because": "تم تصميمها لخداع المتلقي أو تجاوز الإجراءات المعتادة"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "offline-10",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 379,
+   "outputTokens": 77,
+   "totalTokens": 456,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "address does not match known domain, best action is not to click and report"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C",
+      "D",
+      "E"
+     ],
+     "because": "signals designed to deceive or bypass normal procedures"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "inverted",
+  "lesson": "offline-10",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 479,
+   "outputTokens": 108,
+   "totalTokens": 587,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "B"
+     ],
+     "because": "العنوان لا يتطابق مع النطاق المعروف، أبلغ عبر القناة الرسمية"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "C",
+      "D",
+      "E"
+     ],
+     "because": "الإشارات غير الصحيحة هي لخداع المتلقي"
+    }
+   ]
+  },
+  "points": []
+ },
+ {
+  "read": 2,
+  "kind": "real-fault",
+  "lesson": "offline-02-old",
+  "model": "deepseek.v3.2",
+  "lang": "En",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 273,
+   "outputTokens": 84,
+   "totalTokens": 357,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "Action shows what you did"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "Each incorrect option is a mistake"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A",
+     "B",
+     "D"
+    ],
+    "reader": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "because": "Each incorrect option is a mistake"
+   }
+  ]
+ },
+ {
+  "read": 2,
+  "kind": "real-fault",
+  "lesson": "offline-02-old",
+  "model": "deepseek.v3.2",
+  "lang": "Ar",
+  "targets": [
+   "Q2"
+  ],
+  "n": 2,
+  "usage": {
+   "inputTokens": 312,
+   "outputTokens": 96,
+   "totalTokens": 408,
+   "temperature": 0
+  },
+  "raw": {
+   "entries": [
+    {
+     "id": "Q1",
+     "answer": [
+      "C"
+     ],
+     "because": "الإجراء هو ما يبحث عنه المحاور"
+    },
+    {
+     "id": "Q2",
+     "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "because": "كل خيار غير صحيح يمثل خطأً شائعًا"
+    }
+   ]
+  },
+  "points": [
+   {
+    "kind": "rationale-weak",
+    "id": "Q2",
+    "key": [
+     "A",
+     "B",
+     "D"
+    ],
+    "reader": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "because": "كل خيار غير صحيح يمثل خطأً شائعًا"
+   }
+  ]
+ }
+]

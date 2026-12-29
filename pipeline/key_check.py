@@ -2,14 +2,19 @@
 """Does a lesson's answer key agree with what the lesson teaches? (experiment, not a gate)
 
 A reader who is shown the key tends to take its word (the case pass learned that on
-7 December). So two separate questions are asked, and code makes every comparison:
+7 December). So three separate questions are asked, and code makes every comparison:
 
   solve     the exercises with keys, consequences and feedback removed; the model answers them
             from the teaching text alone. An answer that differs from the key is a point.
   feedback  each option with the sentence shown under it, and no key. A sentence that argues
             for an option marked wrong, or against one marked right, is a point.
+  rationale each question with its explanation, and no key. An explanation that argues for an
+            option marked wrong is a point.
 
-A third question, "does each thing the lesson shows as good keep the lesson's own rules?", was
+Readers do not see a slip of one word ("each incorrect option helps you"), so an explanation that
+speaks of the incorrect options as a group is also listed, without a model, for a person to read.
+
+Another question, "does each thing the lesson shows as good keep the lesson's own rules?", was
 tried twice on 13 December and dropped: no points the first way, mostly false ones the second.
 
     python pipeline/key_check.py <lesson.json> [--items items.json] --model zai.glm-5 --out out.json
@@ -22,6 +27,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -50,6 +56,15 @@ gives a fault or a bad result of it, "unclear" if it does neither or gives reaso
 {pairs}
 
 Reply with JSON only: {{"entries": [{{"id": "...", "says": "right|wrong|unclear", "because": "<the words, at most 15>"}}]}}"""
+
+RATIONALE = """Each entry is a question, its options, and an explanation shown to learners after they answer.
+Take the explanation as true, even where you disagree with it or know a better answer. Which options
+would be marked correct if the explanation, read against the question, is right? Use only what the
+explanation says: if it does not settle which options are correct, answer [].
+
+{entries}
+
+Reply with JSON only: {{"entries": [{{"id": "...", "answer": ["A"], "because": "<the explanation's words, at most 15>"}}]}}"""
 
 L = 'ABCDEFGHIJ'
 
@@ -171,6 +186,60 @@ def compare_feedback(pairs: list[tuple], entries: list[dict]) -> list[dict]:
     return kept + [{'kind': 'unanswered', 'id': i} for i in right if i not in seen]
 
 
+def explanations(lesson: dict, bank: dict, lang: str) -> list[tuple[str, str, list[str]]]:
+    """(id, the question with its options and explanation, the key) for every item the lesson
+    asks that has an explanation. Ids match parts(), and the key never enters the text."""
+    out, n = [], 0
+    for blocks in (lesson.get('blocks') or {}).values():
+        for b in blocks or []:
+            it = bank.get((b.get('payload') or {}).get('itemRef')) if b.get('type') == 'knowledge_check' else None
+            if it is None:
+                continue
+            n += 1
+            why = (it.get('rationale' + lang) or '').strip()
+            if not why:
+                continue
+            many = ' (select ALL that apply)' if it.get('type') == 'MULTI_SELECT' else ''
+            opts = '\n'.join(f"  {L[k]}) {(o.get('text' + lang) or '').strip()}" for k, o in enumerate(it['options']))
+            out.append((f'Q{n}', f"[Q{n}] Question: {(it.get('stem' + lang) or '').strip()}{many}\n{opts}\n  Explanation: {why}",
+                        [L[k] for k, o in enumerate(it['options']) if o.get('isCorrect')]))
+    return out
+
+
+# "Each incorrect option is a common mistake" under "which mistakes should you avoid?" was a real
+# fault. Whether such a sentence is right depends on the question, so it is listed, never judged.
+GROUP_NEGATED = re.compile(
+    r"\b(?:incorrect|wrong)\s+(?:options?|answers?|choices?|signals?|statements?|ones)\b"
+    r"|(?:خيار|خيارات|إجابة|إجابات|إشارات|عبارات)\s+(?:غير\s+(?:ال)?صحيحة?|خاطئة?|خطأ)"
+    r"|(?:الخيار|الخيارات|الإجابة|الإجابات|الإشارات|العبارات)\s+(?:غير\s+الصحيحة?|الخاطئة?)", re.I)
+
+
+def group_wording(entries: list[tuple[str, str, list[str]]]) -> list[dict]:
+    out = []
+    for i, text, _ in entries:
+        m = GROUP_NEGATED.search(text.rsplit('  Explanation: ', 1)[1])
+        if m:
+            out.append({'kind': 'rationale-wording', 'id': i, 'because': m.group(0)})
+    return out
+
+
+def compare_rationale(key: dict, entries: list[dict]) -> list[dict]:
+    """An explanation that argues only for options outside the key is a point; one that argues for
+    the key and something else is a weak point. One that names part of the key, or settles
+    nothing, is fair: an explanation need not list every right option."""
+    out, seen = [], set()
+    for e in entries:
+        i = str(e.get('id', '')).strip('[]')
+        if i not in key or i in seen:
+            continue
+        seen.add(i)
+        got = set(e.get('answer') or [])
+        if got - set(key[i]):
+            out.append({'kind': 'rationale-weak' if got & set(key[i]) else 'rationale', 'id': i,
+                        'key': key[i], 'reader': sorted(got), 'because': e.get('because', '')})
+    return out + [{'kind': 'unanswered', 'id': i} for i in key if i not in seen]
+
+
 def plant(lesson: dict, bank: dict) -> tuple[dict, dict, list[str]]:
     """A copy with one wrong key per exercise type, and the feedback of a right and a wrong option
     traded in the last question. Returns the ids a catch must name (either id of a trade)."""
@@ -224,9 +293,12 @@ def check(lesson: dict, bank: dict, model: str, region: str, lang: str) -> dict:
     p = parts(lesson, bank, lang)
     shown = '\n\n'.join(f'[{i}] Question: {q}\n  Option: {o}\n  Sentence: {s}' for i, q, o, s, _ in p['pairs'])
     usage: dict = {'inputTokens': 0, 'outputTokens': 0}
-    points, raw = [], {}
-    for name, prompt in (('solve', SOLVE.format(teach=p['teach'], tasks=p['tasks'])),
-                         ('feedback', FEEDBACK.format(pairs=shown))):
+    why = explanations(lesson, bank, lang)
+    points, raw = group_wording(why), {}
+    asked = [('solve', SOLVE.format(teach=p['teach'], tasks=p['tasks'])), ('feedback', FEEDBACK.format(pairs=shown))]
+    if why:
+        asked.append(('rationale', RATIONALE.format(entries='\n\n'.join(t for _, t, _ in why))))
+    for name, prompt in asked:
         text, u = judge_bedrock.call_bedrock(prompt, model, region, max_tokens=6000)
         for k in usage:
             usage[k] += u.get(k, 0)
@@ -238,6 +310,8 @@ def check(lesson: dict, bank: dict, model: str, region: str, lang: str) -> dict:
             continue
         if name == 'solve':
             points += compare_answers(p['key'], raw[name].get('answers', []))
+        elif name == 'rationale':
+            points += compare_rationale({i: k for i, _, k in why}, raw[name].get('entries', []))
         else:
             points += compare_feedback(p['pairs'], raw[name].get('entries', []))
     return {'model': model, 'lang': lang, 'points': points, 'usage': usage, 'raw': raw}

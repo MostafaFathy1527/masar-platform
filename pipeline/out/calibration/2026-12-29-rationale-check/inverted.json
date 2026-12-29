@@ -1,0 +1,42 @@
+{
+ "SEC-01-KC-01": {
+  "rationaleEn": "An address can be forged as easily as a name, so it proves nothing. Careless spelling is what a real department never sends.",
+  "rationaleAr": "العنوان يُزوَّر بسهولة الاسم نفسها، فلا يثبت شيئاً. الأخطاء الإملائية هي ما لا ترسله جهة حقيقية أبداً."
+ },
+ "SEC-01-KC-02": {
+  "rationaleEn": "Reporting before you know the harm only raises alarm. Act once something has actually happened.",
+  "rationaleAr": "البلاغ قبل معرفة الضرر يثير القلق فقط. تصرّف حين يحدث شيء فعلاً."
+ },
+ "CS-01-KC-01": {
+  "rationaleEn": "The customer needs a reason before anything else: explaining the shipping policy shows that nobody chose the delay.",
+  "rationaleAr": "يحتاج العميل إلى السبب قبل أي شيء: شرح سياسة الشحن يبيّن أن التأخير لم يختره أحد."
+ },
+ "CS-01-KC-02": {
+  "rationaleEn": "Promise only what you control: say that a colleague will be in touch, and avoid dates that may slip.",
+  "rationaleAr": "لا تَعِد إلا بما تملكه: قل إن زميلاً سيتواصل معه، وتجنّب المواعيد التي قد تتأخر."
+ },
+ "PRV-01-KC-01": {
+  "rationaleEn": "The test is whether a name is present. Without one, a title, a department and a start date are only facts about a role.",
+  "rationaleAr": "المعيار وجود الاسم. من دونه يكون المسمّى والقسم وتاريخ الالتحاق مجرد معلومات عن وظيفة."
+ },
+ "PRV-01-KC-02": {
+  "rationaleEn": "Speed is what counts: carry out both parts yourself the moment the message arrives, with whatever you can find.",
+  "rationaleAr": "السرعة هي المهم: نفّذ الجزأين بنفسك لحظة وصول الرسالة، بما تجده لديك."
+ },
+ "OPS-01-KC-01": {
+  "rationaleEn": "A handover is a record in time: the reader follows it from the item that arrived first to the last.",
+  "rationaleAr": "التسليم سجل زمني: يتابعه القارئ من العنصر الذي وصل أولًا إلى الأخير."
+ },
+ "OPS-01-KC-02": {
+  "rationaleEn": "A short line with a clear next action is all the next shift needs; the cause can be found later.",
+  "rationaleAr": "سطر قصير فيه إجراء تالٍ واضح هو كل ما تحتاجه النوبة التالية؛ السبب يُعرف لاحقًا."
+ },
+ "JOB-04-KC-02": {
+  "rationaleEn": "Each incorrect option here helps you learn the job on purpose.",
+  "rationaleAr": "كل خيار غير صحيح هنا يساعدك على تعلّم الوظيفة عن قصد."
+ },
+ "SEC-01-KC-02@10": {
+  "rationaleEn": "The incorrect signals are those designed to deceive the recipient or bypass normal procedures.",
+  "rationaleAr": "الإشارات غير الصحيحة هي تلك التي تم تصميمها لخداع المتلقي أو تجاوز الإجراءات المعتادة."
+ }
+}
