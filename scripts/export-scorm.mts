@@ -8,6 +8,7 @@
 //
 // With --html it also writes <out>/masar-<code>-<locale>.html: the same lesson
 // as one self-contained page that opens in any browser, with no LMS wording.
+// --html-only writes that page and no zip.
 // --no-meta leaves out the "30 min · CS-01" line under the title in both files.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -20,7 +21,7 @@ const opt = (name: string, dflt: string) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : dflt
 }
 if (!dir) {
-  console.error('usage: node scripts/export-scorm.mts <lesson folder> [--locale ar|en|both] [--out dist/scorm] [--html] [--no-meta]')
+  console.error('usage: node scripts/export-scorm.mts <lesson folder> [--locale ar|en|both] [--out dist/scorm] [--html | --html-only] [--no-meta]')
   process.exit(2)
 }
 const which = opt('locale', 'both')
@@ -31,6 +32,7 @@ const lesson = JSON.parse(readFileSync(join(dir, 'lesson.json'), 'utf-8'))
 const items = JSON.parse(readFileSync(join(dir, 'items.json'), 'utf-8'))
 const code = String(lesson.objectives?.[0] ?? lesson.slug).toLowerCase()
 const meta = !args.includes('--no-meta')
+const htmlOnly = args.includes('--html-only')
 mkdirSync(out, { recursive: true })
 
 for (const loc of locales) {
@@ -39,14 +41,16 @@ for (const loc of locales) {
     continue
   }
   const { files, skipped, checks } = buildScorm(lesson, items, loc, { meta })
-  const path = join(out, `masar-${code}-${loc}-scorm12.zip`)
-  const zip = zipStore(files)
-  writeFileSync(path, zip)
-  console.log(`wrote ${path} (${zip.length} bytes, ${checks} knowledge checks)`)
+  if (!htmlOnly) {
+    const path = join(out, `masar-${code}-${loc}-scorm12.zip`)
+    const zip = zipStore(files)
+    writeFileSync(path, zip)
+    console.log(`wrote ${path} (${zip.length} bytes, ${checks} knowledge checks)`)
+  }
   if (skipped.length) console.log(`  not exported: ${skipped.join(', ')}`)
-  if (args.includes('--html')) {
+  if (htmlOnly || args.includes('--html')) {
     const page = join(out, `masar-${code}-${loc}.html`)
     writeFileSync(page, buildScorm(lesson, items, loc, { plain: true, meta }).files[1].data)
-    console.log(`wrote ${page}`)
+    console.log(`wrote ${page} (${checks} knowledge checks)`)
   }
 }
