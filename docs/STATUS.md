@@ -21,7 +21,7 @@ Update this file at the end of every session. It is the first thing the next ses
 - One repeat cannot tell sampling from a provider changing a hosted model behind the same id.
   The open seat was not repeated.
 - `datasets/arabic-lesson-judge/` rebuilt: 514 behaviour records from 11 runs; the pairs are
-  unchanged. The dataset mirror needs the same upload.
+  unchanged. The dataset mirror was updated the same day.
 - Kimi K3 leaves Bedrock on 30 January 2027 (provider notice of 1 January, which names Kimi K3.1
   Pro as the replacement). Its seat needs a successor measured before then.
 
