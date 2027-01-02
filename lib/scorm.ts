@@ -114,7 +114,7 @@ const T = {
     l1: 'المستوى الأول', l2: 'المستوى الثاني', l3: 'المستوى الثالث',
     tip: 'نصيحة عملية', takeaways: 'الخلاصة', example: 'مثال محلول', why: 'لماذا',
     answer: 'الخلاصة', check: 'سؤال للتحقق', scenario: 'موقف', minutes: 'دقيقة',
-    sort: 'صنّف', sortHow: 'لكل بطاقة، اختر التصنيف الذي تنتمي إليه.',
+    sort: 'صنّف', sortHow: 'لكل بطاقة، اختر التصنيف الذي تنتمي إليه.', sortNamed: 'التصنيف الصحيح: ',
     preview: 'معاينة: لم يُعثر على نظام إدارة تعلّم، فلن يُسجَّل التقدّم.',
     done: 'أنهيت الأسئلة. سُجِّل الدرس مكتملاً.', donePlain: 'أنهيت أسئلة الدرس.',
     right: 'إجابة صحيحة.', wrong: 'ليست الإجابة الصحيحة.',
@@ -127,7 +127,7 @@ const T = {
     l1: 'Level 1', l2: 'Level 2', l3: 'Level 3',
     tip: 'On the job', takeaways: 'Takeaways', example: 'Worked example', why: 'Why',
     answer: 'Answer', check: 'Knowledge check', scenario: 'Scenario', minutes: 'min',
-    sort: 'Sort', sortHow: 'For each card, choose the group it belongs to.',
+    sort: 'Sort', sortHow: 'For each card, choose the group it belongs to.', sortNamed: 'Correct group: ',
     preview: 'Preview: no LMS found, so progress is not recorded.',
     done: 'All questions answered. The lesson is recorded as completed.', donePlain: 'All questions answered.',
     right: 'Correct answer.', wrong: 'Not the correct answer.',
@@ -245,7 +245,7 @@ function renderBlock(
       // the site's pick-then-place, but with no state across cards, so it works
       // by keyboard and on a phone. Practice only: not counted in the score.
       const groups = b.payload.buckets.map((g) => ({ id: g.id, label: esc(pick(g.labelAr, g.labelEn)) }))
-      return `<section class="card sort" data-right="${esc(t.right)}" data-wrong="${esc(t.wrong)}"><h3>${t.sort}</h3><p>${esc(
+      return `<section class="card sort" data-right="${esc(t.right)}" data-wrong="${esc(t.wrong)}" data-named="${esc(t.sortNamed)}"><h3>${t.sort}</h3><p>${esc(
         t.sortHow,
       )}</p><ol class="cards">${b.payload.cards
         .map(
@@ -463,6 +463,8 @@ const WIRING = `
         if (!right) b.classList.add('wrong');
         var fb = sc.querySelector('.fb'), v = d.createElement('span');
         v.className = 'verdict'; v.textContent = sec.getAttribute(right ? 'data-right' : 'data-wrong');
+        // Name the correct group in words too, not only by its green border.
+        if (!right) v.textContent += ' ' + sec.getAttribute('data-named') + sc.querySelector('.pick[data-correct="1"]').textContent + '.';
         fb.insertBefore(v, fb.firstChild); fb.hidden = false; fb.setAttribute('role', 'status');
       });
     });

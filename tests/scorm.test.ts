@@ -421,11 +421,26 @@ describe('SCORM page in a browser DOM', () => {
     ;(cards[1].querySelector('[data-correct="0"]') as HTMLButtonElement).click()
     const fbs = cards.map((c) => c.querySelector('.fb') as HTMLElement)
     expect(fbs.map((f) => f.hidden)).toEqual([false, false])
-    expect(fbs.map((f) => f.textContent)).toEqual(['Correct answer.Reason one', 'Not the correct answer.Reason two'])
+    expect(fbs.map((f) => f.textContent)).toEqual([
+      'Correct answer.Reason one',
+      'Not the correct answer. Correct group: Refund.Reason two',
+    ])
     expect(cards[1].querySelector('.wrong')!.textContent).toBe('Replace & repair')
     expect(cards[1].querySelector('.right')!.textContent).toBe('Refund')
+    // The group's name is read out with the verdict, and only once per card.
+    expect(cards[1].querySelectorAll('.verdict')).toHaveLength(1)
+    expect(fbs[1].getAttribute('role')).toBe('status')
     expect(sets.length).toBe(before)
     expect(d.getElementById('done')!.hidden).toBe(true)
+
+    // Arabic page: same rule, in Arabic.
+    const ar = new JSDOM(buildScorm(withSort(), items, 'ar').files[1].data.toString('utf-8'), {
+      runScripts: 'dangerously',
+      beforeParse() {},
+    }).window.document
+    const first = ar.querySelector('.sort .sc')!
+    ;(first.querySelector('[data-correct="0"]') as HTMLButtonElement).click()
+    expect(first.querySelector('.verdict')!.textContent).toBe('ليست الإجابة الصحيحة. التصنيف الصحيح: استبدال وإصلاح.')
   })
 })
 
