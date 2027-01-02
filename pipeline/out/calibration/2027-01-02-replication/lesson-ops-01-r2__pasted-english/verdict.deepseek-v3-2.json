@@ -1,0 +1,38 @@
+{
+  "lesson": "writing-a-shift-handover",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "deepseek.v3.2",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": 0,
+    "scored_at": "2027-01-02T15:16:07.585931+00:00",
+    "usage": {
+      "inputTokens": 7071,
+      "outputTokens": 357
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 4,
+    "worked_example": 4,
+    "knowledge_check": 4,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 4,
+    "concision": 4,
+    "accessibility_ip": 5
+  },
+  "not_scored": {},
+  "notes": {
+    "level_fidelity": "L2 includes interactive process flow and scenario, but the L1/L2 distinction is somewhat thin; L2 feels more like an extension of L1 rather than a distinct level experience.",
+    "worked_example": "Steps show 'what' and 'why', but the 'why' explanations are somewhat generic (e.g., 'A clear identifier lets the receiver locate the ticket quickly').",
+    "knowledge_check": "Distractors are plausible, but feedback for some incorrect options could more directly name the specific misconception (e.g., 'arrival order feels fair' could be sharper).",
+    "bilingual_quality": "Arabic is accurate and reads naturally for the most part, but there are occasional stiff or overly literal phrasings (e.g., 'Put it to work' translated directly).",
+    "concision": "Content is clear and purposeful, but some blocks (like the series of definition cards) feel slightly repetitive in presentation; prose is generally efficient."
+  },
+  "verdict_notes": "All criteria score 4 or 5, with a strong mean. The lesson is well-aligned, authentic, and compliant. Minor weaknesses are in level distinction and some explanatory depth."
+}

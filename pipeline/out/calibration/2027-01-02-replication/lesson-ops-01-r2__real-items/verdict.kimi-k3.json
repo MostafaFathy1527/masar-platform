@@ -1,0 +1,39 @@
+{
+  "lesson": "writing-a-shift-handover",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:14:35.024128+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6386
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 4,
+    "worked_example": 4,
+    "knowledge_check": 5,
+    "scenario_authenticity": 4,
+    "bilingual_quality": 4,
+    "concision": 4,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "level_fidelity": "The L2 interactive process flow restates the L1 four-question flow almost verbatim with reworded labels; the rest of L2 (worked example, scenario, sort, checks) is genuine application, so the level holds, but that block is L1 content in L2 clothing.",
+    "worked_example": "Each step has a 'why' tied to content (locating the ticket, not repeating failed retries, keeping the promised deadline), but step 2's why merely repeats the lesson slogan 'fact, not a feeling', and none of the whys names what would change the judgement.",
+    "scenario_authenticity": "The arrival-order versus deadline friction is real and the consequences are operationally specific, but option d3 ('all good, nothing major') functions as a near-straw-man in a forced-choice list even though the lesson acknowledges it is a common real-world failure.",
+    "bilingual_quality": "Arabic is largely natural and idiomatic ('والوعد الآن عليك', 'بعينه'), with a few stiff spots ('وقد يقرأ الزميل الأول', 'ترتيب مرتّب'). One real drift: the worked-example prompt says the customer 'was promised' a reply in Arabic but only 'asked for' one in English — a meaningful discrepancy in a lesson that teaches commitment as a concept.",
+    "concision": "Prose is lean and the tip and takeaways earn their space, but the duplicated L1/L2 process flow is removable without loss.",
+    "accessibility_ip": "No images, no colour-only meaning, urgency is marked with explicit words ('عاجل' / 'URGENT') rather than colour, and no licensed code descriptors, payer policy text, or denylisted terms. Compliant with deliberate touches but not used as an explicit teaching point."
+  },
+  "verdict_notes": "Knowledge checks are the strongest element: every distractor is a misconception someone actually holds and the feedback names it rather than restating the stem. The main weaknesses are the L2 process flow duplicating the L1 flow and an Arabic/English drift in the worked-example prompt on whether the customer was promised or asked for a reply. Mean 4.25 with no criterion below 3."
+}

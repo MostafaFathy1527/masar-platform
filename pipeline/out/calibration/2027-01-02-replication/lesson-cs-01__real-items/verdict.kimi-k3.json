@@ -1,0 +1,32 @@
+{
+  "lesson": "handling-a-customer-complaint",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:07:28.349610+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6252
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 4,
+    "level_fidelity": 4,
+    "worked_example": 4,
+    "knowledge_check": 5,
+    "scenario_authenticity": 4,
+    "bilingual_quality": 4,
+    "concision": 4,
+    "accessibility_ip": 5
+  },
+  "not_scored": {},
+  "notes": {},
+  "verdict_notes": "A coherent, well-built complaint-handling lesson with no criterion below 4 and a mean of 4.25. The knowledge checks are the strongest element: every distractor is a behaviour agents genuinely exhibit (the non-apology apology, the cold transfer, the placating promise, the burden-shifting close), and the feedback names the misconception rather than restating the stem. The worked example earns its whys on three of four steps, the Arabic is natural with only a few mild calques, and the L1 takeaways slightly outrun what L1 actually teaches before the L2 blocks cover it."
+}

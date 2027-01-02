@@ -1,0 +1,36 @@
+{
+  "lesson": "what-counts-as-personal-data",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:13:03.236943+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6457
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 4,
+    "worked_example": 2,
+    "knowledge_check": 5,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 5,
+    "concision": 4,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "worked_example": "The 'why' field of all four steps is the identical placeholder 'Because it is the next step' — no reasoning is given where the reasoning belongs, which is the exact assert-without-why failure. Some justification survives incidentally inside the 'show' text ('every row identifies a person', 'sick-leave reasons are health information', 'planning cover needs dates and departments — not reasons'), and the closing answer explains the judgement, which keeps this off a 1, but the worked example's core mechanism is non-functional.",
+    "level_fidelity": "Both levels are genuinely what they claim — L1 is real conceptual grounding with proper definition cards (not lists with borders), and L2 is real application via scenario and applied checks. Held at 4 because the broken worked example sits inside the L2 experience and thins it.",
+    "concision": "Prose is lean throughout, but the L1 takeaway block carries two items (minimisation, need-to-know/internal forwarding) that are taught nowhere before it and are covered again in the L2 worked example — a summary block introducing new, later-duplicated content."
+  },
+  "verdict_notes": "The lesson is strong in most places: distractors name real misconceptions, the autocomplete-wrong-recipient scenario is genuinely recognisable, and the Arabic reads as written in Arabic with consistent terminology. The decisive defect is the worked example, where every step's 'why' is the placeholder 'Because it is the next step', leaving the L2 reasoning scaffold hollow. Mean 4.25 with one criterion at 2; the gate, not this judge, applies the thresholds."
+}

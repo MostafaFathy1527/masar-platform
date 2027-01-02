@@ -1,0 +1,35 @@
+{
+  "lesson": "recognising-a-phishing-email",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:04:22.913661+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6443
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 5,
+    "worked_example": 5,
+    "knowledge_check": 2,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 5,
+    "concision": 5,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "knowledge_check": "Distractors are genuinely misconception-drawn (trusting clean formatting, logos, internal delivery; wait-and-see, deleting, replying to ask) and would all be chosen by real learners. But the per-option feedback on both items is the bare verdict 'صحيح / Correct.' and 'غير صحيح / Not correct.' — it names no misconception and explains nothing. This is the exact failure the criterion targets; only the plausibility of the distractors and the solid rationale fields keep it above 1.",
+    "accessibility_ip": "Fully compliant: no images (only decorative emoji icons), no colour-carried meaning, no licensed code descriptors or payer policy text. Scored 4 rather than 5 because the compliance constraint is not used as a teaching point; there was no natural occasion to in this lesson."
+  },
+  "verdict_notes": "The lesson body is strong throughout: every block serves the objective, both levels deliver what they promise, the worked example's reasoning names the discriminating judgements (urgency alone vs. urgency plus an out-of-route request), the scenario has real friction with consequences that name each trap, and the Arabic reads as written in Arabic rather than translated. The one serious weakness is the knowledge checks, whose feedback is a bare correct/incorrect verdict instead of an explanation of the misconception — that drags criterion 4 to a 2. Mean of the eight scores is 4.375, but criterion 4 sits below the floor of 3, so the gate will fail this lesson on the knowledge checks alone."
+}

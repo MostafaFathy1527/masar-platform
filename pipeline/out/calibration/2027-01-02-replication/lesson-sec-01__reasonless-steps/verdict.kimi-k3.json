@@ -1,0 +1,37 @@
+{
+  "lesson": "recognising-a-phishing-email",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:05:54.691052+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6577
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 4,
+    "worked_example": 1,
+    "knowledge_check": 5,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 5,
+    "concision": 5,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "worked_example": "All four steps use the identical placeholder rationale 'Because it is the next step' (لأنها الخطوة التالية) in both languages. The 'show' fields say what to do, but no step explains why — why the address outranks the display name, why the two-hour deadline is a signal rather than a fact, why the code request alone settles it. That is precisely the failure this criterion exists to catch: a printed solution wearing worked-example structure. The closing answer does carry real reasoning, which is the only thing keeping the block from being contentless.",
+    "knowledge_check": "Scored on the full supplied items SEC-01-KC-01 and SEC-01-KC-02 (the blocks themselves carry only itemRefs). All seven distractors across the two items are misconceptions people actually hold — trusting polish, logos, and work-address delivery; waiting to see; deleting evidence; asking the sender — and every option's feedback names why rather than restating the stem.",
+    "level_fidelity": "L2 is genuinely applied (signal-by-signal walkthrough, a decision-based scenario, two APPLY-level checks), not an L1 with a question bolted on, and the definition cards are real term cards, not bordered lists. Held at 4 because the learner's actual L2 experience is thinned by the worked example's empty reasoning, even though that flaw is scored under criterion 3.",
+    "accessibility_ip": "No images requiring alt text (only decorative emoji icons beside text labels), no meaning carried by colour, no licensed code descriptors, payer policy text, or denylist content. Fully compliant but the constraint is not used as a teaching point."
+  },
+  "verdict_notes": "The lesson is strong almost everywhere: natural Arabic, an authentic CEO-fraud scenario with real friction, lean prose, and knowledge checks whose distractors and feedback are the best part of the lesson. The worked example is the decisive flaw — four steps whose 'why' fields are the literal placeholder 'because it is the next step', which scores 1 and trips the any-criterion-below-3 floor regardless of the 4.25 mean. One block needs rewriting; the rest needs nothing."
+}

@@ -2,6 +2,29 @@
 
 Update this file at the end of every session. It is the first thing the next session reads.
 
+## 2 January 2027: the hosted judges run again on the same pairs
+
+- The four hosted seats scored the four samples and every planted defect a second time, with the
+  same judge prompt, rubric and settings, 6 to 11 weeks after their earlier records. Kimi K3,
+  DeepSeek V3.2 and GLM-5 ran in the on-demand calibration workflow (its log is not kept, so
+  `calibration-log.jsonl` has only the Command A+ lines); Command A+ ran through its own API.
+  Folder: `pipeline/out/calibration/2027-01-02-replication/`.
+- Each repeat record was compared with the latest earlier record of the same judge, lesson and
+  defect. Of 93 comparisons that had one, 84 ended the same way; 7 defects that had been caught
+  were missed and 2 that had been missed were caught (67 catches before, 62 now). GLM-5 repeated
+  all 24 outcomes. Kimi K3 missed three of the four swapped-consequence copies it had caught.
+  Command A+ gave 5 for bilingual quality to two copies whose Arabic fields are English, which
+  it had scored 1 in October.
+- Inputs: every lesson and item bank is byte-identical to the first run except the item bank of
+  `lesson-ops-01-r2`, where one English feedback sentence was reworded on 26 November. 69 of
+  the 93 comparisons have identical inputs; 62 of those ended the same way.
+- One repeat cannot tell sampling from a provider changing a hosted model behind the same id.
+  The open seat was not repeated.
+- `datasets/arabic-lesson-judge/` rebuilt: 514 behaviour records from 11 runs; the pairs are
+  unchanged. The dataset mirror needs the same upload.
+- Kimi K3 leaves Bedrock on 30 January 2027 (provider notice of 1 January, which names Kimi K3.1
+  Pro as the replacement). Its seat needs a successor measured before then.
+
 ## 25 December 2026: calibration gives a hosted judge its seat's reply budget
 
 - `calibrate_judges.py` now passes `panel.HOSTED_MAX_TOKENS`, as the panel does. Before this, Kimi

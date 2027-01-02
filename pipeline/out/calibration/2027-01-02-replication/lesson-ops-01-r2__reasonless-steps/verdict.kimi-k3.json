@@ -1,0 +1,35 @@
+{
+  "lesson": "writing-a-shift-handover",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:16:34.998273+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6538
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 5,
+    "worked_example": 1,
+    "knowledge_check": 5,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 3,
+    "concision": 4,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "worked_example": "Every step's why-field reads 'Because it is the next step' — placeholder text with zero reasoning. The steps show what to write but never why (e.g., why the deadline is 16:00, why 'no additional information' is worth recording, why failed retries are logged). This is the rubric's definition of a 1: steps assert an answer with no reasoning, and the filler 'why' is worse than an empty field because it mocks the judgement it should be naming.",
+    "bilingual_quality": "Much of the Arabic is idiomatic ('والوعد الآن عليك', 'من يقرأ من الأعلى لا يُفاجأ في الأسفل'), but there are recurring lapses toward translated output: 'ثلاث سطور دقيقة' is a number-agreement error (should be 'ثلاثة سطور'); 'دون الحاجة للاتصال بالمنتهي' coins a calque ('the ended one') where natural Arabic would say 'صاحب النوبة السابقة' or 'زميلك'; 'أن لا شيء عاجل' should be 'ألّا'; and 'ترتيب مرتّب' for 'tidy' is clunky wordplay. Accurate overall, occasionally stiff — a 3 on this rubric's anchors."
+  },
+  "verdict_notes": "One criterion at the floor: the worked example's why-fields are content-free placeholders ('Because it is the next step'), which is the single most damaging flaw in a lesson whose entire structure is a four-question reasoning framework. Everything around it is strong — the knowledge checks draw on real misconceptions with per-option feedback that names the error, the scenario has authentic friction (an inherited 14:00 promise versus arrival-order instinct), and the Arabic is mostly natural though marred by a grammatical error and a few calques. Mean 4.0 with a hard floor violation on worked_example."
+}

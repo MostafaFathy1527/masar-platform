@@ -1,0 +1,34 @@
+{
+  "lesson": "handling-a-customer-complaint",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:10:05.583333+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 5929
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 4,
+    "worked_example": 5,
+    "knowledge_check": 5,
+    "scenario_authenticity": 2,
+    "bilingual_quality": 5,
+    "concision": 5,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "scenario_authenticity": "The situation itself is authentic and full of friction — an out-of-authority request, the owning team unavailable until tomorrow, a customer refusing to re-explain. But all three decision consequences are identical placeholder strings ('This choice has consequences.' / 'لهذا الاختيار عواقب.'). The consequence text is where a decision scenario does its teaching, so the block as shipped is non-functional: a learner picking any option, right or wrong, learns nothing from it. Scored on what is on the page, not what the placeholder gestures at."
+  },
+  "verdict_notes": "Mean 4.4 with one criterion at 2. The lesson is genuinely strong elsewhere: the worked example's 'why' lines name the judgement being made, both knowledge checks use distractors drawn from real, common agent behaviours with feedback that names the failure, and the Arabic reads as written in Arabic rather than translated. The single glaring defect is the L2 scenario, whose three consequences are placeholder text — that alone drags scenario_authenticity below the floor despite an otherwise excellent build."
+}

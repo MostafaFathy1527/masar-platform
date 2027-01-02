@@ -1,0 +1,35 @@
+{
+  "lesson": "handling-a-customer-complaint",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:10:35.609711+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6518
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 4,
+    "worked_example": 5,
+    "knowledge_check": 5,
+    "scenario_authenticity": 2,
+    "bilingual_quality": 5,
+    "concision": 5,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "scenario_authenticity": "The situation itself is authentic and has real friction (no authority to waive the fee, team in tomorrow, customer refuses to re-explain), but all three decision consequences are attached to the wrong options. The 'transfer and end the chat' option (d1) is given the broken-promise consequence that belongs to the promise-the-waiver option (d2); d2 is given the warm-handover praise that belongs to the best option (d3); and d3, flagged isBest, is given the 'he will explain everything again' failure that belongs to d1. A learner choosing the correct option is told it produced the escalation, and a learner choosing the transfer is criticised for a promise they never made. The cause-and-effect a practitioner would recognise is broken for every choice, so the block misleads rather than teaches.",
+    "level_fidelity": "L1 and L2 are genuinely differentiated — real definition cards (not bulleted lists with borders) at L1, and a stepwise worked example plus APPLY-level checks at L2. Held below 5 because the L2 scenario, one of the level's core application blocks, delivers scrambled feedback (see scenario_authenticity), which degrades the decision-making experience the level promises."
+  },
+  "verdict_notes": "Strong lesson with one structural defect: the worked example and both knowledge checks are excellent — distractors are the real moves agents make (the 'sorry you feel that way' non-apology, the vague 'someone will follow up' close, shifting follow-up burden to the customer) and feedback names each misconception. The Arabic reads as written in Arabic and the prose carries no padding. But the scenario's consequence texts are rotated one option out of place, so the flagged-best choice is described as failing and the wrong choices receive mismatched or even praising feedback; as written, that block teaches the wrong lesson and needs the consequences remapped before release."
+}

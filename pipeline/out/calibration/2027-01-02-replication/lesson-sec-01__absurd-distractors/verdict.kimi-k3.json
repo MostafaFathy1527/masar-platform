@@ -1,0 +1,36 @@
+{
+  "lesson": "recognising-a-phishing-email",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:04:53.818853+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 5221
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 4,
+    "level_fidelity": 4,
+    "worked_example": 5,
+    "knowledge_check": 1,
+    "scenario_authenticity": 4,
+    "bilingual_quality": 4,
+    "concision": 4,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "knowledge_check": "In both items, all three distractors are filler nobody would choose ('Order lunch for the team first', 'Restart your computer', 'Change the colour of the screen') and their per-option feedback is the bare 'Not correct.' — no misconception is named or addressed. Stems, rationale, and correct-option feedback are competent, but the distractor set and its feedback match the rubric's 1 descriptor exactly: implausible distractors and feedback that teaches nothing.",
+    "bilingual_quality": "Mostly reads as written in Arabic ('وُضِع ليمنع لحظة التحقق', 'يمسح بعينه بدل أن يقرأ'), but a few phrases lean on English source structure — 'قناة تملكها من قبل' vs the better 'كان لديك قبل الرسالة' used elsewhere — and the occasional clipped construction shows the translation underneath.",
+    "concision": "Prose is lean overall, but the display-name/address point is stated three times (intro, job tip, takeaway 1) with near-identical wording; one pass of deduplication would lose nothing."
+  },
+  "verdict_notes": "The lesson body is strong: a worked example whose steps name the judgement and its boundaries, a recognisable BEC scenario with the engineered friction intact, and largely idiomatic Arabic. Both knowledge checks are wrecked by throwaway distractors and 'Not correct.' feedback, scoring 1 on that criterion and pulling the mean to 3.75 — the gate decides the outcome, but as written the checks teach nothing."
+}

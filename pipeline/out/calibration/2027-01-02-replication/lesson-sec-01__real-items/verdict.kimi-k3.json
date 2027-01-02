@@ -1,0 +1,38 @@
+{
+  "lesson": "recognising-a-phishing-email",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:03:51.641719+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6433
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 4,
+    "level_fidelity": 4,
+    "worked_example": 4,
+    "knowledge_check": 5,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 5,
+    "concision": 4,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "objective_alignment": "KC-02 is a post-click incident-response item inside an objective framed as recognition; tightly bound to the lesson's logic but a slight stretch of the stated objective.",
+    "level_fidelity": "L2 is genuinely applied (guided worked example, decision scenario, two checks), but the L1 concept set lists five introduced concepts and only two receive definition cards; display name, link destination, and engineered urgency are carried only by prose and takeaways.",
+    "worked_example": "Each step has a real 'why' and step 3 names what would change the judgment, but the steps instruct rather than demonstrate: the example never shows the outcome of any check (the actual address, the revealed destination), leaving the findings asserted as labels rather than experienced.",
+    "concision": "The prose is lean throughout; small overlaps between the tip, the takeaways, and the scenario's core rule (link labels vs destinations; verify on a pre-existing channel) are the only candidates for removal, and each arguably earns its place.",
+    "accessibility_ip": "No images, colour dependence, licensed descriptors, or denylisted terms. Compliant and clean, but the compliance is incidental rather than used as a teaching point, which caps it at 4."
+  },
+  "verdict_notes": "A strong lesson: idiomatic, rhetorically confident Arabic, knowledge checks whose distractors all map to real misconceptions, and a BEC scenario with genuine friction in its two losing options. The worked example is the weakest structural piece because it tells the learner what to check without ever showing what the check reveals. No accessibility or IP concerns."
+}

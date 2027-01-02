@@ -1,0 +1,35 @@
+{
+  "lesson": "what-counts-as-personal-data",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:11:36.139052+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6406
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 4,
+    "level_fidelity": 5,
+    "worked_example": 5,
+    "knowledge_check": 2,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 5,
+    "concision": 5,
+    "accessibility_ip": 5
+  },
+  "not_scored": {},
+  "notes": {
+    "objective_alignment": "Every block serves PRV-01 and five of the six declared concepts get a dedicated teaching moment, but data_subject_request is taught only as a single takeaway bullet before being assessed at APPLY level in KC-02 — a teach-then-test gap on one declared concept.",
+    "knowledge_check": "Distractors are genuinely strong — 'no names so not personal', 'employee data is internal', 'delete the number and send what you find', 'park it until work quiets down' are all misconceptions people actually hold, and the item rationales name the underlying reasoning. But the per-option feedback on all eight options across both items is literally 'Correct.' / 'Not correct.' — it explains nothing, which is the core thing this criterion exists to measure. A learner who picks the plausible wrong option learns only that they were wrong."
+  },
+  "verdict_notes": "The lesson body is strong: the worked example's steps each carry a real 'why' with counterfactuals, the scenario is the classic same-name autocomplete misfire with genuine friction (5 pm, 'probably hasn't opened it'), and the Arabic reads as written in Arabic rather than translated. The knowledge checks are the one serious weakness — excellent distractors undermined by uniformly empty per-option feedback. No licensed code sets or payer policy text anywhere, so criterion 8 is clean."
+}

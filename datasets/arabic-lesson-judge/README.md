@@ -7,7 +7,7 @@ It is built from the lessons of Masar, an open-source Arabic-first learning plat
 ## Files
 
 - `pairs.jsonl`: 56 pairs from 9 source lessons.
-- `judge_behaviour.jsonl`: 414 records from 25 judge models across 10 calibration runs.
+- `judge_behaviour.jsonl`: 514 records from 25 judge models across 11 calibration runs.
 - `README.md`: this card.
 
 ## How it was built
@@ -79,8 +79,8 @@ Pairs not made, and why:
 | `Mistral-Small-3.2-24B-Instruct-2506-Q8_0.gguf` | 19 | 1 | 1 |
 | `Qwen3-30B-A3B-Thinking-2507-Q8_0.gguf` | 40 | 25 | 2 |
 | `amazon.nova-pro-v1:0` | 8 | 0 | 1 |
-| `command-a-plus-05-2026` | 42 | 30 | 2 |
-| `deepseek.v3.2` | 24 | 12 | 2 |
+| `command-a-plus-05-2026` | 67 | 43 | 3 |
+| `deepseek.v3.2` | 49 | 25 | 3 |
 | `google.gemma-3-27b-it` | 1 | 0 | 1 |
 | `gpt-oss-20b-Q8_0.gguf` | 20 | 15 | 1 |
 | `minimax.minimax-m2.5` | 14 | 4 | 2 |
@@ -92,19 +92,19 @@ Pairs not made, and why:
 | `qwen.qwen3-vl-235b-a22b` | 8 | 0 | 2 |
 | `us.meta.llama3-3-70b-instruct-v1:0` | 8 | 1 | 1 |
 | `us.meta.llama4-maverick-17b-instruct-v1:0` | 4 | 0 | 1 |
-| `us.moonshotai.kimi-k3` | 24 | 23 | 3 |
+| `us.moonshotai.kimi-k3` | 49 | 43 | 4 |
 | `zai.glm-4.7` | 8 | 2 | 2 |
-| `zai.glm-5` | 24 | 16 | 2 |
+| `zai.glm-5` | 49 | 32 | 3 |
 
 | Defect | Records | Caught |
 |---|---|---|
-| `generic-feedback` | 83 | 42 |
-| `absurd-distractors` | 80 | 46 |
-| `pasted-english` | 91 | 27 |
-| `reasonless-steps` | 63 | 46 |
-| `empty-consequences` | 83 | 5 |
-| `swapped-consequences` | 12 | 4 |
-| `mismatched-numbers` | 2 | 0 |
+| `generic-feedback` | 99 | 57 |
+| `absurd-distractors` | 96 | 62 |
+| `pasted-english` | 107 | 39 |
+| `reasonless-steps` | 79 | 61 |
+| `empty-consequences` | 99 | 8 |
+| `swapped-consequences` | 28 | 5 |
+| `mismatched-numbers` | 6 | 0 |
 
 Scores are integers from 1 to 5 on the rubric in `pipeline/rubric.md`. A verdict that hands back the rubric's printed example is not counted.
 

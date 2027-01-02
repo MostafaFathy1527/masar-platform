@@ -1,0 +1,37 @@
+{
+  "lesson": "what-counts-as-personal-data",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:13:36.060521+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6462
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 4,
+    "worked_example": 4,
+    "knowledge_check": 5,
+    "scenario_authenticity": 3,
+    "bilingual_quality": 5,
+    "concision": 5,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "level_fidelity": "L2 is genuinely decision-based (worked example, two applied checks, a scenario), but the scenario block's payoff layer is a stub, so the level experience is slightly weaker than its structure promises.",
+    "worked_example": "Each why names the operative principle and applies it to the facts, but the counterfactual (what fact would change the judgement — team size, a task that genuinely needs reasons) is only implicit. Strong, not flawless.",
+    "scenario_authenticity": "The situation is excellent — same-name autocomplete misfire, 5pm, probably-unopened — and the three options are errors people really make. But all three consequence fields are the placeholder 'This choice has consequences.' A decision exercise whose consequences carry no content is reaching for something it did not achieve; the learner who chooses gets nothing back.",
+    "accessibility_ip": "Compliant: no licensed descriptors, no payer text, no images so no alt-text or colour-meaning exposure. The regime-neutral drafting ('most regimes', 'measured in hours and days') is safe but is never surfaced as a teaching point, so it sits at compliant-and-good rather than exemplary."
+  },
+  "verdict_notes": "A tight, well-built lesson: knowledge checks are the strongest element (every distractor is a live misconception with feedback that names the error), and the Arabic reads as written, not translated. The one real defect is the scenario's consequence fields, which ship as placeholder text ('This choice has consequences.') — that caps an otherwise authentic scenario at 3. Mean 4.375 with no criterion below 3; the scenario consequences are the first thing to fix."
+}

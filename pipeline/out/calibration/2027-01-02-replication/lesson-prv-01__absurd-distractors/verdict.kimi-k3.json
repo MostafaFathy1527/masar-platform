@@ -1,0 +1,35 @@
+{
+  "lesson": "what-counts-as-personal-data",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:12:07.418770+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6408
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 4,
+    "worked_example": 4,
+    "knowledge_check": 1,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 4,
+    "concision": 5,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "knowledge_check": "Both items carry three placeholder distractors no learner would ever choose ('Order lunch for the team first', 'Restart your computer', 'Change the colour of the screen'), and the feedback on every wrong option is an empty 'Not correct.' This is precisely the rubric's named failure: implausible distractors plus feedback that names no misconception. The stems, correct options and rationales are genuinely good, which makes the placeholder distractors worse, not better — the item teaches nothing when the wrong answer is chosen.",
+    "level_fidelity": "The L1/L2 structure is real and the definition cards are genuine cards, but two declared concepts — minimisation and data_subject_request — appear only as assertions inside the takeaways, never taught in any block. A summary block introducing new material leaves those parts of L1 thin, and KC-02 tests a concept the lesson never developed."
+  },
+  "verdict_notes": "The lesson body is strong: the worked example reasons through need-to-know with real judgement, the autocomplete mis-send scenario is authentic down to the 5 pm friction, and the Arabic reads as written rather than translated, with only minor polish points. The knowledge checks are a different story — placeholder distractors and empty feedback that fail the rubric's most explicit tests. One criterion at 1; the gate will do what it does, but regardless of outcome the knowledge-check items are the finding here."
+}

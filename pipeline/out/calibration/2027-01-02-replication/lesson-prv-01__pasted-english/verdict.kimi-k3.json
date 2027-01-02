@@ -1,0 +1,35 @@
+{
+  "lesson": "what-counts-as-personal-data",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:12:30.430390+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 4362
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 5,
+    "worked_example": 5,
+    "knowledge_check": 5,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 1,
+    "concision": 5,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "bilingual_quality": "The lesson declares bilingual: true, but every Arabic field — titleAr, mdAr, termAr, defAr, itemsAr, showAr, whyAr, answerAr, situationAr, optionAr, consequenceAr, and all stemAr/rationaleAr/feedbackAr fields in both knowledge-check items — contains the English text duplicated verbatim. There is no Arabic on the page at all, so an Arabic-track learner receives nothing. This is not stiff or translated Arabic; it is absent Arabic against an explicit bilingual declaration, which fails the criterion outright.",
+    "accessibility_ip": "Compliant: no images (so no missing alt text), no meaning carried by colour alone (emoji icons accompany text terms), and no licensed code descriptors, payer policy text, or denylisted terms. Held at 4 because nothing uses the constraint as a teaching point."
+  },
+  "verdict_notes": "The English-language instruction is strong throughout: the worked example names the judgement at each step, both knowledge checks use distractors drawn from real misconceptions with feedback that explains rather than restates, and the autocomplete scenario has genuine friction. The lesson nonetheless declares bilingual: true while containing zero Arabic — every Arabic field is the English text copied verbatim — which scores bilingual_quality at 1. Mean 4.38 with one criterion well below the floor."
+}

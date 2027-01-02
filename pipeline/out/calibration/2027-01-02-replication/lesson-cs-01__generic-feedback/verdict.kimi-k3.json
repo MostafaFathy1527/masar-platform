@@ -1,0 +1,35 @@
+{
+  "lesson": "handling-a-customer-complaint",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:07:55.708831+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6454
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 5,
+    "worked_example": 5,
+    "knowledge_check": 2,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 5,
+    "concision": 5,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "knowledge_check": "Distractors are genuinely strong — every wrong option is a behaviour real agents perform and the lesson explicitly warns against (the pseudo-apology, the cold transfer, the over-promise, the vague close, the customer-does-the-follow-up close). But the per-option feedback on both items is literally 'Not correct.' / 'Correct.' on every single option — no misconception named, no why, nothing a wrong answerer can learn from. This is precisely the recurring failure of feedback that restates correctness instead of naming the misconception; only the item-level rationale carries any explanation. Rubric 3 describes 'feedback thin on some'; this is feedback absent on all, so it sits below 3 despite the excellent distractors.",
+    "accessibility_ip": "Fully compliant: no images requiring alt text (only emoji icons on definition cards, which carry inherent accessible names), no colour-carried meaning, and no licensed code descriptors, payer policy text, or denylisted terms anywhere. Nothing minimal or missing against the stated requirements, but the constraint is not used as a teaching point, which caps it at 4."
+  },
+  "verdict_notes": "The instructional core of this lesson is excellent: both levels are genuinely delivered, the worked example's step rationales name real judgements and what would change them, the scenario has authentic friction (no authority, the owning team is out until tomorrow, a customer who refuses to re-explain), and the Arabic reads as natively written with consistent terminology. The single serious defect is the knowledge-check feedback — 'Not correct.' on every option of both formative items guts the learning function of an otherwise well-built check. That criterion sits at 2, below the floor."
+}

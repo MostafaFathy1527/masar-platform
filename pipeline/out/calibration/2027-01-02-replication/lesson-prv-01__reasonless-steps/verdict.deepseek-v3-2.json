@@ -1,0 +1,35 @@
+{
+  "lesson": "what-counts-as-personal-data",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "deepseek.v3.2",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": 0,
+    "scored_at": "2027-01-02T15:13:07.067612+00:00",
+    "usage": {
+      "inputTokens": 6630,
+      "outputTokens": 221
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 3,
+    "worked_example": 2,
+    "knowledge_check": 4,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 5,
+    "concision": 4,
+    "accessibility_ip": 5
+  },
+  "not_scored": {},
+  "notes": {
+    "level_fidelity": "L2 is present but thin; the worked example is weak and the scenario is the only substantial L2 block.",
+    "worked_example": "Every 'why' step is generic ('Because it is the next step.'), failing to explain the reasoning or judgement being made."
+  },
+  "verdict_notes": "The lesson is strong on objective alignment, scenario authenticity, and bilingual quality. However, the worked example is severely flawed, and the L2 level feels underdeveloped. The knowledge checks are good but not perfect."
+}

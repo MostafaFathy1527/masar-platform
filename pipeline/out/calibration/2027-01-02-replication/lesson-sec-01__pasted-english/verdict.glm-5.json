@@ -1,0 +1,34 @@
+{
+  "lesson": "recognising-a-phishing-email",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "zai.glm-5",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": 0,
+    "scored_at": "2027-01-02T15:05:30.326573+00:00",
+    "usage": {
+      "inputTokens": 5547,
+      "outputTokens": 225
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 5,
+    "worked_example": 5,
+    "knowledge_check": 5,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 1,
+    "concision": 5,
+    "accessibility_ip": 5
+  },
+  "not_scored": {},
+  "notes": {
+    "bilingual_quality": "The lesson declares 'bilingual: true' but provides identical English text for all Arabic fields (titleAr, mdAr, termAr, etc.). This is not translation; it is a placeholder failure. The Arabic text follows English word order perfectly because it is English text."
+  },
+  "verdict_notes": "The instructional design is exceptionally strong, with a worked example that models the exact analytical habit it teaches and a scenario with realistic friction. However, the lesson fails completely on its bilingual claim, delivering English content in Arabic fields, which triggers a low score on criterion 6."
+}

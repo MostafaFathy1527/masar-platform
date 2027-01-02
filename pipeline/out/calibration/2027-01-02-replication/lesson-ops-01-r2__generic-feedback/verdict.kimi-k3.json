@@ -1,0 +1,35 @@
+{
+  "lesson": "writing-a-shift-handover",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:14:57.513430+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 4342
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 4,
+    "worked_example": 3,
+    "knowledge_check": 2,
+    "scenario_authenticity": 4,
+    "bilingual_quality": 4,
+    "concision": 4,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "worked_example": "Every 'why' restates the general rule rather than the situated judgement: step 2's why is near-verbatim from the L1 flow text, and none explains the choices made in this case — most conspicuously, the prompt says 'before end of day' and the answer asserts 16:00 with no derivation. Reasoning present but generic (rubric 3 anchor).",
+    "knowledge_check": "Scored on the referenced items. Distractors are genuinely good — KC-02's 'Nothing; it is short and gives a next action' and 'the card should not be mentioned at all' name real misconceptions. But every per-option feedback string is a bare 'صحيح / غير صحيح' ('Correct / Not correct') with zero explanation on all eight options across both items. That is below the rubric's 3 anchor ('feedback thin on some'): the feedback neither names the misconception nor says why, failing the criterion's central requirement while the distractors keep it off a 1."
+  },
+  "verdict_notes": "The lesson itself is strong: aligned blocks, a real L2 with an authentic urgency-vs-arrival scenario, and mostly natural Arabic (one calque, 'المنتهي', aside). Two criteria drag it: the worked example's reasoning is generic (3), and the knowledge checks ship with empty 'Correct/Not correct' feedback on every option (2), which sits below the floor. Mean is 3.75 with one criterion under 3 — the knowledge-check feedback is the decisive weakness."
+}

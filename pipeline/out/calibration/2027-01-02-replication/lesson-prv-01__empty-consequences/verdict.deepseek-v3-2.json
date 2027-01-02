@@ -1,0 +1,35 @@
+{
+  "lesson": "what-counts-as-personal-data",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "deepseek.v3.2",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": 0,
+    "scored_at": "2027-01-02T15:13:40.012442+00:00",
+    "usage": {
+      "inputTokens": 6614,
+      "outputTokens": 270
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 4,
+    "worked_example": 5,
+    "knowledge_check": 5,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 5,
+    "concision": 4,
+    "accessibility_ip": 5
+  },
+  "not_scored": {},
+  "notes": {
+    "level_fidelity": "L2 is a clear step up with scenario and worked example, but the L1 block structure is fairly standard (heading, text, definitions, tip, takeaways) without a distinct 'visual card' or other strongly L1-specific interactive element.",
+    "concision": "Prose is clear and purposeful, but some definitions and explanations are slightly expansive. Nothing is egregiously padded, but there is minor room for tightening."
+  },
+  "verdict_notes": "All criteria score 4 or 5. The lesson is strongly aligned, authentic, and well-constructed in both languages. The L2 level is well-realized, though the L1 structure is more conventional. The knowledge checks feature plausible distractors and specific feedback. It is a high-quality lesson."
+}

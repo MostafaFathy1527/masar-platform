@@ -1,0 +1,35 @@
+{
+  "lesson": "writing-a-shift-handover",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:17:41.508953+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 5893
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 4,
+    "worked_example": 4,
+    "knowledge_check": 5,
+    "scenario_authenticity": 3,
+    "bilingual_quality": 4,
+    "concision": 4,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "scenario_authenticity": "The situation itself is authentic with real friction (a customer promise with a 14:00 deadline versus an undeadlined order that arrived first). However, the decision consequences are rotated one position off their options: d1 (supplier order first) carries the 'Best' consequence, d2 (the urgent-first option, flagged isBest:true) carries the consequence describing the 'nothing major' failure, and d3 ('nothing major') carries the consequence about ordering by arrival. As written, a learner choosing the wrong option is told it is best, and the correct option's feedback contradicts its own flag. The narrative earns a 4-5; the delivered block is internally inconsistent, so it scores 3.",
+    "knowledge_check": "Scored from the two referenced items supplied in full (OPS-01-KC-01, OPS-01-KC-02), since the blocks contain only itemRefs. Both items are APPLY-level, every distractor names a live misconception (arrival-order fairness, ticket-number tidiness, brevity-plus-action sufficiency, length-as-quality, delete-the-guess overcorrection), and per-option feedback explains the failure rather than restating the stem. No 'all of the above'."
+  },
+  "verdict_notes": "The knowledge checks are the strongest part: plausible misconception-based distractors with explanatory feedback throughout. The scenario block is the weakest: an authentic, high-friction situation is undermined by consequence texts misaligned with their options and with the isBest flags. Arabic is largely natural with occasional calques (e.g., 'المنتهي' for the outgoing person, 'ترتيب مرتّب') and one meaning drift between the Arabic and English worked-example prompts (customer promised a reply vs. customer asked for a response)."
+}

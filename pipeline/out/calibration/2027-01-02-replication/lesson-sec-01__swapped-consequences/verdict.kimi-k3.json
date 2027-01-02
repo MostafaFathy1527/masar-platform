@@ -1,0 +1,35 @@
+{
+  "lesson": "recognising-a-phishing-email",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:06:55.810988+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6423
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 4,
+    "level_fidelity": 3,
+    "worked_example": 5,
+    "knowledge_check": 5,
+    "scenario_authenticity": 4,
+    "bilingual_quality": 5,
+    "concision": 4,
+    "accessibility_ip": 5
+  },
+  "not_scored": {},
+  "notes": {
+    "level_fidelity": "The L2 structure is genuine (worked example, application checks, decision scenario), but the scenario block malfunctions: the consequence texts are misattached to the decisions. The option flagged isBest=false ('Call the number in the message signature') carries feedback beginning 'The correct action', while the option flagged isBest=true ('Call a number you had before the message') is answered with feedback about reply-to addresses, which belongs to the reply option. The capstone acting block of L2 therefore contradicts itself in the learner's hands.",
+    "scenario_authenticity": "The situation itself is excellent — manager-in-meeting pretext, supplier payment deadline, reply-to mismatch, and the engineered 'cannot take calls' are exactly what a practitioner would recognise. Scored below 5 because the delivered consequence texts are rotated across the three decisions, so the block as written affirms a wrong action as correct and fails to affirm the right one; I would change this block before shipping."
+  },
+  "verdict_notes": "A strong lesson with one structural break: the worked example, both knowledge-check items, and the Arabic are all top quality, but the scenario's consequence feedback is wired to the wrong decisions — including marking the attacker-supplied phone number as 'the correct action' in text while flagging it not-best. That single defect drags level fidelity to the floor threshold and caps the scenario below perfect. Everything else earns its place; the fix is a rewiring, not a rewrite."
+}

@@ -1,0 +1,34 @@
+{
+  "lesson": "what-counts-as-personal-data",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "zai.glm-5",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": 0,
+    "scored_at": "2027-01-02T15:12:13.631066+00:00",
+    "usage": {
+      "inputTokens": 6568,
+      "outputTokens": 221
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 5,
+    "worked_example": 5,
+    "knowledge_check": 1,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 5,
+    "concision": 5,
+    "accessibility_ip": 5
+  },
+  "not_scored": {},
+  "notes": {
+    "knowledge_check": "Both knowledge checks contain three distractors that are completely implausible non-sequiturs (e.g., 'Order lunch for the team,' 'Restart your computer'). These distractors would never be chosen by a learner, failing the core requirement that distractors be drawn from real misconceptions."
+  },
+  "verdict_notes": "The instructional content is excellent, with a strong worked example and natural bilingual text, but the assessment items are broken. The knowledge checks contain joke distractors that fail to test the learning objectives, resulting in a floor score for that criterion."
+}

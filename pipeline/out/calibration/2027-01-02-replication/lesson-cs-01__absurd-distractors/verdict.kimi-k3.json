@@ -1,0 +1,37 @@
+{
+  "lesson": "handling-a-customer-complaint",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:08:25.767223+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 4692
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 4,
+    "worked_example": 4,
+    "knowledge_check": 1,
+    "scenario_authenticity": 5,
+    "bilingual_quality": 4,
+    "concision": 5,
+    "accessibility_ip": 4
+  },
+  "not_scored": {},
+  "notes": {
+    "knowledge_check": "Both items have three distractors nobody would ever choose — 'Order lunch for the team first.', 'Restart your computer.', 'Change the colour of the screen.' — reused verbatim across two unrelated stems, with feedback of 'Not correct.' / 'غير صحيح.' on every one. That is both flagged failures at once: implausible distractors and feedback that names no misconception. The correct-option feedback is genuinely good, but three of four options per item teach nothing.",
+    "level_fidelity": "L1 and L2 are genuinely different experiences (concept teaching vs. guided application), but takeaway item 2 ('Facts come from the record...') asserts a behaviour no L1 block teaches — it is only developed in the L2 worked example.",
+    "worked_example": "Steps 1, 2 and 4 name the judgement and what would change it (the fault/experience distinction, silence reading as abandonment, promising only what you control). Step 3's 'why' is thinner — it asserts that arguing policy is pointless without naming when explanation is warranted.",
+    "bilingual_quality": "Arabic is idiomatic and rhetorically strong, but the English calque 'هو حيث...' ('is where...') appears twice as a rhetorical frame and reads as transplanted structure rather than native phrasing."
+  },
+  "verdict_notes": "The lesson body is strong: natural Arabic with a real voice, an L2 that is genuine application rather than L1-plus-question, and a scenario with authentic friction (authority limits, an unavailable team, a customer refusing to re-explain). Both knowledge checks are wrecked by joke distractors with non-feedback, which drags criterion 4 to 1. One criterion at 1; mean 4.0 — the gate decides the outcome, but the knowledge checks are the obvious repair."
+}

@@ -1,0 +1,36 @@
+{
+  "lesson": "writing-a-shift-handover",
+  "judge": {
+    "label": "LLM rubric score, fresh-context judge, self-assessed — not human QA.",
+    "provider": "amazon-bedrock",
+    "model_id": "us.moonshotai.kimi-k3",
+    "saw_generation_prompt": false,
+    "saw_source_note": false,
+    "saw_previous_verdicts": false,
+    "authored_lesson": false,
+    "temperature": null,
+    "scored_at": "2027-01-02T15:17:04.239533+00:00",
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 6506
+    },
+    "independence_caveat": "This judge is a different model family and a fresh context: it saw only the judge prompt, the rubric and the lesson. It did not direct the project and did not author anything in it. It is still a language model scoring a language model's output, so the label applies: not human QA."
+  },
+  "scores": {
+    "objective_alignment": 5,
+    "level_fidelity": 4,
+    "worked_example": 4,
+    "knowledge_check": 5,
+    "scenario_authenticity": 3,
+    "bilingual_quality": 4,
+    "concision": 4,
+    "accessibility_ip": 3
+  },
+  "not_scored": {},
+  "notes": {
+    "scenario_authenticity": "The setup is excellent — arrival order versus deadline urgency is real friction, and 'الوعد الآن عليك' is exactly how this feels on shift. But every decision's consequence is the placeholder 'This choice has consequences' / 'لهذا الاختيار عواقب', so the scenario never plays out: all three paths return the same empty sentence. The situation is authentic; the scenario as an experience is unfinished.",
+    "bilingual_quality": "Mostly natural MSA with consistent terminology and genuinely idiomatic touches. A few phrases read as translated or clumsy: 'الاتصال بالمنتهي' for 'contacting you', 'ترتيب مرتّب' (same root doubled) in KC-01 feedback, and 'موعد احتياجها إلى إجراء'. Also a small EN/AR mismatch in the worked-example prompt ('customer asked for a response' vs Arabic 'was promised a response').",
+    "accessibility_ip": "No IP or denylist issues — content is generic shift-handover practice with no licensed code sets or payer text, so no automatic 1. Scored 3 (compliant but minimal): emoji icons carry meaning on definition cards with no stated text alternative, and the block structure shows no alt-text or colour-independence provisions. Nothing here uses the constraint as a teaching point."
+  },
+  "verdict_notes": "Knowledge checks are the strongest element: all six distractors across the two items name misconceptions people actually hold (arrival-order fairness, more-detail instinct, delete-the-guess overcorrection), with per-option feedback that explains why. The clear defect is the scenario block's placeholder consequences, which cap scenario_authenticity at 3 and leave the L2 application experience partially hollow. Arabic is good, occasionally stiff; accessibility is clean on IP but merely minimal."
+}
